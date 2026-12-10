@@ -121,6 +121,12 @@ body.viewing{background:var(--bgb,#fff)}
 :root{color-scheme:only light}
 body.viewing .cd{min-height:100vh}
 @media (min-width:700px) and (pointer:coarse){body.viewing .cd{max-width:none;zoom:2}}
+/* ===== אזורים מתקפלים ===== */
+.fold>h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;user-select:none}
+.fold>h2::after{content:'▾';color:#8a93a6;font-size:16px;transition:transform .2s}
+.fold.closed>h2{margin:0}
+.fold.closed>h2::after{transform:rotate(90deg)}
+.fold.closed>:not(h2){display:none!important}
 </style>
 </head>
 <body>
@@ -612,6 +618,16 @@ async function initGen(prefill){
   const cs=document.createElement('script');cs.src='/assets/cookies.js';document.body.append(cs); // רק במחולל, לא בכרטיס עצמו
 })();
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#c='))location.reload();});
+</script>
+<script>
+/* אזורים מתקפלים: לחיצה על כותרת מקפלת/פותחת את האזור */
+document.querySelectorAll('.wrap>div:first-child>.panel').forEach(function(p){
+  var h=p.querySelector(':scope>h2');if(!h)return;
+  p.classList.add('fold');h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded','true');h.title='לחצו לקיפול/פתיחה';
+  function t(){var c=p.classList.toggle('closed');h.setAttribute('aria-expanded',String(!c))}
+  h.addEventListener('click',t);
+  h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+});
 </script>
 </body>
 </html>

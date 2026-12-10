@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#14a3a3">
 <style>
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#f6f1e7;color:#1b2333}
 a{color:#0d7f7f}
 .top{background:#fff;padding:12px 18px;box-shadow:0 1px 4px #0001}
@@ -60,6 +61,12 @@ details ol{margin:8px 0 2px;padding-inline-start:22px;line-height:1.8}
 textarea#code{min-height:120px;font-family:monospace;font-size:12px;direction:ltr}
 footer{text-align:center;color:#8a93a6;font-size:13px;padding:20px}
 footer a{color:#8a93a6}
+/* ===== אזורים מתקפלים ===== */
+.fold>h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;user-select:none}
+.fold>h2::after{content:'▾';color:#8a93a6;font-size:16px;transition:transform .2s}
+.fold.closed>h2{margin:0}
+.fold.closed>h2::after{transform:rotate(90deg)}
+.fold.closed>:not(h2){display:none!important}
 </style>
 </head>
 <body>
@@ -393,6 +400,16 @@ NETS.forEach(n=>{const i=new Image();i.onload=()=>{iconOk[n[0]]=true;render()};i
 
 load();drawThemes();drawLang();render();
 })();
+</script>
+<script>
+/* אזורים מתקפלים: לחיצה על כותרת מקפלת/פותחת את האזור */
+document.querySelectorAll('.wrap>div:first-child>.panel').forEach(function(p){
+  var h=p.querySelector(':scope>h2');if(!h)return;
+  p.classList.add('fold');h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded','true');h.title='לחצו לקיפול/פתיחה';
+  function t(){var c=p.classList.toggle('closed');h.setAttribute('aria-expanded',String(!c))}
+  h.addEventListener('click',t);
+  h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+});
 </script>
 </body>
 </html>
