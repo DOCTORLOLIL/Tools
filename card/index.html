@@ -7,10 +7,12 @@
 <meta name="description" content="צרו כרטיס ביקור דיגיטלי בחינם: QR, כפתורי חיוג ווואטסאפ, שמירת איש קשר ואייקון במסך הבית.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#1d5fd1">
 <link id="ico" rel="icon" href="data:,">
 <link id="aico" rel="apple-touch-icon" href="data:,">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#f3f5f9;color:#1b2333}
@@ -44,6 +46,15 @@ textarea{min-height:80px;resize:vertical}
 .small{font-size:13px;color:#6b7487;line-height:1.6}
 .phone{position:sticky;top:12px;border:10px solid #1b2333;border-radius:34px;height:720px;overflow:auto;background:#fff}
 .outqr{width:160px;margin-top:10px}
+.auth{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.auth input{flex:1;min-width:200px;margin:0}
+.msg{font-size:14px;margin-top:8px;color:#1d5fd1}
+.msg.err{color:#c62828}
+.mine{list-style:none;padding:0;margin:10px 0 0}
+.mine li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #eef0f4;font-size:14px}
+.slugrow{display:flex;align-items:center;gap:4px;direction:ltr;margin-top:4px}
+.slugrow span{color:#6b7487;font-size:14px;white-space:nowrap}
+.slugrow input{margin:0}
 .foot{text-align:center;color:#8a93a6;font-size:13px;padding:10px}
 /* ===== הכרטיס ===== */
 .cd{background:var(--bg);color:var(--tx);max-width:480px;margin:auto;padding-bottom:20px;min-height:100%}
@@ -72,6 +83,9 @@ textarea{min-height:80px;resize:vertical}
 .cd .cf{text-align:center;font-size:12px;color:var(--mu);margin-top:14px}
 .cd .cf a{color:var(--mu)}
 body.viewing{background:var(--bgb,#fff)}
+:root{color-scheme:only light}
+body.viewing .cd{min-height:100vh}
+@media (min-width:700px) and (pointer:coarse){body.viewing .cd{max-width:none;zoom:2}}
 </style>
 </head>
 <body>
@@ -83,8 +97,19 @@ body.viewing{background:var(--bgb,#fff)}
   </header>
   <div class="wrap">
     <div>
+      <div class="panel" id="authp">
+        <h2>התחברות</h2>
+        <div id="authbox"></div>
+        <div id="authmsg" class="msg"></div>
+        <ul class="mine" id="mine"></ul>
+      </div>
       <div class="panel">
         <h2>1. הפרטים שלך</h2>
+        <label>כתובת קצרה לכרטיס <span class="h">(אותיות באנגלית, מספרים ומקף)</span>
+          <div class="slugrow"><span id="slugpre"></span><input id="f_slug" placeholder="avishay" maxlength="30"></div>
+        </label>
+        <div id="slugmsg" class="msg"></div>
+        <br>
         <div class="grid2" id="fields"></div>
       </div>
       <div class="panel">
@@ -95,7 +120,11 @@ body.viewing{background:var(--bgb,#fff)}
         <h2>3. יצירת הכרטיס</h2>
         <button class="gbtn" id="make">✨ צור את הכרטיס</button>
         <div class="out" id="out">
-          <label>הקישור לכרטיס שלך
+          <div id="savemsg" class="msg"></div>
+          <label>הקישור לשיתוף
+            <input id="slink" readonly dir="ltr">
+          </label>
+          <label>הקישור שלך (עם QR בראש הכרטיס)
             <input id="link" readonly dir="ltr">
           </label>
           <div class="row">
@@ -105,8 +134,8 @@ body.viewing{background:var(--bgb,#fff)}
           <div id="outqr" class="outqr"></div>
           <p class="small">
             <b>להעברה לטלפון:</b> סרקו את ה-QR עם הטלפון, ובכרטיס שנפתח לחצו "הוסף למסך הבית".<br>
-            כל פרטי הכרטיס שמורים בתוך הקישור עצמו. אנחנו לא שומרים עליכם מידע.<br>
-            כדי לשנות פרטים, ערכו כאן וצרו קישור חדש.
+            <b>קישור לשיתוף</b> הוא מה ששולחים לאנשים. <b>הקישור שלך</b> פותח את הכרטיס עם QR בראשו, לסריקה מהטלפון שלך.<br>
+            כשמחוברים, אפשר לערוך את הכרטיס בכל זמן והקישור נשאר אותו קישור.
           </p>
         </div>
       </div>
@@ -121,6 +150,10 @@ body.viewing{background:var(--bgb,#fff)}
 <div id="view"></div>
 
 <script>
+const SB_URL='https://tmkerfftptzxnbejvbvp.supabase.co';
+const SB_KEY='sb_publishable_WAnxKcbKUuGiVW8skDZi7A_nhPWeRND';
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+
 const THEMES=[
  {id:'blue',n:'כחול קלאסי',bg:'#eef3fb',sf:'#ffffff',pr:'#1d5fd1',tx:'#14213d',mu:'#5b6b86',hd:'linear-gradient(135deg,#1d5fd1,#4f8cff)',ht:'#fff',bt:'#fff'},
  {id:'night',n:'לילה',bg:'#0f1420',sf:'#1a2233',pr:'#5b9dff',tx:'#e9eef8',mu:'#9aa6bd',hd:'linear-gradient(135deg,#1a2233,#2b3a5c)',ht:'#fff',bt:'#0f1420'},
@@ -155,15 +188,20 @@ const FIELDS=[
  ['li','לינקדאין','קישור לפרופיל'],
  ['yt','יוטיוב','קישור לערוץ'],
  ['tk','טיקטוק','קישור לחשבון'],
- ['l','קישור לתמונה או ללוגו','https://...',1],
+ ['l','תמונה או לוגו','קישור לתמונה, או העלאה מהמחשב',1],
  ['ab','אודות / שירותים','כמה שורות על העסק',1,1]
 ];
+const LTR=['p','w','e','u','l','fb','ig','li','yt','tk'];
+const SLUG_RE=/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=u=>!u?'':(/^https?:\/\//i.test(u)?u:'https://'+u);
 const intl=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='972'+d.slice(1);return d;};
+const base=()=>location.origin+location.pathname;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let SHARE=location.href;
 
-/* --- קידוד הכרטיס לתוך הקישור --- */
+/* --- קישור ארוך (בלי התחברות): הפרטים בתוך הקישור --- */
 function b64u(u8){let s='';for(const c of u8)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s);return Uint8Array.from(b,c=>c.charCodeAt(0));}
 async function enc(o){
@@ -182,7 +220,6 @@ async function dec(code){
   }
   return JSON.parse(new TextDecoder().decode(bytes));
 }
-const base=()=>location.href.split('#')[0];
 
 function qrSvg(text){
   if(!window.qrcode)return 'לא ניתן לטעון QR';
@@ -190,9 +227,10 @@ function qrSvg(text){
   return 'הכרטיס ארוך מדי ל-QR. קצרו את טקסט האודות';
 }
 function vars(th){return `--bg:${th.bg};--sf:${th.sf};--pr:${th.pr};--tx:${th.tx};--mu:${th.mu};--hd:${th.hd};--ht:${th.ht};--bt:${th.bt}`;}
+function linkify(t){return t.replace(/(?<![@\w.\/])((?:https?:\/\/)?(?:[\w-]+\.)+[a-z]{2,}(?:\/[^\s<]*)?)/gi,m=>`<a href="${/^https?:/i.test(m)?m:'https://'+m}" target="_blank" style="color:var(--pr)">${m}</a>`);}
 
 /* --- בניית הכרטיס --- */
-function renderCard(d,link,live){
+function renderCard(d,link,live,owner){
   const th=THEMES.find(x=>x.id===d.th)||THEMES[0];
   const title=d.c||'שם הכרטיס';
   const who=d.n||d.c||'';
@@ -209,9 +247,9 @@ function renderCard(d,link,live){
   const socN={fb:'פייסבוק',ig:'אינסטגרם',li:'לינקדאין',yt:'יוטיוב',tk:'טיקטוק'};
   const soc=Object.keys(socN).filter(k=>d[k]).map(k=>`<a href="${esc(url(d[k]))}" target="_blank">${socN[k]}</a>`).join('');
   return `<div class="cd" style="${vars(th)}">
-    <div class="hd"><h1>${esc(title)}</h1><span>כרטיס ביקור דיגיטלי</span></div>
-    <div class="qr">${link?qrSvg(link):'ה-QR יופיע אחרי מילוי שם הכרטיס'}</div>
-    <div class="qrl">סרקו כדי לקבל את הכרטיס</div>
+    <div class="hd" ${owner?'':'style="padding-bottom:26px"'}><h1>${esc(title)}</h1><span>כרטיס ביקור דיגיטלי</span></div>
+    ${owner?`<div class="qr">${link?qrSvg(link):'ה-QR יופיע אחרי מילוי שם הכרטיס'}</div>
+    <div class="qrl">סרקו כדי לקבל את הכרטיס</div>`:''}
     <div class="pf">${av}
       ${who?`<p class="nm">${esc(who)}</p>`:''}
       ${(d.t||d.b)?`<div class="ti">${esc([d.t,d.b].filter(Boolean).join(' · '))}</div>`:''}
@@ -221,14 +259,15 @@ function renderCard(d,link,live){
     ${(d.p||d.e)?`<button class="btn" data-a="vcf">👤 שמור באנשי הקשר</button>`:''}
     ${soc?`<div class="soc">${soc}</div>`:''}
     ${d.a?`<div class="qrl">📍 ${esc(d.a)}</div>`:''}
-    ${d.ab?`<div class="ab"><h3>אודות</h3>${esc(d.ab)}</div>`:''}
+    ${d.ab?`<div class="ab"><h3>אודות</h3>${linkify(esc(d.ab))}</div>`:''}
     <button class="btn alt" data-a="share">📤 שתף את הכרטיס</button>
+    ${!owner&&link?`<button class="btn alt" data-a="qr">📱 הצג QR לסריקה</button>
+    <div class="qr" id="qrb" style="display:none;margin:6px auto 0">${qrSvg(link)}</div>`:''}
     ${live&&!isStandalone()?`<button class="btn alt" data-a="install">📲 הוסף למסך הבית</button>
     <div class="ins" id="ins"><b>באייפון (Safari):</b> לחצו על כפתור השיתוף ⬆️ ואז "הוסף למסך הבית".<br><b>באנדרואיד (Chrome):</b> לחצו על ⋮ למעלה ואז "הוספה למסך הבית".</div>`:''}
     <div class="cf">נוצר בחינם ב-<a href="${esc(base())}" target="_blank">מחולל הכרטיסים של BULU</a></div>
   </div>`;
 }
-const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 
 function vcard(d){
   const e=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);
@@ -239,7 +278,7 @@ function vcard(d){
   if(d.e)L.push(`EMAIL:${e(d.e)}`);
   if(d.u)L.push(`URL:${url(d.u)}`);
   if(d.a)L.push(`ADR:;;${e(d.a)};;;;`);
-  L.push(`NOTE:${e('כרטיס ביקור דיגיטלי: '+location.href)}`,'END:VCARD');
+  L.push(`NOTE:${e('כרטיס ביקור דיגיטלי: '+SHARE)}`,'END:VCARD');
   return L.join('\r\n');
 }
 function bindCard(root,d){
@@ -252,9 +291,11 @@ function bindCard(root,d){
       x.href=u;x.download=(d.n||d.c||'contact')+'.vcf';document.body.appendChild(x);x.click();x.remove();
       setTimeout(()=>URL.revokeObjectURL(u),3000);
     }else if(a==='share'){
-      const link=root.dataset.link||location.href;
+      const link=root.dataset.link||SHARE;
       if(navigator.share){try{await navigator.share({title:d.c,text:(d.c||'')+' - כרטיס ביקור דיגיטלי',url:link});}catch(e){}}
       else{try{await navigator.clipboard.writeText(link);b.textContent='✅ הקישור הועתק';}catch(e){}}
+    }else if(a==='qr'){
+      const q=root.querySelector('#qrb');if(q){q.style.display=q.style.display==='none'?'flex':'none';if(q.style.display==='flex')q.scrollIntoView({behavior:'smooth',block:'center'});}
     }else if(a==='install'){
       const i=root.querySelector('#ins');if(i)i.classList.toggle('show');
     }
@@ -271,64 +312,174 @@ function setIcon(d){
 }
 
 /* --- מצב צפייה בכרטיס --- */
-async function showCard(code){
-  try{
-    const d=await dec(code);
-    $('gen').style.display='none';
-    document.title=d.c||'כרטיס ביקור';
-    const th=THEMES.find(x=>x.id===d.th)||THEMES[0];
-    document.body.classList.add('viewing');document.body.style.setProperty('--bgb',th.bg);
-    setIcon(d);
-    const v=$('view');v.dataset.link=location.href;
-    v.innerHTML=renderCard(d,location.href,true);
-    bindCard(v,d);
-    return true;
-  }catch(e){return false;}
+function showCard(d,owner){
+  $('gen').style.display='none';
+  document.title=d.c||'כרטיס ביקור';
+  const th=THEMES.find(x=>x.id===d.th)||THEMES[0];
+  document.body.classList.add('viewing');document.body.style.setProperty('--bgb',th.bg);
+  setIcon(d);
+  const v=$('view');v.dataset.link=SHARE;
+  v.innerHTML=renderCard(d,SHARE,true,owner||isStandalone());
+  bindCard(v,d);
+}
+function notFound(){
+  $('gen').style.display='none';
+  $('view').innerHTML=`<div style="text-align:center;padding:60px 20px"><h2>הכרטיס לא נמצא</h2><p>ייתכן שהכתובת שגויה או שהכרטיס נמחק.</p><a href="${esc(base())}">ליצירת כרטיס חדש</a></div>`;
+}
+async function loadSlug(slug,ownerFlag){
+  if(!sb){notFound();return;}
+  const {data,error}=await sb.from('cards').select('data,owner').eq('slug',slug).maybeSingle();
+  if(error||!data){notFound();return;}
+  SHARE=base()+'?'+slug;
+  let owner=ownerFlag;
+  if(!owner){const {data:{session}}=await sb.auth.getSession();owner=!!session&&session.user.id===data.owner;}
+  showCard(data.data,owner);
+  sb.rpc('card_view',{p_slug:slug}).then(()=>{},()=>{});
 }
 
 /* --- מצב מחולל --- */
-let theme='blue',lastLink='',timer;
+let theme='blue',lastLink='',timer,user=null,editing=null,slugTimer;
 function readForm(){
   const d={th:theme};
   FIELDS.forEach(f=>{const v=$('f_'+f[0]).value.trim();if(v)d[f[0]]=v;});
   return d;
 }
+function fillForm(d){
+  theme=d.th||'blue';
+  FIELDS.forEach(f=>{$('f_'+f[0]).value=d[f[0]]||'';});
+  document.querySelectorAll('.th').forEach(b=>b.classList.toggle('on',b.dataset.t===theme));
+}
+const slugVal=()=>$('f_slug').value.trim().toLowerCase();
 async function update(){
-  const d=readForm();
-  lastLink=d.c?base()+'#c='+await enc(d):'';
-  const p=$('preview');p.dataset.link=lastLink;
-  p.innerHTML=renderCard(d,lastLink,false);
+  const d=readForm(),slug=slugVal();
+  if(user&&SLUG_RE.test(slug)){SHARE=base()+'?'+slug;lastLink=SHARE+'&o';}
+  else{SHARE=d.c?base()+'#c='+await enc(d):'';lastLink=SHARE?SHARE+'&o=1':'';}
+  const p=$('preview');p.dataset.link=SHARE;
+  p.innerHTML=renderCard(d,SHARE,false,true);
   bindCard(p,d);
 }
-function initGen(prefill){
+function msg(id,t,err){const m=$(id);m.textContent=t||'';m.classList.toggle('err',!!err);}
+
+async function renderAuth(){
+  const box=$('authbox');
+  if(!sb){box.innerHTML='<p class="small">החיבור לשרת לא זמין כרגע. אפשר ליצור כרטיס עם קישור ארוך.</p>';return;}
+  const {data:{session}}=await sb.auth.getSession();
+  user=session?session.user:null;
+  $('f_slug').disabled=!user||!!editing;
+  $('upl').style.display=user?'':'none';
+  if(!user){
+    box.innerHTML=`<p class="small" style="margin-top:0">התחברו עם המייל כדי לקבל <b>קישור קצר</b>, להעלות לוגו ולערוך את הכרטיס בכל זמן. בלי התחברות מקבלים קישור ארוך.</p>
+      <div class="auth"><input id="email" type="email" dir="ltr" placeholder="your@email.com"><button class="gbtn" id="login">שלחו לי קישור התחברות</button></div>`;
+    $('login').onclick=async()=>{
+      const email=$('email').value.trim();if(!email){msg('authmsg','נא למלא מייל',1);return;}
+      $('login').disabled=true;
+      const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:base()}});
+      $('login').disabled=false;
+      msg('authmsg',error?'שגיאה בשליחה: '+error.message:'נשלח מייל עם קישור התחברות. פתחו אותו במכשיר הזה.',!!error);
+    };
+    $('mine').innerHTML='';
+    return;
+  }
+  box.innerHTML=`<div class="auth"><span>מחובר: <b dir="ltr">${esc(user.email)}</b></span>
+    <button class="gbtn alt" id="newc">+ כרטיס חדש</button><button class="gbtn alt" id="logout">התנתקות</button></div>`;
+  $('logout').onclick=async()=>{await sb.auth.signOut();editing=null;renderAuth();update();};
+  $('newc').onclick=()=>{editing=null;fillForm({});$('f_slug').value='';$('f_slug').disabled=false;$('out').classList.remove('show');msg('slugmsg','');update();};
+  const {data}=await sb.from('cards').select('slug,data,views').eq('owner',user.id).order('created_at');
+  $('mine').innerHTML=(data||[]).length?'<li><b>הכרטיסים שלי</b></li>'+data.map(c=>`<li><span><b>${esc(c.data.c||c.slug)}</b> · <a href="${esc(base()+'?'+c.slug)}" target="_blank" dir="ltr">?${esc(c.slug)}</a> · 👁 ${c.views}</span><button class="gbtn alt" data-edit="${esc(c.slug)}">עריכה</button></li>`).join(''):'';
+  $('mine').onclick=e=>{
+    const b=e.target.closest('[data-edit]');if(!b)return;
+    const c=data.find(x=>x.slug===b.dataset.edit);
+    editing=c.slug;fillForm(c.data);$('f_slug').value=c.slug;$('f_slug').disabled=true;
+    msg('slugmsg','עורכים את הכרטיס הקיים. הקישור לא ישתנה.');
+    $('out').classList.remove('show');update();scrollTo({top:0,behavior:'smooth'});
+  };
+}
+
+async function checkSlug(){
+  const slug=slugVal();
+  if(editing||!slug){msg('slugmsg',editing?'עורכים את הכרטיס הקיים. הקישור לא ישתנה.':'');return;}
+  if(!user){msg('slugmsg','כדי לקבל כתובת קצרה צריך להתחבר (למעלה)',1);return;}
+  if(!SLUG_RE.test(slug)){msg('slugmsg','3 עד 30 תווים: אותיות קטנות באנגלית, מספרים ומקף (לא בהתחלה או בסוף)',1);return;}
+  const {data}=await sb.from('cards').select('slug').eq('slug',slug).maybeSingle();
+  msg('slugmsg',data?'הכתובת הזו תפוסה, נסו אחרת':'✅ הכתובת פנויה',!!data);
+}
+
+async function uploadImage(file){
+  if(!user||!file)return;
+  msg('slugmsg','מעלה תמונה...');
+  try{
+    const img=await createImageBitmap(file);
+    const sc=Math.min(1,400/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const blob=await new Promise(r=>c.toBlob(r,'image/webp',0.85));
+    const path=`${user.id}/${Date.now()}.webp`;
+    const {error}=await sb.storage.from('card-images').upload(path,blob,{contentType:'image/webp'});
+    if(error)throw error;
+    $('f_l').value=sb.storage.from('card-images').getPublicUrl(path).data.publicUrl;
+    msg('slugmsg','✅ התמונה הועלתה');update();
+  }catch(e){msg('slugmsg','שגיאה בהעלאת התמונה: '+(e.message||e),1);}
+}
+
+async function save(){
+  clearTimeout(timer);
+  const d=readForm(),slug=slugVal();
+  if(!d.c){alert('יש למלא לפחות את שם הכרטיס');$('f_c').focus();return;}
+  msg('savemsg','');
+  if(user&&(editing||slug)){
+    if(!editing&&!SLUG_RE.test(slug)){msg('slugmsg','כתובת קצרה לא תקינה',1);$('f_slug').focus();return;}
+    let error;
+    if(editing)({error}=await sb.from('cards').update({data:d}).eq('slug',editing));
+    else({error}=await sb.from('cards').insert({slug,data:d}));
+    if(error){
+      const t=error.code==='23505'?'הכתובת הזו תפוסה, נסו אחרת':error.message.includes('slug_reserved')?'הכתובת הזו שמורה, נסו אחרת':'שגיאה בשמירה: '+error.message;
+      msg('savemsg',t,1);$('out').classList.add('show');return;
+    }
+    if(!editing){editing=slug;$('f_slug').disabled=true;}
+    msg('savemsg','✅ הכרטיס נשמר');
+    renderAuth();
+  }else if(user&&!slug){
+    msg('slugmsg','בחרו כתובת קצרה לכרטיס',1);$('f_slug').focus();return;
+  }
+  await update();
+  $('slink').value=SHARE;$('link').value=lastLink;$('open').href=lastLink;
+  $('outqr').innerHTML=qrSvg(lastLink);
+  $('out').classList.add('show');
+}
+
+async function initGen(prefill){
+  $('slugpre').textContent=base().replace(/^https?:\/\//,'')+'?';
   $('fields').innerHTML=FIELDS.map(f=>`<label class="${f[3]?'full':''}">${f[1]}
-    ${f[4]?`<textarea id="f_${f[0]}" placeholder="${esc(f[2])}"></textarea>`:`<input id="f_${f[0]}" placeholder="${esc(f[2])}" ${['p','w','e','u','l','fb','ig','li','yt','tk'].includes(f[0])?'dir="ltr"':''}>`}
+    ${f[4]?`<textarea id="f_${f[0]}" placeholder="${esc(f[2])}"></textarea>`:`<input id="f_${f[0]}" placeholder="${esc(f[2])}" ${LTR.includes(f[0])?'dir="ltr"':''}>`}
+    ${f[0]==='l'?`<input type="file" id="upl" accept="image/*" style="display:none;margin-top:6px">`:''}
   </label>`).join('');
   $('themes').innerHTML=THEMES.map(t=>`<button class="th" data-t="${t.id}"><i style="background:${t.hd};border:1px solid #0001"></i>${t.n}</button>`).join('');
-  if(prefill){theme=prefill.th||theme;FIELDS.forEach(f=>{if(prefill[f[0]])$('f_'+f[0]).value=prefill[f[0]];});}
-  const mark=()=>document.querySelectorAll('.th').forEach(b=>b.classList.toggle('on',b.dataset.t===theme));
-  mark();
-  $('themes').onclick=e=>{const b=e.target.closest('.th');if(!b)return;theme=b.dataset.t;mark();$('out').classList.remove('show');update();};
+  if(prefill)fillForm(prefill);
+  document.querySelectorAll('.th').forEach(b=>b.classList.toggle('on',b.dataset.t===theme));
+  $('themes').onclick=e=>{const b=e.target.closest('.th');if(!b)return;theme=b.dataset.t;document.querySelectorAll('.th').forEach(x=>x.classList.toggle('on',x===b));$('out').classList.remove('show');update();};
   $('fields').oninput=()=>{$('out').classList.remove('show');clearTimeout(timer);timer=setTimeout(update,250);};
-  $('make').onclick=async()=>{
-    clearTimeout(timer);await update();
-    if(!lastLink){alert('יש למלא לפחות את שם הכרטיס');$('f_c').focus();return;}
-    $('link').value=lastLink;$('open').href=lastLink;
-    $('outqr').innerHTML=qrSvg(lastLink);
-    $('out').classList.add('show');
-  };
-  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(lastLink);$('copy').textContent='✅ הועתק';setTimeout(()=>$('copy').textContent='📋 העתק קישור',2000);}catch(e){$('link').select();}};
+  $('upl').onchange=e=>uploadImage(e.target.files[0]);
+  $('f_slug').oninput=()=>{$('f_slug').value=$('f_slug').value.toLowerCase().replace(/[^a-z0-9-]/g,'');$('out').classList.remove('show');clearTimeout(slugTimer);slugTimer=setTimeout(()=>{checkSlug();update();},400);};
+  $('make').onclick=save;
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(SHARE);$('copy').textContent='✅ הועתק';setTimeout(()=>$('copy').textContent='📋 העתק קישור',2000);}catch(e){$('slink').select();}};
+  if(sb)sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>{renderAuth().then(update);},0);});
+  await renderAuth();
   update();
 }
 
 (async()=>{
-  const h=location.hash;
-  if(h.startsWith('#c=')&&await showCard(h.slice(3)))return;
+  const h=location.hash,q=location.search.slice(1).split('&').filter(Boolean);
+  if(q[0]&&SLUG_RE.test(q[0])){await loadSlug(q[0],q.includes('o'));return;}
+  if(h.startsWith('#c=')){
+    const [code,...fl]=h.slice(3).split('&');
+    try{const d=await dec(code);SHARE=base()+'#c='+code;showCard(d,fl.includes('o=1'));return;}catch(e){}
+  }
   let pre=null;
   if(h.startsWith('#e=')){try{pre=await dec(h.slice(3));}catch(e){}}
+  if(sb&&h.includes('access_token')){await sb.auth.getSession();history.replaceState(null,'',base());}
   initGen(pre);
 })();
-window.addEventListener('hashchange',()=>location.reload());
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#c='))location.reload();});
 </script>
 </body>
 </html>
