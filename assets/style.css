@@ -146,7 +146,6 @@ footer a { color: #888; }
 .how h2 + .hint { margin-top: -10px; }
 .group { margin: 26px 0 0; font-size: 1.35rem; color: #1e2a3a; }
 .group + .choose { margin-top: 12px; }
-.new { display: inline-block; background: #f5b400; color: #1e2a3a; font-size: .75rem; font-weight: bold; border-radius: 10px; padding: 1px 8px; margin-inline-start: 4px; }
 .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .steps li { background: #fff; border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
 .steps b {
