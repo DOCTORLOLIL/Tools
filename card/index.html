@@ -56,6 +56,14 @@ textarea{min-height:80px;resize:vertical}
 .slugrow span{color:#6b7487;font-size:14px;white-space:nowrap}
 .slugrow input{margin:0}
 .foot{text-align:center;color:#8a93a6;font-size:13px;padding:10px}
+.foot a{color:#8a93a6}
+.sitebar{background:#1e2a3a;margin:-16px calc(50% - 50vw) 8px;padding:14px 20px}
+.sitebar a{color:#fff;text-decoration:none;font-weight:bold;font-size:1.2rem}
+#cookie-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#1e2a3a;color:#fff;padding:14px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 -2px 10px rgba(0,0,0,.2)}
+#cookie-bar p{margin:0;flex:1 1 260px}
+#cookie-bar a{color:#9cc3ff}
+#cookie-bar .btn{border:0;border-radius:8px;padding:10px 18px;font:inherit;cursor:pointer;background:#2f80ed;color:#fff}
+#cookie-bar .btn.secondary{background:#e8eef7;color:#1e2a3a}
 /* ===== הכרטיס ===== */
 .cd{background:var(--bg);color:var(--tx);max-width:480px;margin:auto;padding-bottom:24px;min-height:100%;position:relative}
 .cd .cover{height:170px;background:var(--hd) center/cover no-repeat}
@@ -112,6 +120,7 @@ body.viewing .cd{min-height:100vh}
 <body>
 
 <div id="gen">
+  <div class="sitebar"><a href="/">← מחוללים | BULU</a></div>
   <header>
     <h1>מחולל כרטיס ביקור דיגיטלי</h1>
     <p>ממלאים פרטים, בוחרים עיצוב ומקבלים כרטיס עם QR שאפשר להוסיף למסך הבית כמו אפליקציה. בחינם.</p>
@@ -165,7 +174,7 @@ body.viewing .cd{min-height:100vh}
       <div class="phone"><div id="preview"></div></div>
     </div>
   </div>
-  <div class="foot">כלי חינמי של <a href="https://bulu.ltd" target="_blank">BULU</a></div>
+  <div class="foot"><a href="https://bulu.ltd">BULU</a> · <a href="/privacy/">פרטיות</a> · <a href="#" onclick="buluCookieSettings();return false">עוגיות</a></div>
 </div>
 
 <div id="view"></div>
@@ -563,6 +572,7 @@ async function initGen(prefill){
   if(h.startsWith('#e=')){try{pre=await dec(h.slice(3));}catch(e){}}
   if(sb&&h.includes('access_token')){await sb.auth.getSession();history.replaceState(null,'',base());}
   initGen(pre);
+  const cs=document.createElement('script');cs.src='/assets/cookies.js';document.body.append(cs); // רק במחולל, לא בכרטיס עצמו
 })();
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#c='))location.reload();});
 </script>
