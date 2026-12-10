@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מחולל כרטיס ביקור דיגיטלי | BULU</title>
+<meta name="description" content="צרו כרטיס ביקור דיגיטלי בחינם: QR, כפתורי חיוג ווואטסאפ, שמירת איש קשר ואייקון במסך הבית.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1d5fd1">
+<link id="ico" rel="icon" href="data:,">
+<link id="aico" rel="apple-touch-icon" href="data:,">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#f3f5f9;color:#1b2333}
+a{color:inherit}
+/* ===== מחולל ===== */
+#gen{max-width:1150px;margin:auto;padding:16px}
+#gen header{text-align:center;padding:10px 0 18px}
+#gen header h1{margin:0 0 6px;font-size:28px}
+#gen header p{margin:0;color:#5b6577}
+.wrap{display:grid;grid-template-columns:1fr 400px;gap:22px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px #0001;margin-bottom:18px}
+.panel h2{margin:0 0 12px;font-size:19px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:600;color:#3a4459}
+label .h{font-weight:400;color:#8a93a6;font-size:12px}
+input,textarea{width:100%;margin-top:4px;padding:10px;border:1px solid #d5dbe6;border-radius:10px;font:inherit;font-size:15px}
+input:focus,textarea:focus{outline:2px solid #1d5fd1;border-color:transparent}
+textarea{min-height:80px;resize:vertical}
+.full{grid-column:1/-1}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.th{border:2px solid #e3e7ef;border-radius:12px;background:#fff;padding:6px;cursor:pointer;font:inherit;font-size:13px;text-align:center}
+.th i{display:block;height:44px;border-radius:8px;margin-bottom:5px}
+.th.on{border-color:#1d5fd1;box-shadow:0 0 0 2px #1d5fd155}
+.gbtn{background:#1d5fd1;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.gbtn.alt{background:#eef3fb;color:#1d5fd1}
+.out{display:none}
+.out.show{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.small{font-size:13px;color:#6b7487;line-height:1.6}
+.phone{position:sticky;top:12px;border:10px solid #1b2333;border-radius:34px;height:720px;overflow:auto;background:#fff}
+.outqr{width:160px;margin-top:10px}
+.foot{text-align:center;color:#8a93a6;font-size:13px;padding:10px}
+/* ===== הכרטיס ===== */
+.cd{background:var(--bg);color:var(--tx);max-width:480px;margin:auto;padding-bottom:20px;min-height:100%}
+.cd .hd{background:var(--hd);color:var(--ht);padding:26px 16px 70px;text-align:center}
+.cd .hd h1{margin:0;font-size:24px;line-height:1.3}
+.cd .hd span{display:block;font-size:14px;opacity:.85;margin-top:4px}
+.cd .qr{background:#fff;width:190px;height:190px;margin:-56px auto 0;padding:8px;border-radius:18px;box-shadow:0 6px 20px #0003;display:flex;align-items:center;justify-content:center;font-size:12px;color:#888;text-align:center}
+.cd .qr svg{width:100%;height:100%}
+.cd .qrl{text-align:center;font-size:12px;color:var(--mu);margin-top:6px}
+.cd .pf{text-align:center;padding:16px 16px 6px}
+.cd .av{width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--pr);color:var(--bt);font-size:38px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;border:3px solid var(--sf)}
+.cd .nm{font-size:22px;font-weight:800;margin:0}
+.cd .ti{color:var(--mu);margin-top:4px}
+.cd .sl{margin-top:8px;font-style:italic;color:var(--pr)}
+.cd .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:10px;padding:10px 16px}
+.cd .act{background:var(--sf);border-radius:16px;padding:12px 4px;text-align:center;text-decoration:none;color:var(--tx);font-size:13px;box-shadow:0 2px 8px #0001}
+.cd .act b{display:block;font-size:24px;margin-bottom:4px}
+.cd .btn{display:block;margin:12px 16px;padding:14px;border-radius:14px;background:var(--pr);color:var(--bt);text-align:center;font-weight:700;border:0;width:calc(100% - 32px);font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}
+.cd .btn.alt{background:transparent;color:var(--pr);border:2px solid var(--pr)}
+.cd .soc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 16px}
+.cd .soc a{background:var(--sf);color:var(--pr);padding:8px 14px;border-radius:20px;text-decoration:none;font-size:14px;font-weight:600;box-shadow:0 2px 6px #0001}
+.cd .ab{background:var(--sf);margin:12px 16px;padding:14px;border-radius:14px;line-height:1.7;white-space:pre-wrap}
+.cd .ab h3{margin:0 0 6px;font-size:16px;color:var(--pr)}
+.cd .ins{display:none;background:var(--sf);margin:0 16px;padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.7}
+.cd .ins.show{display:block}
+.cd .cf{text-align:center;font-size:12px;color:var(--mu);margin-top:14px}
+.cd .cf a{color:var(--mu)}
+body.viewing{background:var(--bgb,#fff)}
+</style>
+</head>
+<body>
+
+<div id="gen">
+  <header>
+    <h1>מחולל כרטיס ביקור דיגיטלי</h1>
+    <p>ממלאים פרטים, בוחרים עיצוב ומקבלים כרטיס עם QR שאפשר להוסיף למסך הבית כמו אפליקציה. בחינם.</p>
+  </header>
+  <div class="wrap">
+    <div>
+      <div class="panel">
+        <h2>1. הפרטים שלך</h2>
+        <div class="grid2" id="fields"></div>
+      </div>
+      <div class="panel">
+        <h2>2. בחירת עיצוב</h2>
+        <div class="themes" id="themes"></div>
+      </div>
+      <div class="panel">
+        <h2>3. יצירת הכרטיס</h2>
+        <button class="gbtn" id="make">✨ צור את הכרטיס</button>
+        <div class="out" id="out">
+          <label>הקישור לכרטיס שלך
+            <input id="link" readonly dir="ltr">
+          </label>
+          <div class="row">
+            <button class="gbtn" id="copy">📋 העתק קישור</button>
+            <a class="gbtn alt" id="open" target="_blank" style="text-decoration:none">פתח את הכרטיס</a>
+          </div>
+          <div id="outqr" class="outqr"></div>
+          <p class="small">
+            <b>להעברה לטלפון:</b> סרקו את ה-QR עם הטלפון, ובכרטיס שנפתח לחצו "הוסף למסך הבית".<br>
+            כל פרטי הכרטיס שמורים בתוך הקישור עצמו. אנחנו לא שומרים עליכם מידע.<br>
+            כדי לשנות פרטים, ערכו כאן וצרו קישור חדש.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="phone"><div id="preview"></div></div>
+    </div>
+  </div>
+  <div class="foot">כלי חינמי של <a href="https://bulu.ltd" target="_blank">BULU</a></div>
+</div>
+
+<div id="view"></div>
+
+<script>
+const THEMES=[
+ {id:'blue',n:'כחול קלאסי',bg:'#eef3fb',sf:'#ffffff',pr:'#1d5fd1',tx:'#14213d',mu:'#5b6b86',hd:'linear-gradient(135deg,#1d5fd1,#4f8cff)',ht:'#fff',bt:'#fff'},
+ {id:'night',n:'לילה',bg:'#0f1420',sf:'#1a2233',pr:'#5b9dff',tx:'#e9eef8',mu:'#9aa6bd',hd:'linear-gradient(135deg,#1a2233,#2b3a5c)',ht:'#fff',bt:'#0f1420'},
+ {id:'gold',n:'שחור-זהב',bg:'#111111',sf:'#1c1c1c',pr:'#d4af37',tx:'#f3ead2',mu:'#b8ab88',hd:'linear-gradient(135deg,#000,#3a2f0b)',ht:'#d4af37',bt:'#111'},
+ {id:'green',n:'טבע',bg:'#eef6ef',sf:'#ffffff',pr:'#2e7d32',tx:'#1b3320',mu:'#5d7a62',hd:'linear-gradient(135deg,#2e7d32,#66bb6a)',ht:'#fff',bt:'#fff'},
+ {id:'orange',n:'כתום אנרגטי',bg:'#fff5ec',sf:'#ffffff',pr:'#ef6c00',tx:'#3b2412',mu:'#8a6a52',hd:'linear-gradient(135deg,#ef6c00,#ffa040)',ht:'#fff',bt:'#fff'},
+ {id:'purple',n:'סגול מלכותי',bg:'#f4effb',sf:'#ffffff',pr:'#6a1b9a',tx:'#2a1538',mu:'#7a6488',hd:'linear-gradient(135deg,#4a148c,#9c4dcc)',ht:'#fff',bt:'#fff'},
+ {id:'sea',n:'טורקיז ים',bg:'#ebf8f8',sf:'#ffffff',pr:'#00838f',tx:'#0f3033',mu:'#557a7d',hd:'linear-gradient(135deg,#00838f,#26c6da)',ht:'#fff',bt:'#fff'},
+ {id:'wine',n:'יין',bg:'#fbefef',sf:'#ffffff',pr:'#8e1b2e',tx:'#3a1219',mu:'#8a5f67',hd:'linear-gradient(135deg,#6d0f20,#b23a4e)',ht:'#fff',bt:'#fff'},
+ {id:'mini',n:'מינימליסטי',bg:'#ffffff',sf:'#f4f4f4',pr:'#222222',tx:'#222222',mu:'#777777',hd:'#f4f4f4',ht:'#222',bt:'#fff'},
+ {id:'wood',n:'עץ חם',bg:'#f7f0e6',sf:'#fffaf3',pr:'#7b4a24',tx:'#3b2613',mu:'#8a7158',hd:'linear-gradient(135deg,#5d3a1a,#a0703f)',ht:'#fff',bt:'#fff'},
+ {id:'neon',n:'ניאון',bg:'#0b0b16',sf:'#15152a',pr:'#00e5ff',tx:'#e6f7ff',mu:'#8fa3c0',hd:'linear-gradient(135deg,#ff00c8,#00e5ff)',ht:'#fff',bt:'#0b0b16'},
+ {id:'sky',n:'שמיים',bg:'#f0f7ff',sf:'#ffffff',pr:'#0277bd',tx:'#102a43',mu:'#5f7894',hd:'linear-gradient(180deg,#4fc3f7,#b3e5fc)',ht:'#0b3a5c',bt:'#fff'},
+ {id:'navy',n:'נייבי-זהב',bg:'#f5f3ec',sf:'#ffffff',pr:'#1a2b4c',tx:'#1a2b4c',mu:'#6b7590',hd:'linear-gradient(135deg,#0d1b36,#1a2b4c)',ht:'#e2c275',bt:'#e2c275'},
+ {id:'rose',n:'ורוד עדין',bg:'#fdf1f4',sf:'#ffffff',pr:'#c2185b',tx:'#3d1424',mu:'#8a6372',hd:'linear-gradient(135deg,#c2185b,#f06292)',ht:'#fff',bt:'#fff'},
+ {id:'olive',n:'זית',bg:'#f3f4ea',sf:'#ffffff',pr:'#5f6b1f',tx:'#2b3010',mu:'#727a55',hd:'linear-gradient(135deg,#4b5518,#8d9a3c)',ht:'#fff',bt:'#fff'},
+ {id:'red',n:'אדום נועז',bg:'#fff1f0',sf:'#ffffff',pr:'#d32f2f',tx:'#330f0f',mu:'#8a5a5a',hd:'linear-gradient(135deg,#b71c1c,#ef5350)',ht:'#fff',bt:'#fff'}
+];
+const FIELDS=[
+ ['c','שם הכרטיס *','לדוגמה: עזריה נכסים'],
+ ['n','שם מלא','לדוגמה: עזריה כהן'],
+ ['t','תפקיד','לדוגמה: מתווך נדל"ן'],
+ ['b','שם העסק',''],
+ ['s','סלוגן (שורה אחת)','',1],
+ ['p','טלפון','050-0000000'],
+ ['w','וואטסאפ','אם שונה מהטלפון'],
+ ['e','מייל',''],
+ ['u','אתר','example.co.il'],
+ ['a','כתובת (לניווט)','רחוב, עיר'],
+ ['fb','פייסבוק','קישור לעמוד'],
+ ['ig','אינסטגרם','קישור לעמוד'],
+ ['li','לינקדאין','קישור לפרופיל'],
+ ['yt','יוטיוב','קישור לערוץ'],
+ ['tk','טיקטוק','קישור לחשבון'],
+ ['l','קישור לתמונה או ללוגו','https://...',1],
+ ['ab','אודות / שירותים','כמה שורות על העסק',1,1]
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>!u?'':(/^https?:\/\//i.test(u)?u:'https://'+u);
+const intl=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='972'+d.slice(1);return d;};
+
+/* --- קידוד הכרטיס לתוך הקישור --- */
+function b64u(u8){let s='';for(const c of u8)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s);return Uint8Array.from(b,c=>c.charCodeAt(0));}
+async function enc(o){
+  const bytes=new TextEncoder().encode(JSON.stringify(o));
+  if(window.CompressionStream){
+    const st=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    return 'z'+b64u(new Uint8Array(await new Response(st).arrayBuffer()));
+  }
+  return 'b'+b64u(bytes);
+}
+async function dec(code){
+  let bytes=unb64u(code.slice(1));
+  if(code[0]==='z'){
+    const st=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    bytes=new Uint8Array(await new Response(st).arrayBuffer());
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+const base=()=>location.href.split('#')[0];
+
+function qrSvg(text){
+  if(!window.qrcode)return 'לא ניתן לטעון QR';
+  for(const lvl of ['M','L']){try{const q=qrcode(0,lvl);q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:1,scalable:true});}catch(e){}}
+  return 'הכרטיס ארוך מדי ל-QR. קצרו את טקסט האודות';
+}
+function vars(th){return `--bg:${th.bg};--sf:${th.sf};--pr:${th.pr};--tx:${th.tx};--mu:${th.mu};--hd:${th.hd};--ht:${th.ht};--bt:${th.bt}`;}
+
+/* --- בניית הכרטיס --- */
+function renderCard(d,link,live){
+  const th=THEMES.find(x=>x.id===d.th)||THEMES[0];
+  const title=d.c||'שם הכרטיס';
+  const who=d.n||d.c||'';
+  const initial=(who.trim()[0]||'★');
+  const av=d.l?`<img class="av" src="${esc(url(d.l))}" alt="">`:`<div class="av">${esc(initial)}</div>`;
+  const wa=intl(d.w||d.p);
+  const acts=[
+    d.p&&`<a class="act" href="tel:${esc(d.p.replace(/[^\d+]/g,''))}"><b>📞</b>חיוג</a>`,
+    wa&&`<a class="act" href="https://wa.me/${wa}" target="_blank"><b>💬</b>וואטסאפ</a>`,
+    d.e&&`<a class="act" href="mailto:${esc(d.e)}"><b>✉️</b>מייל</a>`,
+    d.a&&`<a class="act" href="https://waze.com/ul?q=${encodeURIComponent(d.a)}&navigate=yes" target="_blank"><b>📍</b>ניווט</a>`,
+    d.u&&`<a class="act" href="${esc(url(d.u))}" target="_blank"><b>🌐</b>אתר</a>`
+  ].filter(Boolean).join('');
+  const socN={fb:'פייסבוק',ig:'אינסטגרם',li:'לינקדאין',yt:'יוטיוב',tk:'טיקטוק'};
+  const soc=Object.keys(socN).filter(k=>d[k]).map(k=>`<a href="${esc(url(d[k]))}" target="_blank">${socN[k]}</a>`).join('');
+  return `<div class="cd" style="${vars(th)}">
+    <div class="hd"><h1>${esc(title)}</h1><span>כרטיס ביקור דיגיטלי</span></div>
+    <div class="qr">${link?qrSvg(link):'ה-QR יופיע אחרי מילוי שם הכרטיס'}</div>
+    <div class="qrl">סרקו כדי לקבל את הכרטיס</div>
+    <div class="pf">${av}
+      ${who?`<p class="nm">${esc(who)}</p>`:''}
+      ${(d.t||d.b)?`<div class="ti">${esc([d.t,d.b].filter(Boolean).join(' · '))}</div>`:''}
+      ${d.s?`<div class="sl" dir="auto">${esc(d.s)}</div>`:''}
+    </div>
+    ${acts?`<div class="acts">${acts}</div>`:''}
+    ${(d.p||d.e)?`<button class="btn" data-a="vcf">👤 שמור באנשי הקשר</button>`:''}
+    ${soc?`<div class="soc">${soc}</div>`:''}
+    ${d.a?`<div class="qrl">📍 ${esc(d.a)}</div>`:''}
+    ${d.ab?`<div class="ab"><h3>אודות</h3>${esc(d.ab)}</div>`:''}
+    <button class="btn alt" data-a="share">📤 שתף את הכרטיס</button>
+    ${live&&!isStandalone()?`<button class="btn alt" data-a="install">📲 הוסף למסך הבית</button>
+    <div class="ins" id="ins"><b>באייפון (Safari):</b> לחצו על כפתור השיתוף ⬆️ ואז "הוסף למסך הבית".<br><b>באנדרואיד (Chrome):</b> לחצו על ⋮ למעלה ואז "הוספה למסך הבית".</div>`:''}
+    <div class="cf">נוצר בחינם ב-<a href="${esc(base())}" target="_blank">מחולל הכרטיסים של BULU</a></div>
+  </div>`;
+}
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+
+function vcard(d){
+  const e=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);
+  const L=['BEGIN:VCARD','VERSION:3.0',`N:;${e(d.n||d.c)};;;`,`FN:${e(d.n||d.c)}`];
+  if(d.b||d.c)L.push(`ORG:${e(d.b||d.c)}`);
+  if(d.t)L.push(`TITLE:${e(d.t)}`);
+  if(d.p)L.push(`TEL;TYPE=CELL:${d.p}`);
+  if(d.e)L.push(`EMAIL:${e(d.e)}`);
+  if(d.u)L.push(`URL:${url(d.u)}`);
+  if(d.a)L.push(`ADR:;;${e(d.a)};;;;`);
+  L.push(`NOTE:${e('כרטיס ביקור דיגיטלי: '+location.href)}`,'END:VCARD');
+  return L.join('\r\n');
+}
+function bindCard(root,d){
+  root.onclick=async ev=>{
+    const b=ev.target.closest('[data-a]');if(!b)return;
+    const a=b.dataset.a;
+    if(a==='vcf'){
+      const blob=new Blob([vcard(d)],{type:'text/vcard;charset=utf-8'});
+      const u=URL.createObjectURL(blob);const x=document.createElement('a');
+      x.href=u;x.download=(d.n||d.c||'contact')+'.vcf';document.body.appendChild(x);x.click();x.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),3000);
+    }else if(a==='share'){
+      const link=root.dataset.link||location.href;
+      if(navigator.share){try{await navigator.share({title:d.c,text:(d.c||'')+' - כרטיס ביקור דיגיטלי',url:link});}catch(e){}}
+      else{try{await navigator.clipboard.writeText(link);b.textContent='✅ הקישור הועתק';}catch(e){}}
+    }else if(a==='install'){
+      const i=root.querySelector('#ins');if(i)i.classList.toggle('show');
+    }
+  };
+}
+function setIcon(d){
+  const th=THEMES.find(x=>x.id===d.th)||THEMES[0];
+  const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d');
+  g.fillStyle=th.pr;g.fillRect(0,0,180,180);
+  g.fillStyle=th.bt;g.font='bold 100px system-ui,Arial';g.textAlign='center';g.textBaseline='middle';
+  g.fillText(((d.c||'★').trim()[0]),90,98);
+  const u=c.toDataURL('image/png');$('ico').href=u;$('aico').href=u;
+  document.querySelector('meta[name=theme-color]').content=th.pr;
+}
+
+/* --- מצב צפייה בכרטיס --- */
+async function showCard(code){
+  try{
+    const d=await dec(code);
+    $('gen').style.display='none';
+    document.title=d.c||'כרטיס ביקור';
+    const th=THEMES.find(x=>x.id===d.th)||THEMES[0];
+    document.body.classList.add('viewing');document.body.style.setProperty('--bgb',th.bg);
+    setIcon(d);
+    const v=$('view');v.dataset.link=location.href;
+    v.innerHTML=renderCard(d,location.href,true);
+    bindCard(v,d);
+    return true;
+  }catch(e){return false;}
+}
+
+/* --- מצב מחולל --- */
+let theme='blue',lastLink='',timer;
+function readForm(){
+  const d={th:theme};
+  FIELDS.forEach(f=>{const v=$('f_'+f[0]).value.trim();if(v)d[f[0]]=v;});
+  return d;
+}
+async function update(){
+  const d=readForm();
+  lastLink=d.c?base()+'#c='+await enc(d):'';
+  const p=$('preview');p.dataset.link=lastLink;
+  p.innerHTML=renderCard(d,lastLink,false);
+  bindCard(p,d);
+}
+function initGen(prefill){
+  $('fields').innerHTML=FIELDS.map(f=>`<label class="${f[3]?'full':''}">${f[1]}
+    ${f[4]?`<textarea id="f_${f[0]}" placeholder="${esc(f[2])}"></textarea>`:`<input id="f_${f[0]}" placeholder="${esc(f[2])}" ${['p','w','e','u','l','fb','ig','li','yt','tk'].includes(f[0])?'dir="ltr"':''}>`}
+  </label>`).join('');
+  $('themes').innerHTML=THEMES.map(t=>`<button class="th" data-t="${t.id}"><i style="background:${t.hd};border:1px solid #0001"></i>${t.n}</button>`).join('');
+  if(prefill){theme=prefill.th||theme;FIELDS.forEach(f=>{if(prefill[f[0]])$('f_'+f[0]).value=prefill[f[0]];});}
+  const mark=()=>document.querySelectorAll('.th').forEach(b=>b.classList.toggle('on',b.dataset.t===theme));
+  mark();
+  $('themes').onclick=e=>{const b=e.target.closest('.th');if(!b)return;theme=b.dataset.t;mark();$('out').classList.remove('show');update();};
+  $('fields').oninput=()=>{$('out').classList.remove('show');clearTimeout(timer);timer=setTimeout(update,250);};
+  $('make').onclick=async()=>{
+    clearTimeout(timer);await update();
+    if(!lastLink){alert('יש למלא לפחות את שם הכרטיס');$('f_c').focus();return;}
+    $('link').value=lastLink;$('open').href=lastLink;
+    $('outqr').innerHTML=qrSvg(lastLink);
+    $('out').classList.add('show');
+  };
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(lastLink);$('copy').textContent='✅ הועתק';setTimeout(()=>$('copy').textContent='📋 העתק קישור',2000);}catch(e){$('link').select();}};
+  update();
+}
+
+(async()=>{
+  const h=location.hash;
+  if(h.startsWith('#c=')&&await showCard(h.slice(3)))return;
+  let pre=null;
+  if(h.startsWith('#e=')){try{pre=await dec(h.slice(3));}catch(e){}}
+  initGen(pre);
+})();
+window.addEventListener('hashchange',()=>location.reload());
+</script>
+</body>
+</html>
