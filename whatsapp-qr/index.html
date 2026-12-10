@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מחולל QR לוואטסאפ עם הודעה מוכנה – חינם | BULU</title>
+  <meta name="description" content="צרו בחינם קוד QR וקישור שפותחים צ'אט וואטסאפ עם העסק שלכם, עם הודעת פתיחה כתובה מראש. הורדה ל-PNG ו-SVG וכרטיס מוכן להדפסה.">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon-512.png">
+  <link rel="canonical" href="https://tools.bulu.ltd/whatsapp-qr/">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <style>
+    .wq { display: grid; gap: 18px; }
+    @media (min-width: 860px) { .wq { grid-template-columns: 1fr 340px; align-items: start; } main.wide { max-width: 1000px; } .wq-side { position: sticky; top: 12px; } }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { background: #e8eef7; color: #1e2a3a; border: 0; border-radius: 20px; padding: 6px 12px; font: inherit; font-size: .9rem; cursor: pointer; }
+    .chip:hover { background: #d6e1f0; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .row > * { flex: 1 1 140px; }
+    .opts { display: flex; gap: 14px; flex-wrap: wrap; }
+    .opts label { font-weight: normal; display: flex; align-items: center; gap: 6px; }
+    .opts input { width: auto; }
+    input[type=color] { height: 44px; padding: 4px; }
+    .err { color: #d33; font-size: .9rem; min-height: 1.2em; display: block; }
+    .preview { text-align: center; }
+    .qr-title { font-weight: bold; font-size: 1.15rem; margin: 0 0 8px; color: #1e2a3a; min-height: 1.4em; }
+    #qrbox { background: #fff; border: 1px solid #e1e4e8; border-radius: 12px; padding: 10px; width: 100%; max-width: 300px; margin: 0 auto; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; color: #999; font-size: .9rem; }
+    #qrbox svg { width: 100%; height: 100%; }
+    .linkbox { direction: ltr; text-align: left; font-family: Consolas, monospace; font-size: .85rem; background: #fafafa; border: 1px solid #e1e4e8; border-radius: 8px; padding: 8px; word-break: break-all; margin: 10px 0; }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btns .btn { padding: 10px 8px; font-size: .95rem; text-align: center; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .ok { color: #1a8f3c; font-weight: bold; font-size: .9rem; min-height: 1.2em; }
+    #print-card { display: none; }
+    @media print {
+      body > header, body > footer, main, #cookie-bar { display: none !important; }
+      #print-card { display: flex !important; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100vh; padding: 0 8%; box-sizing: border-box; }
+      #print-card h2 { margin: 0 0 4mm; color: #1e2a3a; font-size: var(--ts); }
+      #print-card .pq { width: 78%; }
+      #print-card .pq svg { width: 100%; height: auto; display: block; }
+      #print-card p { margin: 3mm 0 0; color: #444; font-size: var(--ss); }
+    }
+  </style>
+  <style id="page-size">@page { size: A6; margin: 8mm; }</style>
+</head>
+<body>
+  <header><a href="/">← מחוללים | BULU</a></header>
+  <main class="wide">
+    <h1>💬 QR לוואטסאפ עם הודעה מוכנה</h1>
+    <p class="lead">מי שסורק מגיע ישר לצ'אט איתכם, עם הודעה שכבר כתובה. מדביקים על השלט, בחנות או על כרטיס הביקור.</p>
+    <p class="note">הכול קורה בדפדפן שלך. המספר, ההודעה והלוגו לא נשלחים לשום מקום.</p>
+
+    <div class="wq">
+      <div>
+        <div class="card">
+          <div class="field">
+            <label for="phone">מספר הוואטסאפ של העסק <span class="req">*</span></label>
+            <input id="phone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel">
+            <span class="err" id="phone-err"></span>
+          </div>
+          <div class="field">
+            <label for="msg">הודעת פתיחה (לא חובה)</label>
+            <span class="hint">זה מה שיופיע כבר כתוב אצל מי שסורק. הוא יכול לערוך לפני השליחה.</span>
+            <textarea id="msg" rows="3" placeholder="היי, הגעתי מהשלט בחנות"></textarea>
+            <div class="chips" id="chips"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h2>עיצוב</h2>
+          <div class="field">
+            <label for="title">כותרת מעל ה-QR</label>
+            <input id="title" value="סרקו ושלחו לנו הודעה">
+          </div>
+          <div class="row field">
+            <div><label for="color">צבע ה-QR</label><input id="color" type="color" value="#1e2a3a"></div>
+            <div><label for="size">גודל כרטיס להדפסה</label>
+              <select id="size"><option value="A6">A6 (גלויה)</option><option value="A5">A5 (חצי דף)</option></select></div>
+          </div>
+          <span class="err" id="color-err"></span>
+          <div class="field">
+            <label>לוגו באמצע</label>
+            <div class="opts">
+              <label><input type="radio" name="logo" value="bulu" checked> פרפר BULU</label>
+              <label><input type="radio" name="logo" value="mine"> הלוגו שלי</label>
+              <label><input type="radio" name="logo" value="none"> בלי לוגו</label>
+            </div>
+            <input id="logo-file" type="file" accept="image/*" style="display:none;margin-top:8px">
+            <span class="hint" id="logo-hint" style="display:none">התמונה נשארת במחשב שלך. עדיף לוגו מרובע על רקע לבן או שקוף.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wq-side">
+        <div class="card preview">
+          <p class="qr-title" id="qr-title"></p>
+          <div id="qrbox">הקלידו מספר טלפון כדי לראות את הקוד</div>
+          <div class="linkbox" id="link">—</div>
+          <div class="btns">
+            <button class="btn" id="b-copy" disabled>📋 העתקת קישור</button>
+            <button class="btn secondary" id="b-test" disabled>🔎 בדיקה</button>
+            <button class="btn" id="b-png" disabled>⬇️ PNG להדפסה</button>
+            <button class="btn secondary" id="b-svg" disabled>⬇️ SVG</button>
+          </div>
+          <button class="btn" id="b-print" style="width:100%;margin-top:8px" disabled>🖨️ כרטיס מוכן להדפסה</button>
+          <p class="ok" id="ok"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="print-card"><h2 id="pc-title"></h2><div class="pq" id="pc-qr"></div><p id="pc-sub"></p></div>
+
+  <footer><a href="https://bulu.ltd">BULU</a> · <a href="/privacy/">פרטיות</a> · <a href="#" onclick="buluCookieSettings();return false">עוגיות</a></footer>
+  <script>
+  (function () {
+    const $ = id => document.getElementById(id);
+    const KEY = 'bulu-whatsapp-qr';
+    const EXAMPLES = ['אשמח לקבוע תור', 'מה המחיר של ', 'ראיתי אתכם ב', 'היי, הגעתי מהשלט בחנות'];
+    let logoSrc = null, logoImg = null, wa = '', matrix = null;
+
+    // ---- טלפון: 05X / 0X / +972 / 972 → 972XXXXXXXXX ----
+    function normPhone(raw) {
+      let d = (raw || '').replace(/\D/g, '');
+      if (d.startsWith('00972')) d = d.slice(2);
+      if (d.startsWith('972')) d = '0' + d.slice(3);
+      if (/^05\d{8}$/.test(d) || /^07\d{8}$/.test(d) || /^0[2-489]\d{7}$/.test(d)) return '972' + d.slice(1);
+      return null;
+    }
+    function prettyPhone(intl) {
+      const l = '0' + intl.slice(3);
+      return l.length === 10 ? l.slice(0, 3) + '-' + l.slice(3) : l.slice(0, 2) + '-' + l.slice(2);
+    }
+
+    // ---- לוגו ----
+    function setLogo(src) {
+      logoSrc = src; logoImg = null;
+      if (!src) return render();
+      const im = new Image();
+      im.onload = () => { logoImg = im; render(); };
+      im.src = src;
+    }
+    function toDataURL(url) {
+      return fetch(url).then(r => r.blob()).then(b => new Promise(res => { const f = new FileReader(); f.onload = () => res(f.result); f.readAsDataURL(b); }));
+    }
+    let buluLogo = null;
+    toDataURL('/assets/butterfly.png').then(d => { buluLogo = d; if (logoMode() === 'bulu') setLogo(d); }).catch(() => {});
+    const logoMode = () => document.querySelector('input[name=logo]:checked').value;
+
+    // ---- QR ----
+    function makeMatrix(text) {
+      const q = qrcode(0, 'H'); q.addData(unescape(encodeURIComponent(text))); q.make();
+      const n = q.getModuleCount(), m = [];
+      for (let r = 0; r < n; r++) { m.push([]); for (let c = 0; c < n; c++) m[r].push(q.isDark(r, c)); }
+      return m;
+    }
+    // אזור הלוגו: בערך 22% מרוחב הקוד, מיושר למודולים
+    function logoBox(n) {
+      if (!logoSrc) return null;
+      let s = Math.round(n * 0.22); if ((n - s) % 2) s++;
+      const a = (n - s) / 2; return { a, b: a + s };
+    }
+    function buildSVG(m, color, withTitle) {
+      const n = m.length, q = 4, size = n + q * 2, box = logoBox(n);
+      let p = '';
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+        if (!m[r][c]) continue;
+        if (box && r >= box.a - 1 && r < box.b + 1 && c >= box.a - 1 && c < box.b + 1) continue;
+        p += 'M' + (c + q) + ' ' + (r + q) + 'h1v1h-1z';
+      }
+      let logo = '';
+      if (box) {
+        const s = box.b - box.a, x = box.a + q, pad = s * 0.08;
+        logo = '<rect x="' + (x - 0.5) + '" y="' + (x - 0.5) + '" width="' + (s + 1) + '" height="' + (s + 1) + '" rx="' + (s * 0.18) + '" fill="#fff"/>' +
+               '<image href="' + logoSrc + '" x="' + (x + pad) + '" y="' + (x + pad) + '" width="' + (s - pad * 2) + '" height="' + (s - pad * 2) + '" preserveAspectRatio="xMidYMid meet"/>';
+      }
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges">' +
+        '<rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + p + '" fill="' + color + '"/>' + logo + '</svg>';
+    }
+    function buildPNG(m, color, px) {
+      const n = m.length, q = 4, size = n + q * 2, k = Math.ceil(px / size), cv = document.createElement('canvas');
+      cv.width = cv.height = size * k;
+      const g = cv.getContext('2d'), box = logoBox(n);
+      g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = color;
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+        if (!m[r][c]) continue;
+        if (box && r >= box.a - 1 && r < box.b + 1 && c >= box.a - 1 && c < box.b + 1) continue;
+        g.fillRect((c + q) * k, (r + q) * k, k, k);
+      }
+      if (box && logoImg) {
+        const s = (box.b - box.a) * k, x = (box.a + q) * k, pad = s * 0.08, rad = s * 0.18;
+        g.fillStyle = '#fff'; g.beginPath();
+        if (g.roundRect) g.roundRect(x - k / 2, x - k / 2, s + k, s + k, rad); else g.rect(x - k / 2, x - k / 2, s + k, s + k);
+        g.fill();
+        const w = s - pad * 2, ratio = logoImg.width / logoImg.height;
+        const dw = ratio >= 1 ? w : w * ratio, dh = ratio >= 1 ? w / ratio : w;
+        g.drawImage(logoImg, x + pad + (w - dw) / 2, x + pad + (w - dh) / 2, dw, dh);
+      }
+      return cv;
+    }
+
+    // ניגודיות: QR בהיר מדי לא ייסרק
+    function tooLight(hex) {
+      const v = parseInt(hex.slice(1), 16), r = v >> 16, g = (v >> 8) & 255, b = v & 255;
+      return (0.299 * r + 0.587 * g + 0.114 * b) > 150;
+    }
+
+    function render() {
+      const raw = $('phone').value.trim(), intl = normPhone(raw), msg = $('msg').value.trim();
+      const title = $('title').value.trim(), color = $('color').value;
+      $('qr-title').textContent = title;
+      $('phone-err').textContent = raw && !intl ? 'מספר לא תקין. לדוגמה: 050-1234567' : '';
+      $('phone').classList.toggle('invalid', !!(raw && !intl));
+      $('color-err').textContent = tooLight(color) ? 'הצבע בהיר מדי – יש סיכוי שהקוד לא ייסרק. עדיף צבע כהה.' : '';
+      const ready = !!intl;
+      ['b-copy', 'b-test', 'b-png', 'b-svg', 'b-print'].forEach(b => $(b).disabled = !ready);
+      save();
+      if (!ready) { wa = ''; matrix = null; $('link').textContent = '—'; $('qrbox').textContent = 'הקלידו מספר טלפון כדי לראות את הקוד'; return; }
+      wa = 'https://wa.me/' + intl + (msg ? '?text=' + encodeURIComponent(msg) : '');
+      $('link').textContent = wa;
+      matrix = makeMatrix(wa);
+      $('qrbox').innerHTML = buildSVG(matrix, color);
+    }
+
+    function download(name, href) { const a = document.createElement('a'); a.download = name; a.href = href; document.body.append(a); a.click(); a.remove(); }
+    function flash(t) { $('ok').textContent = t; clearTimeout(flash.t); flash.t = setTimeout(() => $('ok').textContent = '', 2500); }
+
+    $('b-copy').onclick = () => {
+      (navigator.clipboard ? navigator.clipboard.writeText(wa) : Promise.reject()).then(() => flash('✔ הקישור הועתק'), () => {
+        const t = document.createElement('textarea'); t.value = wa; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); flash('✔ הקישור הועתק');
+      });
+    };
+    $('b-test').onclick = () => window.open(wa, '_blank', 'noopener');
+    $('b-png').onclick = () => {
+      if (logoSrc && !logoImg) return flash('הלוגו עוד נטען, נסו שוב');
+      download('whatsapp-qr.png', buildPNG(matrix, $('color').value, 2000).toDataURL('image/png'));
+    };
+    $('b-svg').onclick = () => {
+      const url = URL.createObjectURL(new Blob([buildSVG(matrix, $('color').value)], { type: 'image/svg+xml' }));
+      download('whatsapp-qr.svg', url); setTimeout(() => URL.revokeObjectURL(url), 2000);
+    };
+    $('b-print').onclick = () => {
+      const a5 = $('size').value === 'A5';
+      $('page-size').textContent = '@page { size: ' + (a5 ? 'A5' : 'A6') + '; margin: ' + (a5 ? 12 : 8) + 'mm; }';
+      const pc = $('print-card');
+      pc.style.setProperty('--ts', a5 ? '28pt' : '18pt'); pc.style.setProperty('--ss', a5 ? '13pt' : '10pt');
+      $('pc-title').textContent = $('title').value.trim();
+      $('pc-qr').innerHTML = buildSVG(matrix, $('color').value);
+      $('pc-sub').textContent = 'או שלחו הודעה ל-\u2066' + prettyPhone(normPhone($('phone').value)) + '\u2069';
+      window.print();
+    };
+
+    // הודעות לדוגמה
+    EXAMPLES.forEach(t => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = t.trim() + (t.endsWith(' ') ? '...' : '');
+      b.onclick = () => { const m = $('msg'); m.value = t; m.focus(); m.setSelectionRange(t.length, t.length); render(); };
+      $('chips').append(b);
+    });
+
+    // לוגו
+    document.querySelectorAll('input[name=logo]').forEach(r => r.onchange = () => {
+      const v = logoMode();
+      $('logo-file').style.display = $('logo-hint').style.display = v === 'mine' ? 'block' : 'none';
+      if (v === 'bulu') setLogo(buluLogo);
+      else if (v === 'none') setLogo(null);
+      else if ($('logo-file').files[0]) $('logo-file').onchange(); else setLogo(null);
+    });
+    $('logo-file').onchange = () => {
+      const f = $('logo-file').files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => setLogo(r.result); r.readAsDataURL(f);
+    };
+
+    // שמירה בדפדפן בלבד (בלי הלוגו)
+    function save() { try { localStorage.setItem(KEY, JSON.stringify({ phone: $('phone').value, msg: $('msg').value, title: $('title').value, color: $('color').value, size: $('size').value })); } catch (e) {} }
+    try { const d = JSON.parse(localStorage.getItem(KEY)) || {}; for (const k in d) if ($(k)) $(k).value = d[k]; } catch (e) {}
+
+    ['phone', 'msg', 'title', 'color', 'size'].forEach(id => $(id).addEventListener('input', render));
+    render();
+  })();
+  </script>
+  <script src="/assets/cookies.js"></script>
+</body>
+</html>
