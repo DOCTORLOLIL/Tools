@@ -491,6 +491,11 @@ async function renderAuth(){
   const {data}=await sb.from('cards').select('slug,data,views').eq('owner',user.id).order('created_at');
   $('mine').innerHTML=(data||[]).length?'<li><b>הכרטיסים שלי</b></li>'+data.map(c=>`<li><span><b>${esc(c.data.c||c.slug)}</b> · <a href="${esc(base()+'?'+c.slug)}" target="_blank" dir="ltr">?${esc(c.slug)}</a> · 👁 ${c.views}</span><span class="row" style="margin:0"><button class="gbtn alt" data-stats="${esc(c.slug)}">סטטיסטיקה</button><button class="gbtn alt" data-leads="${esc(c.slug)}">פניות</button><button class="gbtn alt" data-edit="${esc(c.slug)}">עריכה</button><button class="gbtn alt" data-del="${esc(c.slug)}" style="color:#c62828">מחיקה</button></span></li><li class="leads" id="ld_${esc(c.slug)}" style="display:none"></li>`).join(''):'';
   $('mine').onclick=async e=>{
+    const dlb=e.target.closest('[data-dl]');
+    if(dlb){if(!confirm('למחוק את הפנייה הזו?'))return;
+      const {error}=await sb.from('card_leads').delete().eq('id',Number(dlb.dataset.dl));
+      if(error){alert('המחיקה נכשלה: '+error.message);return;}
+      dlb.parentElement.remove();return;}
     const sbt=e.target.closest('[data-stats]');
     if(sbt){const box=$('ld_'+sbt.dataset.stats);
       if(box.style.display!=='none'&&box.dataset.m==='s'){box.style.display='none';return;}
@@ -508,8 +513,8 @@ async function renderAuth(){
     if(lb){const box=$('ld_'+lb.dataset.leads);
       if(box.style.display!=='none'&&box.dataset.m==='l'){box.style.display='none';return;}
       box.dataset.m='l';
-      const {data:L}=await sb.from('card_leads').select('name,phone,created_at').eq('slug',lb.dataset.leads).order('created_at',{ascending:false}).limit(200);
-      box.innerHTML=(L&&L.length)?'<div style="width:100%">'+L.map(x=>`<div style="padding:4px 0">${esc(x.name)} · <a href="tel:${esc(x.phone)}" dir="ltr">${esc(x.phone)}</a> · <span class="small">${new Date(x.created_at).toLocaleString('he-IL')}</span></div>`).join('')+'</div>':'<span class="small">אין עדיין פניות</span>';
+      const {data:L}=await sb.from('card_leads').select('id,name,phone,created_at').eq('slug',lb.dataset.leads).order('created_at',{ascending:false}).limit(200);
+      box.innerHTML=(L&&L.length)?'<div style="width:100%">'+L.map(x=>`<div style="padding:4px 0">${esc(x.name)} · <a href="tel:${esc(x.phone)}" dir="ltr">${esc(x.phone)}</a> · <span class="small">${new Date(x.created_at).toLocaleString('he-IL')}</span> <button class="gbtn alt" data-dl="${x.id}" style="padding:4px 10px;font-size:13px;color:#c62828">מחיקה</button></div>`).join('')+'</div>':'<span class="small">אין עדיין פניות</span>';
       box.style.display='';return;}
     const b=e.target.closest('[data-edit]');if(!b)return;
     const c=data.find(x=>x.slug===b.dataset.edit);
