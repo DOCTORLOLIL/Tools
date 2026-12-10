@@ -57,31 +57,40 @@ textarea{min-height:80px;resize:vertical}
 .slugrow input{margin:0}
 .foot{text-align:center;color:#8a93a6;font-size:13px;padding:10px}
 /* ===== הכרטיס ===== */
-.cd{background:var(--bg);color:var(--tx);max-width:480px;margin:auto;padding-bottom:20px;min-height:100%}
-.cd .hd{background:var(--hd);color:var(--ht);padding:26px 16px 70px;text-align:center}
-.cd .hd h1{margin:0;font-size:24px;line-height:1.3}
-.cd .hd span{display:block;font-size:14px;opacity:.85;margin-top:4px}
-.cd .qr{background:#fff;width:190px;height:190px;margin:-56px auto 0;padding:8px;border-radius:18px;box-shadow:0 6px 20px #0003;display:flex;align-items:center;justify-content:center;font-size:12px;color:#888;text-align:center}
-.cd .qr svg{width:100%;height:100%}
-.cd .qrl{text-align:center;font-size:12px;color:var(--mu);margin-top:6px}
-.cd .pf{text-align:center;padding:16px 16px 6px}
-.cd .av{width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--pr);color:var(--bt);font-size:38px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;border:3px solid var(--sf)}
-.cd .nm{font-size:22px;font-weight:800;margin:0}
+.cd{background:var(--bg);color:var(--tx);max-width:480px;margin:auto;padding-bottom:24px;min-height:100%;position:relative}
+.cd .cover{height:170px;background:var(--hd) center/cover no-repeat}
+.cd .logo{width:120px;height:120px;border-radius:50%;margin:-62px auto 0;border:4px solid var(--sf);box-shadow:0 4px 14px #0003;background:var(--pr) center/cover no-repeat;color:var(--bt);font-size:52px;font-weight:800;display:flex;align-items:center;justify-content:center;position:relative}
+.cd .pf{text-align:center;padding:12px 18px 4px}
+.cd .nm{font-size:24px;font-weight:800;margin:0}
 .cd .ti{color:var(--mu);margin-top:4px}
-.cd .sl{margin-top:8px;font-style:italic;color:var(--pr)}
-.cd .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:10px;padding:10px 16px}
-.cd .act{background:var(--sf);border-radius:16px;padding:12px 4px;text-align:center;text-decoration:none;color:var(--tx);font-size:13px;box-shadow:0 2px 8px #0001}
-.cd .act b{display:block;font-size:24px;margin-bottom:4px}
-.cd .btn{display:block;margin:12px 16px;padding:14px;border-radius:14px;background:var(--pr);color:var(--bt);text-align:center;font-weight:700;border:0;width:calc(100% - 32px);font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}
-.cd .btn.alt{background:transparent;color:var(--pr);border:2px solid var(--pr)}
-.cd .soc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 16px}
-.cd .soc a{background:var(--sf);color:var(--pr);padding:8px 14px;border-radius:20px;text-decoration:none;font-size:14px;font-weight:600;box-shadow:0 2px 6px #0001}
-.cd .ab{background:var(--sf);margin:12px 16px;padding:14px;border-radius:14px;line-height:1.7;white-space:pre-wrap}
-.cd .ab h3{margin:0 0 6px;font-size:16px;color:var(--pr)}
-.cd .ins{display:none;background:var(--sf);margin:0 16px;padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.7}
+.cd .sl{margin-top:10px;font-weight:700;font-size:17px}
+.cd .icons{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px;padding:18px 14px 8px}
+.cd .ic{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--tx);font-size:14px;font-weight:600;text-align:center}
+.cd .ic i{width:62px;height:62px;border-radius:50%;border:2px solid var(--pr);background:var(--sf);display:flex;align-items:center;justify-content:center;color:var(--pr);box-shadow:0 2px 8px #0001}
+.cd .ic svg{width:30px;height:30px;fill:currentColor}
+.cd .save{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 18px 8px;padding:16px;border-radius:40px;background:var(--sf);color:var(--pr);border:3px solid var(--pr);font:inherit;font-size:21px;font-weight:800;width:calc(100% - 36px);cursor:pointer;box-shadow:0 4px 16px #0002}
+.cd .save b{font-size:30px;line-height:1}
+.cd .sec{display:flex;align-items:center;gap:12px;margin:24px 18px 10px;font-size:20px;font-weight:800;color:var(--tx)}
+.cd .sec:before,.cd .sec:after{content:"";flex:1;height:1px;background:var(--mu);opacity:.6}
+.cd .ab{padding:0 20px;line-height:1.8;white-space:pre-wrap;text-align:center}
+.cd .gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 18px}
+.cd .gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;background:var(--sf)}
+.cd .vid{margin:0 18px 12px;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.cd .vid iframe{width:100%;height:100%;border:0;display:block}
+.cd .addr{text-align:center;color:var(--mu);font-size:14px;margin-top:10px}
+.cd .btn{display:block;margin:12px 18px;padding:13px;border-radius:14px;background:transparent;color:var(--pr);border:2px solid var(--pr);text-align:center;font:inherit;font-weight:700;font-size:16px;width:calc(100% - 36px);cursor:pointer}
+.cd .ins{display:none;background:var(--sf);margin:0 18px;padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.7}
 .cd .ins.show{display:block}
-.cd .cf{text-align:center;font-size:12px;color:var(--mu);margin-top:14px}
+.cd .cf{text-align:center;font-size:12px;color:var(--mu);margin-top:16px}
 .cd .cf a{color:var(--mu)}
+.qrv{position:fixed;inset:0;z-index:50;background:var(--hd);color:var(--ht);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+.qrv.show{display:flex}
+.qrv h1{margin:0;font-size:26px}
+.qrv .st{opacity:.85;margin-top:-8px}
+.qrv .big{background:#fff;padding:14px;border-radius:22px;width:min(86vw,62vh,520px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:#888;box-shadow:0 10px 30px #0004}
+.qrv .big svg{width:100%;height:100%}
+.qrv button{background:transparent;color:var(--ht);border:2px solid var(--ht);border-radius:30px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer}
+.phone .qrv{position:absolute}
 body.viewing{background:var(--bgb,#fff)}
 :root{color-scheme:only light}
 body.viewing .cd{min-height:100vh}
@@ -188,10 +197,13 @@ const FIELDS=[
  ['li','לינקדאין','קישור לפרופיל'],
  ['yt','יוטיוב','קישור לערוץ'],
  ['tk','טיקטוק','קישור לחשבון'],
- ['l','תמונה או לוגו','קישור לתמונה, או העלאה מהמחשב',1],
- ['ab','אודות / שירותים','כמה שורות על העסק',1,1]
+ ['l','לוגו (עגול)','קישור לתמונה, או העלאה מהמחשב',1],
+ ['cv','תמונת רקע עליונה','קישור לתמונה, או העלאה מהמחשב',1],
+ ['ab','אודות / שירותים','כמה שורות על העסק',1,1],
+ ['gl','גלריית תמונות','קישור לתמונה בכל שורה, או העלאה מהמחשב',1,1],
+ ['vd','סרטוני יוטיוב','קישור לסרטון ביוטיוב בכל שורה',1,1]
 ];
-const LTR=['p','w','e','u','l','fb','ig','li','yt','tk'];
+const LTR=['gl','vd','p','w','e','u','l','cv','fb','ig','li','yt','tk'];
 const SLUG_RE=/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -230,42 +242,69 @@ function vars(th){return `--bg:${th.bg};--sf:${th.sf};--pr:${th.pr};--tx:${th.tx
 function linkify(t){return t.replace(/(?<![@\w.\/])((?:https?:\/\/)?(?:[\w-]+\.)+[a-z]{2,}(?:\/[^\s<]*)?)/gi,m=>`<a href="${/^https?:/i.test(m)?m:'https://'+m}" target="_blank" style="color:var(--pr)">${m}</a>`);}
 
 /* --- בניית הכרטיס --- */
+const ICO={
+ phone:'M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z',
+ mail:'M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z',
+ wa:'M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11 11 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2z',
+ web:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.6C8.9 5.5 8.4 6.7 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4z',
+ pin:'M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z',
+ fb:'M14 8V6.5c0-.7.2-1.2 1.2-1.2H17V2.2A23 23 0 0 0 14.5 2C12 2 10.5 3.5 10.5 6.2V8H8v3.4h2.5V22H14V11.4h2.7l.4-3.4H14z',
+ ig:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM17 2H7a5 5 0 0 0-5 5v10a5 5 0 0 0 5 5h10a5 5 0 0 0 5-5V7a5 5 0 0 0-5-5zm3.2 15a3.2 3.2 0 0 1-3.2 3.2H7A3.2 3.2 0 0 1 3.8 17V7A3.2 3.2 0 0 1 7 3.8h10A3.2 3.2 0 0 1 20.2 7v10z',
+ yt:'M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z',
+ tk:'M16.6 2h-3.2v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.1a6.1 6.1 0 1 0 5.3 6.1V8.6a7.7 7.7 0 0 0 4.4 1.4V6.8a4.5 4.5 0 0 1-4.4-4.8z',
+ li:'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z'
+};
+const svg=k=>`<svg viewBox="0 0 24 24"><path d="${ICO[k]}"/></svg>`;
 function renderCard(d,link,live,owner){
   const th=THEMES.find(x=>x.id===d.th)||THEMES[0];
   const title=d.c||'שם הכרטיס';
-  const who=d.n||d.c||'';
-  const initial=(who.trim()[0]||'★');
-  const av=d.l?`<img class="av" src="${esc(url(d.l))}" alt="">`:`<div class="av">${esc(initial)}</div>`;
+  const who=d.n||'';
+  const initial=((d.c||who).trim()[0]||'★');
+  const logo=d.l?`<div class="logo" style="background-image:url('${esc(url(d.l))}');background-color:var(--sf)"></div>`:`<div class="logo">${esc(initial)}</div>`;
+  const cover=d.cv?` style="background-image:url('${esc(url(d.cv))}')"`:'';
   const wa=intl(d.w||d.p);
-  const acts=[
-    d.p&&`<a class="act" href="tel:${esc(d.p.replace(/[^\d+]/g,''))}"><b>📞</b>חיוג</a>`,
-    wa&&`<a class="act" href="https://wa.me/${wa}" target="_blank"><b>💬</b>וואטסאפ</a>`,
-    d.e&&`<a class="act" href="mailto:${esc(d.e)}"><b>✉️</b>מייל</a>`,
-    d.a&&`<a class="act" href="https://waze.com/ul?q=${encodeURIComponent(d.a)}&navigate=yes" target="_blank"><b>📍</b>ניווט</a>`,
-    d.u&&`<a class="act" href="${esc(url(d.u))}" target="_blank"><b>🌐</b>אתר</a>`
+  const I=(k,href,label,blank)=>`<a class="ic" href="${esc(href)}"${blank?' target="_blank"':''}><i>${svg(k)}</i>${label}</a>`;
+  const icons=[
+    d.p&&I('phone','tel:'+d.p.replace(/[^\d+]/g,''),'חיוג'),
+    d.e&&I('mail','mailto:'+d.e,'אימייל'),
+    wa&&I('wa','https://wa.me/'+wa,'וואטסאפ',1),
+    d.u&&I('web',url(d.u),'אתר',1),
+    d.a&&I('pin','https://waze.com/ul?q='+encodeURIComponent(d.a)+'&navigate=yes','ניווט',1),
+    d.fb&&I('fb',url(d.fb),'פייסבוק',1),
+    d.ig&&I('ig',url(d.ig),'אינסטגרם',1),
+    d.yt&&I('yt',url(d.yt),'יוטיוב',1),
+    d.tk&&I('tk',url(d.tk),'טיקטוק',1),
+    d.li&&I('li',url(d.li),'לינקדאין',1)
   ].filter(Boolean).join('');
-  const socN={fb:'פייסבוק',ig:'אינסטגרם',li:'לינקדאין',yt:'יוטיוב',tk:'טיקטוק'};
-  const soc=Object.keys(socN).filter(k=>d[k]).map(k=>`<a href="${esc(url(d[k]))}" target="_blank">${socN[k]}</a>`).join('');
+  const lines=t=>String(t||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const gal=lines(d.gl).map(u=>`<a href="${esc(url(u))}" target="_blank"><img src="${esc(url(u))}" alt="" loading="lazy"></a>`).join('');
+  const vids=lines(d.vd).map(u=>{const m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen title="סרטון"></iframe></div>`:'';}).join('');
   return `<div class="cd" style="${vars(th)}">
-    <div class="hd" ${owner?'':'style="padding-bottom:26px"'}><h1>${esc(title)}</h1><span>כרטיס ביקור דיגיטלי</span></div>
-    ${owner?`<div class="qr">${link?qrSvg(link):'ה-QR יופיע אחרי מילוי שם הכרטיס'}</div>
-    <div class="qrl">סרקו כדי לקבל את הכרטיס</div>`:''}
-    <div class="pf">${av}
-      ${who?`<p class="nm">${esc(who)}</p>`:''}
-      ${(d.t||d.b)?`<div class="ti">${esc([d.t,d.b].filter(Boolean).join(' · '))}</div>`:''}
+    <div class="cover"${cover}></div>
+    ${logo}
+    <div class="pf">
+      <p class="nm">${esc(title)}</p>
+      ${(who||d.t)?`<div class="ti">${esc([who,d.t,d.b].filter(Boolean).join(' · '))}</div>`:(d.b?`<div class="ti">${esc(d.b)}</div>`:'')}
       ${d.s?`<div class="sl" dir="auto">${esc(d.s)}</div>`:''}
     </div>
-    ${acts?`<div class="acts">${acts}</div>`:''}
-    ${(d.p||d.e)?`<button class="btn" data-a="vcf">👤 שמור באנשי הקשר</button>`:''}
-    ${soc?`<div class="soc">${soc}</div>`:''}
-    ${d.a?`<div class="qrl">📍 ${esc(d.a)}</div>`:''}
-    ${d.ab?`<div class="ab"><h3>אודות</h3>${linkify(esc(d.ab))}</div>`:''}
-    <button class="btn alt" data-a="share">📤 שתף את הכרטיס</button>
-    ${!owner&&link?`<button class="btn alt" data-a="qr">📱 הצג QR לסריקה</button>
-    <div class="qr" id="qrb" style="display:none;margin:6px auto 0">${qrSvg(link)}</div>`:''}
-    ${live&&!isStandalone()?`<button class="btn alt" data-a="install">📲 הוסף למסך הבית</button>
+    ${icons?`<div class="icons">${icons}</div>`:''}
+    ${(d.p||d.e)?`<button class="save" data-a="vcf">שמור אותי באנשי הקשר <b>+</b></button>`:''}
+    ${d.a?`<div class="addr">📍 ${esc(d.a)}</div>`:''}
+    ${d.ab?`<div class="sec">אודותינו</div><div class="ab">${linkify(esc(d.ab))}</div>`:''}
+    ${gal?`<div class="sec">גלריה</div><div class="gal">${gal}</div>`:''}
+    ${vids?`<div class="sec">סרטונים</div>${vids}`:''}
+    <div style="height:10px"></div>
+    <button class="btn" data-a="share">📤 שתף את הכרטיס</button>
+    ${link?`<button class="btn" data-a="qr">📱 הצג QR לסריקה</button>`:''}
+    ${live&&!isStandalone()?`<button class="btn" data-a="install">📲 הוסף למסך הבית</button>
     <div class="ins" id="ins"><b>באייפון (Safari):</b> לחצו על כפתור השיתוף ⬆️ ואז "הוסף למסך הבית".<br><b>באנדרואיד (Chrome):</b> לחצו על ⋮ למעלה ואז "הוספה למסך הבית".</div>`:''}
     <div class="cf">נוצר בחינם ב-<a href="${esc(base())}" target="_blank">מחולל הכרטיסים של BULU</a></div>
+    ${link?`<div class="qrv${owner?' show':''}" id="qrv">
+      <h1>${esc(title)}</h1><div class="st">כרטיס ביקור דיגיטלי</div>
+      <div class="big">${qrSvg(link)}</div>
+      <div>סרקו כדי לקבל את הכרטיס</div>
+      <button data-a="qrclose">הצג את הכרטיס</button>
+    </div>`:''}
   </div>`;
 }
 
@@ -295,7 +334,9 @@ function bindCard(root,d){
       if(navigator.share){try{await navigator.share({title:d.c,text:(d.c||'')+' - כרטיס ביקור דיגיטלי',url:link});}catch(e){}}
       else{try{await navigator.clipboard.writeText(link);b.textContent='✅ הקישור הועתק';}catch(e){}}
     }else if(a==='qr'){
-      const q=root.querySelector('#qrb');if(q){q.style.display=q.style.display==='none'?'flex':'none';if(q.style.display==='flex')q.scrollIntoView({behavior:'smooth',block:'center'});}
+      const q=root.querySelector('#qrv');if(q)q.classList.add('show');
+    }else if(a==='qrclose'){
+      const q=root.querySelector('#qrv');if(q)q.classList.remove('show');
     }else if(a==='install'){
       const i=root.querySelector('#ins');if(i)i.classList.toggle('show');
     }
@@ -355,7 +396,7 @@ async function update(){
   if(user&&SLUG_RE.test(slug)){SHARE=base()+'?'+slug;lastLink=SHARE+'&o';}
   else{SHARE=d.c?base()+'#c='+await enc(d):'';lastLink=SHARE?SHARE+'&o=1':'';}
   const p=$('preview');p.dataset.link=SHARE;
-  p.innerHTML=renderCard(d,SHARE,false,true);
+  p.innerHTML=renderCard(d,SHARE,false,false);
   bindCard(p,d);
 }
 function msg(id,t,err){const m=$(id);m.textContent=t||'';m.classList.toggle('err',!!err);}
@@ -366,7 +407,7 @@ async function renderAuth(){
   const {data:{session}}=await sb.auth.getSession();
   user=session?session.user:null;
   $('f_slug').disabled=!user||!!editing;
-  $('upl').style.display=user?'':'none';
+  document.querySelectorAll('.upl').forEach(x=>x.style.display=user?'':'none');
   if(!user){
     box.innerHTML=`<p class="small" style="margin-top:0">התחברו עם המייל כדי לקבל <b>קישור קצר</b>, להעלות לוגו ולערוך את הכרטיס בכל זמן. בלי התחברות מקבלים קישור ארוך.</p>
       <div class="auth"><input id="email" type="email" dir="ltr" placeholder="your@email.com"><button class="gbtn" id="login">שלחו לי קישור התחברות</button></div>`;
@@ -404,19 +445,20 @@ async function checkSlug(){
   msg('slugmsg',data?'הכתובת הזו תפוסה, נסו אחרת':'✅ הכתובת פנויה',!!data);
 }
 
-async function uploadImage(file){
+async function uploadImage(file,field){
   if(!user||!file)return;
   msg('slugmsg','מעלה תמונה...');
   try{
     const img=await createImageBitmap(file);
-    const sc=Math.min(1,400/Math.max(img.width,img.height));
+    const sc=Math.min(1,(field==='l'?400:1000)/Math.max(img.width,img.height));
     const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     const blob=await new Promise(r=>c.toBlob(r,'image/webp',0.85));
     const path=`${user.id}/${Date.now()}.webp`;
     const {error}=await sb.storage.from('card-images').upload(path,blob,{contentType:'image/webp'});
     if(error)throw error;
-    $('f_l').value=sb.storage.from('card-images').getPublicUrl(path).data.publicUrl;
+    const pub=sb.storage.from('card-images').getPublicUrl(path).data.publicUrl;
+    if(field==='gl'){const t=$('f_gl');t.value=(t.value.trim()?t.value.trim()+'\n':'')+pub;}else $('f_'+field).value=pub;
     msg('slugmsg','✅ התמונה הועלתה');update();
   }catch(e){msg('slugmsg','שגיאה בהעלאת התמונה: '+(e.message||e),1);}
 }
@@ -450,15 +492,15 @@ async function save(){
 async function initGen(prefill){
   $('slugpre').textContent=base().replace(/^https?:\/\//,'')+'?';
   $('fields').innerHTML=FIELDS.map(f=>`<label class="${f[3]?'full':''}">${f[1]}
-    ${f[4]?`<textarea id="f_${f[0]}" placeholder="${esc(f[2])}"></textarea>`:`<input id="f_${f[0]}" placeholder="${esc(f[2])}" ${LTR.includes(f[0])?'dir="ltr"':''}>`}
-    ${f[0]==='l'?`<input type="file" id="upl" accept="image/*" style="display:none;margin-top:6px">`:''}
+    ${f[4]?`<textarea id="f_${f[0]}" placeholder="${esc(f[2])}" ${LTR.includes(f[0])?'dir="ltr"':''}></textarea>`:`<input id="f_${f[0]}" placeholder="${esc(f[2])}" ${LTR.includes(f[0])?'dir="ltr"':''}>`}
+    ${['l','cv','gl'].includes(f[0])?`<input type="file" class="upl" data-f="${f[0]}" accept="image/*" ${f[0]==='gl'?'multiple':''} style="display:none;margin-top:6px">`:''}
   </label>`).join('');
   $('themes').innerHTML=THEMES.map(t=>`<button class="th" data-t="${t.id}"><i style="background:${t.hd};border:1px solid #0001"></i>${t.n}</button>`).join('');
   if(prefill)fillForm(prefill);
   document.querySelectorAll('.th').forEach(b=>b.classList.toggle('on',b.dataset.t===theme));
   $('themes').onclick=e=>{const b=e.target.closest('.th');if(!b)return;theme=b.dataset.t;document.querySelectorAll('.th').forEach(x=>x.classList.toggle('on',x===b));$('out').classList.remove('show');update();};
   $('fields').oninput=()=>{$('out').classList.remove('show');clearTimeout(timer);timer=setTimeout(update,250);};
-  $('upl').onchange=e=>uploadImage(e.target.files[0]);
+  document.querySelectorAll('.upl').forEach(x=>x.onchange=async e=>{for(const f of [...e.target.files])await uploadImage(f,x.dataset.f);x.value='';});
   $('f_slug').oninput=()=>{$('f_slug').value=$('f_slug').value.toLowerCase().replace(/[^a-z0-9-]/g,'');$('out').classList.remove('show');clearTimeout(slugTimer);slugTimer=setTimeout(()=>{checkSlug();update();},400);};
   $('make').onclick=save;
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(SHARE);$('copy').textContent='✅ הועתק';setTimeout(()=>$('copy').textContent='📋 העתק קישור',2000);}catch(e){$('slink').select();}};
