@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מחולל חתימת מייל בחינם | BULU</title>
+<meta name="description" content="צרו חתימת מייל מעוצבת בעברית או באנגלית, בחינם: 6 תבניות, לוגו, רשתות חברתיות וכפתור וואטסאפ. מעתיקים ומדביקים ב-Gmail, Outlook או בטלפון.">
+<link rel="canonical" href="https://tools.bulu.ltd/signature/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-512.png">
+<meta name="theme-color" content="#14a3a3">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#f6f1e7;color:#1b2333}
+a{color:#0d7f7f}
+.top{background:#fff;padding:12px 18px;box-shadow:0 1px 4px #0001}
+.top a{text-decoration:none;font-weight:700;color:#1b2333}
+#gen{max-width:1180px;margin:auto;padding:16px}
+#gen>header{text-align:center;padding:10px 0 18px}
+#gen>header h1{margin:0 0 6px;font-size:28px}
+#gen>header p{margin:0;color:#5b6577}
+.wrap{display:grid;grid-template-columns:1fr 520px;gap:22px;align-items:start}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px #0001;margin-bottom:18px}
+.panel h2{margin:0 0 12px;font-size:19px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;color:#3a4459}
+label .h{font-weight:400;color:#8a93a6;font-size:12px}
+input,select,textarea{width:100%;margin-top:4px;padding:10px;border:1px solid #d9d3c4;border-radius:10px;font:inherit;font-size:15px;background:#fff}
+input[type=color]{padding:2px;height:42px}
+input:focus,select:focus{outline:2px solid #14a3a3;border-color:transparent}
+.ltr{direction:ltr;text-align:left}
+.seg{display:flex;gap:6px;margin-top:4px}
+.seg button{flex:1;padding:9px;border:2px solid #e5dfd1;border-radius:10px;background:#fff;font:inherit;cursor:pointer}
+.seg button.on{border-color:#14a3a3;background:#e6f6f6;font-weight:700}
+.swatches{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.swatches button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ccc;cursor:pointer}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.th{border:2px solid #e5dfd1;border-radius:12px;background:#fff;padding:10px 6px;cursor:pointer;font:inherit;font-size:14px}
+.th.on{border-color:#14a3a3;box-shadow:0 0 0 2px #14a3a355;font-weight:700}
+.btn{background:#14a3a3;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.btn.alt{background:#e6f6f6;color:#0d7f7f}
+.btn.sm{padding:8px 12px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.small{font-size:13px;color:#6b7487;line-height:1.6}
+.sticky{position:sticky;top:12px}
+.mail{border:1px solid #e3e0d8;border-radius:12px;overflow:hidden;background:#fff}
+.mail .bar{background:#f1f3f4;padding:8px 12px;font-size:13px;color:#5f6368}
+.mail .body{padding:18px;overflow:auto;min-height:160px}
+.mail .body p{margin:0 0 14px;color:#888;font-size:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1b2333;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+.upl{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.thumb{max-width:70px;max-height:50px;border-radius:6px;border:1px solid #eee}
+details{border:1px solid #e5dfd1;border-radius:12px;padding:10px 14px;margin-bottom:8px;background:#fffdf8}
+summary{cursor:pointer;font-weight:700}
+details ol{margin:8px 0 2px;padding-inline-start:22px;line-height:1.8}
+textarea#code{min-height:120px;font-family:monospace;font-size:12px;direction:ltr}
+footer{text-align:center;color:#8a93a6;font-size:13px;padding:20px}
+footer a{color:#8a93a6}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">← מחוללים | BULU</a></div>
+<div id="gen">
+<header>
+  <h1>✉️ מחולל חתימת מייל</h1>
+  <p>ממלאים, בוחרים עיצוב, מעתיקים ומדביקים ב-Gmail, ב-Outlook או בטלפון. בחינם ובלי הרשמה.</p>
+</header>
+<div class="wrap">
+<div>
+  <section class="panel">
+    <h2>1. פרטים</h2>
+    <div class="grid2">
+      <label>שם מלא<input id="name" placeholder="ישראל ישראלי"></label>
+      <label>תפקיד<input id="title" placeholder="מנהל שיווק"></label>
+      <label class="full">שם העסק<input id="company" placeholder="שם העסק"></label>
+      <label>טלפון<input id="phone" class="ltr" inputmode="tel" placeholder="050-1234567"></label>
+      <label>וואטסאפ <span class="h">(אם שונה מהטלפון)</span><input id="wa" class="ltr" inputmode="tel" placeholder="050-1234567"></label>
+      <label>מייל<input id="email" class="ltr" inputmode="email" placeholder="name@example.com"></label>
+      <label>אתר<input id="web" class="ltr" placeholder="www.example.com"></label>
+      <label class="full">כתובת<input id="addr" placeholder="רחוב הרצל 1, תל אביב"></label>
+      <label class="full">שורה חופשית / סלוגן<input id="slogan" placeholder="שירות אישי מאז 2010"></label>
+    </div>
+    <p class="small">כל השדות לא חובה. שדה ריק לא יופיע בחתימה.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2. רשתות חברתיות <span class="h small">(קישור לעמוד)</span></h2>
+    <div class="grid2">
+      <label>פייסבוק<input id="s_facebook" class="ltr" placeholder="facebook.com/..."></label>
+      <label>אינסטגרם<input id="s_instagram" class="ltr" placeholder="instagram.com/..."></label>
+      <label>לינקדאין<input id="s_linkedin" class="ltr" placeholder="linkedin.com/in/..."></label>
+      <label>טיקטוק<input id="s_tiktok" class="ltr" placeholder="tiktok.com/@..."></label>
+      <label>יוטיוב<input id="s_youtube" class="ltr" placeholder="youtube.com/@..."></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. לוגו או תמונה</h2>
+    <div class="upl">
+      <input type="file" id="file" accept="image/png,image/jpeg,image/gif" hidden>
+      <button class="btn alt sm" id="upBtn" type="button">📤 העלאת תמונה</button>
+      <img id="thumb" class="thumb" alt="" hidden>
+      <button class="btn alt sm" id="rmLogo" type="button" hidden>הסרה</button>
+      <span id="upMsg" class="small"></span>
+    </div>
+    <label style="margin-top:10px">או קישור לתמונה<input id="logo" class="ltr" placeholder="https://i.imgur.com/....png"></label>
+    <p class="small">
+      תמונה שמעלים כאן נשמרת אצלנו בכתובת ציבורית, כי בלי זה תוכנות המייל לא יכולות להציג אותה. היא מוקטנת אוטומטית.
+      <br>מעדיפים קישור משלכם? העלו את התמונה ל-<a href="https://imgur.com/upload" target="_blank" rel="noopener">Imgur</a> או ל-<a href="https://postimages.org" target="_blank" rel="noopener">postimages</a>, לחצו קליק ימני על התמונה ← "העתק כתובת תמונה", והדביקו כאן. Google Drive לא מומלץ, כי Gmail חוסם הרבה פעמים תמונות משם.
+    </p>
+    <label style="margin-top:8px">צורת התמונה
+      <select id="logoShape"><option value="sq">כמו שהיא (לוגו)</option><option value="round">עגולה (תמונת פנים)</option></select>
+    </label>
+  </section>
+
+  <section class="panel">
+    <h2>4. עיצוב</h2>
+    <label>שפה וכיוון</label>
+    <div class="seg" id="langSeg"><button type="button" data-v="he" class="on">עברית (מימין לשמאל)</button><button type="button" data-v="en">English (LTR)</button></div>
+    <label style="margin-top:12px">צבע ראשי</label>
+    <div style="display:flex;gap:10px;align-items:center">
+      <input type="color" id="color" value="#14a3a3" style="width:70px">
+      <div class="swatches" id="sw"></div>
+    </div>
+    <label style="margin-top:12px">תבנית</label>
+    <div class="themes" id="themes"></div>
+  </section>
+
+  <section class="panel">
+    <h2>5. כפתור פעולה <span class="h small">(לא חובה)</span></h2>
+    <div class="grid2">
+      <label>סוג<select id="cta"><option value="">בלי כפתור</option><option value="wa">שלחו וואטסאפ</option><option value="meet">קבעו פגישה</option></select></label>
+      <label>טקסט הכפתור<input id="ctaText" placeholder="שלחו וואטסאפ"></label>
+      <label class="full" id="ctaUrlL" hidden>קישור לקביעת פגישה <span class="h">(Calendly, Google Calendar וכו')</span><input id="ctaUrl" class="ltr" placeholder="https://calendly.com/..."></label>
+    </div>
+  </section>
+</div>
+
+<div class="sticky">
+  <section class="panel">
+    <h2>תצוגה מקדימה</h2>
+    <div class="mail">
+      <div class="bar">הודעה חדשה</div>
+      <div class="body"><p id="hello">שלום,<br>...</p><div id="preview"></div></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="copyRich" type="button">📋 העתק חתימה</button>
+      <button class="btn alt" id="copyCode" type="button">&lt;/&gt; העתק קוד HTML</button>
+      <button class="btn alt sm" id="reset" type="button">ניקוי</button>
+    </div>
+    <p class="small">הטיוטה נשמרת רק בדפדפן שלך.</p>
+  </section>
+
+  <section class="panel">
+    <h2>איך מדביקים?</h2>
+    <p class="small">קודם לוחצים "העתק חתימה", ואז:</p>
+    <details open><summary>Gmail (מחשב)</summary><ol>
+      <li>גלגל השיניים ⚙️ למעלה ← "הצגת כל ההגדרות".</li>
+      <li>בלשונית "כללי" גוללים ל"חתימה" ← "יצירת חתימה חדשה" ונותנים שם.</li>
+      <li>לוחצים בתיבת החתימה ומדביקים (Ctrl+V).</li>
+      <li>מתחת בוחרים אותה ב"ברירות מחדל לחתימה", וגוללים למטה ל"שמירת השינויים".</li>
+    </ol></details>
+    <details><summary>Outlook שולחן עבודה (Windows)</summary><ol>
+      <li>קובץ ← אפשרויות ← דואר ← "חתימות...".</li>
+      <li>"חדש", נותנים שם, ומדביקים בתיבת העריכה (Ctrl+V).</li>
+      <li>בוחרים אותה ל"הודעות חדשות" ו"תשובות/העברות" ← אישור.</li>
+    </ol></details>
+    <details><summary>Outlook באתר (Outlook.com / Microsoft 365)</summary><ol>
+      <li>גלגל השיניים ⚙️ ← חשבונות (או "דואר") ← "חתימות".</li>
+      <li>"+ חתימה חדשה", נותנים שם ומדביקים (Ctrl+V).</li>
+      <li>בוחרים אותה כברירת מחדל ולוחצים "שמור".</li>
+    </ol></details>
+    <details><summary>Apple Mail (Mac)</summary><ol>
+      <li>Mail ← הגדרות ← "חתימות".</li>
+      <li>בוחרים חשבון ולוחצים "+".</li>
+      <li>מבטלים את הסימון ב"השתמש תמיד בגופן ברירת המחדל שלי", ומדביקים (Cmd+V).</li>
+      <li>אם תמונה לא מוצגת מיד, היא תופיע בהודעה שנשלחת.</li>
+    </ol></details>
+    <details><summary>טלפון (Gmail / iPhone)</summary><ol>
+      <li><b>הכי פשוט:</b> פותחים את הדף הזה בטלפון, ממלאים, ולוחצים "העתק חתימה".</li>
+      <li><b>iPhone, אפליקציית Mail:</b> הגדרות ← אפליקציות ← Mail ← חתימה ← מדביקים. אם העיצוב נעלם, מנערים את הטלפון ובוחרים "בטל שינוי מאפיינים".</li>
+      <li><b>אפליקציית Gmail:</b> היא תומכת רק בחתימה של טקסט רגיל. הדרך הטובה היא להגדיר את החתימה ב-Gmail במחשב (ראו למעלה). אפשר גם לכבות באפליקציה את "חתימה בנייד", ואז תישלח חתימת המחשב.</li>
+    </ol></details>
+    <details><summary>קוד HTML (למתקדמים)</summary>
+      <p class="small">לתוכנות שמבקשות קוד, כמו Thunderbird או מערכות דיוור:</p>
+      <textarea id="code" readonly></textarea>
+    </details>
+  </section>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<footer><a href="https://bulu.ltd">bulu.ltd</a> · <a href="/">מחוללים</a> · <a href="/privacy/">מדיניות פרטיות</a> · <a href="https://ko-fi.com/bulultd" target="_blank" rel="noopener">☕ תמיכה</a></footer>
+<script src="/assets/cookies.js"></script>
+<script>
+(function(){
+const SB_URL='https://tmkerfftptzxnbejvbvp.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRta2VyZmZ0cHR6eG5iZWp2YnZwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4ODAyODAsImV4cCI6MjExMjQ1NjI4MH0.K33FrEkfcMTmgk7FlnnjPUrgtAIvJhmAqxU3bgDlRas';
+const SITE='https://tools.bulu.ltd';
+const KEY='bulu-signature';
+const NETS=[['facebook','Facebook','פייסבוק'],['instagram','Instagram','אינסטגרם'],['linkedin','LinkedIn','לינקדאין'],['tiktok','TikTok','טיקטוק'],['youtube','YouTube','יוטיוב']];
+const FIELDS=['name','title','company','phone','wa','email','web','addr','slogan','logo','logoShape','cta','ctaText','ctaUrl','color'].concat(NETS.map(n=>'s_'+n[0]));
+const TPL=[['classic','קלאסית'],['side','לוגו בצד'],['bar','פס צבע'],['card','כרטיס'],['line','שורה אחת'],['bold','כפתור בולט']];
+const COLORS=['#14a3a3','#1d5fd1','#1e2a3a','#7b5cff','#1fa967','#d6336c','#e8590c','#b08900'];
+const $=id=>document.getElementById(id);
+let st={tpl:'classic',lang:'he'};
+const iconOk={}; // אילו אייקונים רשמיים קיימים באתר
+
+/* ---------- עזרים ---------- */
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>{u=(u||'').trim();if(!u)return'';if(/^(https?:|mailto:|tel:)/i.test(u))return u;return 'https://'+u.replace(/^\/+/,'')};
+const digits=p=>(p||'').replace(/[^\d+]/g,'');
+function waNum(p){let d=(p||'').replace(/\D/g,'');if(!d)return'';if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='972'+d.slice(1);return d}
+const show=u=>(u||'').replace(/^https?:\/\//,'').replace(/\/$/,'');
+function v(id){return ($(id).value||'').trim()}
+
+/* ---------- בניית החתימה ---------- */
+function data(){
+  const d={};FIELDS.forEach(f=>d[f]=v(f));
+  d.he=st.lang==='he';d.dir=d.he?'rtl':'ltr';d.al=d.he?'right':'left';d.op=d.he?'left':'right';
+  d.c=d.color||'#14a3a3';
+  d.L=d.he?{p:'טל׳',m:'מייל',w:'אתר',a:'כתובת',wa:'וואטסאפ'}:{p:'Phone',m:'Email',w:'Web',a:'Address',wa:'WhatsApp'};
+  const waN=waNum(d.wa||d.phone);
+  d.waLink=waN?'https://wa.me/'+waN:'';
+  if(d.cta==='wa'&&d.waLink){d.ctaLink=d.waLink;d.ctaLabel=d.ctaText||(d.he?'שלחו וואטסאפ':'Message on WhatsApp')}
+  else if(d.cta==='meet'&&d.ctaUrl){d.ctaLink=url(d.ctaUrl);d.ctaLabel=d.ctaText||(d.he?'קבעו פגישה':'Book a meeting')}
+  d.socials=NETS.filter(n=>d['s_'+n[0]]).map(n=>({k:n[0],href:url(d['s_'+n[0]]),label:d.he?n[2]:n[1]}));
+  return d;
+}
+const F='font-family:Arial,Helvetica,sans-serif;';
+function lnk(href,text,c,extra){return `<a href="${esc(href)}" style="color:${c};text-decoration:none;${extra||''}">${text}</a>`}
+function contactRows(d,inline){
+  const it=[];
+  if(d.phone)it.push([d.L.p,lnk('tel:'+digits(d.phone),`<span dir="ltr">${esc(d.phone)}</span>`,'#333333')]);
+  if(d.wa&&d.wa!==d.phone)it.push([d.L.wa,lnk(d.waLink,`<span dir="ltr">${esc(d.wa)}</span>`,'#333333')]);
+  if(d.email)it.push([d.L.m,lnk('mailto:'+d.email,esc(d.email),'#333333')]);
+  if(d.web)it.push([d.L.w,lnk(url(d.web),esc(show(d.web)),'#333333')]);
+  if(d.addr)it.push([d.L.a,esc(d.addr)]);
+  if(!it.length)return'';
+  if(inline)return it.map(x=>`<span style="color:${d.c};font-weight:bold;">${x[0]}:</span> ${x[1]}`).join(` <span style="color:#bbbbbb;">&nbsp;|&nbsp;</span> `);
+  return it.map(x=>`<tr><td style="${F}font-size:13px;line-height:20px;color:#333333;text-align:${d.al};padding:0;"><span style="color:${d.c};font-weight:bold;">${x[0]}:</span> ${x[1]}</td></tr>`).join('');
+}
+function socialsHtml(d){
+  if(!d.socials.length)return'';
+  return d.socials.map(s=>{
+    const inner=iconOk[s.k]
+      ?`<img src="${SITE}/assets/sig/${s.k}.png" width="22" height="22" alt="${esc(s.label)}" style="display:block;border:0;width:22px;height:22px;">`
+      :`<span style="${F}font-size:12px;color:${d.c};font-weight:bold;">${esc(s.label)}</span>`;
+    return `<td style="padding:0 ${d.he?'0':'6px'} 0 ${d.he?'6px':'0'};">${lnk(s.href,inner,d.c)}</td>`;
+  }).join('');
+}
+function socialsTable(d,pt){const s=socialsHtml(d);return s?`<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-top:${pt||8}px;" dir="${d.dir}"><tr>${s}</tr></table>`:''}
+function logoImg(d,size){
+  if(!d.logo)return'';
+  const r=d.logoShape==='round';
+  const w=r?size:size+30;
+  return `<img src="${esc(url(d.logo))}" alt="${esc(d.company||d.name)}" width="${w}" style="display:block;border:0;width:${w}px;max-width:${w}px;height:auto;${r?`border-radius:50%;height:${size}px;object-fit:cover;`:''}">`;
+}
+function ctaBtn(d,big){
+  if(!d.ctaLink)return'';
+  const pad=big?'10px 22px':'7px 16px',fs=big?15:13;
+  return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin-top:10px;"><tr><td bgcolor="${d.c}" style="background:${d.c};border-radius:6px;padding:${pad};text-align:center;">${lnk(d.ctaLink,esc(d.ctaLabel),'#ffffff',`${F}font-size:${fs}px;font-weight:bold;display:inline-block;`)}</td></tr></table>`;
+}
+function nameBlock(d,nameSize,nameColor){
+  let h='';
+  if(d.name)h+=`<tr><td style="${F}font-size:${nameSize}px;font-weight:bold;color:${nameColor||'#1b2333'};text-align:${d.al};line-height:1.3;padding:0;">${esc(d.name)}</td></tr>`;
+  const tc=[d.title,d.company].filter(Boolean).map(esc).join(' | ');
+  if(tc)h+=`<tr><td style="${F}font-size:13px;color:#666666;text-align:${d.al};padding:2px 0 6px;">${tc}</td></tr>`;
+  return h;
+}
+function sloganRow(d){return d.slogan?`<tr><td style="${F}font-size:12px;font-style:italic;color:${d.c};text-align:${d.al};padding:6px 0 0;">${esc(d.slogan)}</td></tr>`:''}
+function wrap(d,inner,extra){return `<table cellpadding="0" cellspacing="0" border="0" dir="${d.dir}" style="border-collapse:collapse;direction:${d.dir};${extra||''}">${inner}</table>`}
+function col(d,inner){return `<table cellpadding="0" cellspacing="0" border="0" dir="${d.dir}" style="border-collapse:collapse;direction:${d.dir};">${inner}</table>`}
+
+const T={
+  classic(d){
+    const logo=d.logo?`<tr><td style="padding:0 0 8px;text-align:${d.al};">${logoImg(d,60)}</td></tr>`:'';
+    return wrap(d,`${logo}${nameBlock(d,18)}${contactRows(d)}${sloganRow(d)}<tr><td style="text-align:${d.al};">${socialsTable(d)}${ctaBtn(d)}</td></tr>`);
+  },
+  side(d){
+    const right=col(d,`${nameBlock(d,18,d.c)}${contactRows(d)}${sloganRow(d)}<tr><td>${socialsTable(d)}${ctaBtn(d)}</td></tr>`);
+    if(!d.logo)return wrap(d,`<tr><td style="border-${d.al}:3px solid ${d.c};padding-${d.al}:12px;vertical-align:top;">${right}</td></tr>`);
+    return wrap(d,`<tr><td style="vertical-align:middle;padding-${d.op}:14px;">${logoImg(d,80)}</td><td style="border-${d.al}:2px solid ${d.c};padding-${d.al}:14px;vertical-align:top;">${right}</td></tr>`);
+  },
+  bar(d){
+    const logo=d.logo?`<td style="vertical-align:top;padding-${d.al}:16px;">${logoImg(d,56)}</td>`:'';
+    return wrap(d,`<tr><td width="5" bgcolor="${d.c}" style="background:${d.c};width:5px;font-size:0;line-height:0;">&nbsp;</td><td style="padding-${d.he?'right':'left'}:12px;vertical-align:top;">${col(d,`${nameBlock(d,19)}${contactRows(d)}${sloganRow(d)}<tr><td>${socialsTable(d)}${ctaBtn(d)}</td></tr>`)}</td>${logo}</tr>`);
+  },
+  card(d){
+    const logo=d.logo?`<td style="vertical-align:middle;padding-${d.op}:12px;" width="1">${logoImg(d,48)}</td>`:'';
+    const tc=[d.title,d.company].filter(Boolean).map(esc).join(' | ');
+    const head=`<tr><td bgcolor="${d.c}" style="background:${d.c};padding:12px 16px;">${col(d,`<tr>${logo}<td style="vertical-align:middle;">${d.name?`<div style="${F}font-size:18px;font-weight:bold;color:#ffffff;text-align:${d.al};">${esc(d.name)}</div>`:''}${tc?`<div style="${F}font-size:13px;color:#ffffff;text-align:${d.al};">${tc}</div>`:''}</td></tr>`)}</td></tr>`;
+    return wrap(d,`${head}<tr><td style="padding:12px 16px;">${col(d,`${contactRows(d)}${sloganRow(d)}<tr><td>${socialsTable(d)}${ctaBtn(d)}</td></tr>`)}</td></tr>`,`border:1px solid #dddddd;border-radius:8px;`);
+  },
+  line(d){
+    const parts=[];
+    if(d.name)parts.push(`<b style="color:${d.c};">${esc(d.name)}</b>`);
+    [d.title,d.company].filter(Boolean).forEach(x=>parts.push(esc(x)));
+    const top=parts.join(' <span style="color:#bbbbbb;">|</span> ');
+    const s=socialsHtml(d);
+    return wrap(d,`<tr><td style="${F}font-size:13px;color:#333333;text-align:${d.al};padding:0 0 4px;border-top:2px solid ${d.c};padding-top:6px;">${top}</td></tr><tr><td style="${F}font-size:12px;color:#333333;text-align:${d.al};">${contactRows(d,true)}</td></tr>${d.slogan?sloganRow(d):''}${s||d.ctaLink?`<tr><td>${s?`<table cellpadding="0" cellspacing="0" border="0" style="margin-top:6px;"><tr>${s}</tr></table>`:''}${ctaBtn(d)}</td></tr>`:''}`);
+  },
+  bold(d){
+    const logo=d.logo?`<tr><td style="padding:0 0 10px;text-align:${d.al};">${logoImg(d,64)}</td></tr>`:'';
+    return wrap(d,`${logo}<tr><td style="${F}font-size:24px;font-weight:bold;color:${d.c};text-align:${d.al};">${esc(d.name)}</td></tr>${[d.title,d.company].some(Boolean)?`<tr><td style="${F}font-size:14px;color:#444444;text-align:${d.al};padding:2px 0 8px;">${[d.title,d.company].filter(Boolean).map(esc).join(' · ')}</td></tr>`:''}<tr><td style="${F}font-size:13px;color:#333333;text-align:${d.al};line-height:20px;">${contactRows(d,true)}</td></tr>${sloganRow(d)}<tr><td>${ctaBtn(d,true)}${socialsTable(d,10)}</td></tr>`);
+  }
+};
+function build(){
+  const d=data();
+  const empty=!FIELDS.some(f=>f!=='color'&&f!=='logoShape'&&d[f]);
+  if(empty){d.name=d.he?'השם שלך':'Your Name';d.title=d.he?'התפקיד':'Title';d.company=d.he?'שם העסק':'Company'}
+  return `<div dir="${d.dir}" style="direction:${d.dir};text-align:${d.al};">${T[st.tpl](d)}</div>`;
+}
+
+/* ---------- רינדור ושמירה ---------- */
+function render(){
+  const html=build();
+  $('preview').innerHTML=html;
+  $('code').value=html;
+  $('hello').innerHTML=st.lang==='he'?'שלום,<br>...':'Hi,<br>...';
+  $('hello').dir=st.lang==='he'?'rtl':'ltr';
+  $('ctaUrlL').hidden=v('cta')!=='meet';
+  $('ctaText').placeholder=v('cta')==='meet'?(st.lang==='he'?'קבעו פגישה':'Book a meeting'):(st.lang==='he'?'שלחו וואטסאפ':'Message on WhatsApp');
+  const lg=v('logo');$('thumb').hidden=!lg;$('rmLogo').hidden=!lg;if(lg)$('thumb').src=url(lg);
+  save();
+}
+function save(){try{const o={tpl:st.tpl,lang:st.lang};FIELDS.forEach(f=>o[f]=$(f).value);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return;FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f]});if(o.tpl&&T[o.tpl])st.tpl=o.tpl;if(o.lang)st.lang=o.lang}catch(e){}}
+
+/* ---------- ממשק ---------- */
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+function drawThemes(){$('themes').innerHTML=TPL.map(t=>`<button type="button" class="th${t[0]===st.tpl?' on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')}
+function drawLang(){document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.lang))}
+$('themes').onclick=e=>{const t=e.target.closest('[data-t]');if(!t)return;st.tpl=t.dataset.t;drawThemes();render()};
+$('langSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st.lang=b.dataset.v;drawLang();render()};
+$('sw').innerHTML=COLORS.map(c=>`<button type="button" style="background:${c}" data-c="${c}" aria-label="${c}"></button>`).join('');
+$('sw').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;$('color').value=b.dataset.c;render()};
+document.querySelectorAll('input:not([type=file]),select').forEach(el=>el.addEventListener('input',render));
+
+$('copyRich').onclick=async()=>{
+  const html=build();
+  try{
+    await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([$('preview').innerText],{type:'text/plain'})})]);
+  }catch(e){
+    const r=document.createRange();r.selectNodeContents($('preview'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();
+  }
+  toast('החתימה הועתקה! עכשיו מדביקים בהגדרות המייל');
+};
+$('copyCode').onclick=async()=>{
+  try{await navigator.clipboard.writeText(build())}catch(e){$('code').select();document.execCommand('copy')}
+  toast('קוד ה-HTML הועתק');
+};
+$('reset').onclick=()=>{if(!confirm('למחוק את כל הפרטים?'))return;try{localStorage.removeItem(KEY)}catch(e){}FIELDS.forEach(f=>$(f).value='');$('color').value='#14a3a3';$('logoShape').value='sq';$('cta').value='';render()};
+
+/* ---------- העלאת לוגו ל-Supabase ---------- */
+$('upBtn').onclick=()=>$('file').click();
+$('rmLogo').onclick=()=>{$('logo').value='';render()};
+$('file').onchange=async()=>{
+  const f=$('file').files[0];$('file').value='';if(!f)return;
+  if(!/^image\/(png|jpeg|gif)$/.test(f.type)){$('upMsg').textContent='אפשר להעלות רק PNG, JPG או GIF';return}
+  $('upMsg').textContent='מעלה...';
+  try{
+    const blob=await shrink(f);
+    if(blob.size>300*1024)throw new Error('big');
+    const ext=blob.type==='image/png'?'png':blob.type==='image/gif'?'gif':'jpg';
+    const name=crypto.randomUUID()+'.'+ext;
+    const res=await fetch(`${SB_URL}/storage/v1/object/sig-logos/${name}`,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':blob.type,'x-upsert':'false'},body:blob});
+    if(!res.ok)throw new Error(res.status);
+    $('logo').value=`${SB_URL}/storage/v1/object/public/sig-logos/${name}`;
+    $('upMsg').textContent='✔ הועלה';render();
+  }catch(e){$('upMsg').textContent=e.message==='big'?'התמונה גדולה מדי (עד 300KB)':'ההעלאה נכשלה. אפשר להדביק קישור במקום.'}
+};
+// מקטין לרוחב 300 פיקסלים לכל היותר (GIF נשאר כמו שהוא, כדי לשמור על אנימציה)
+function shrink(f){
+  return new Promise((ok,bad)=>{
+    if(f.type==='image/gif')return ok(f);
+    const img=new Image();img.onload=()=>{
+      const k=Math.min(1,300/img.width,300/img.height);
+      if(k===1&&f.size<=300*1024){URL.revokeObjectURL(img.src);return ok(f)}
+      const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
+      c.toBlob(b=>b?ok(b):bad(new Error('x')),f.type==='image/png'?'image/png':'image/jpeg',.88);
+    };img.onerror=()=>bad(new Error('x'));img.src=URL.createObjectURL(f);
+  });
+}
+
+/* ---------- בדיקה אילו אייקונים רשמיים קיימים ---------- */
+NETS.forEach(n=>{const i=new Image();i.onload=()=>{iconOk[n[0]]=true;render()};i.src='/assets/sig/'+n[0]+'.png'});
+
+load();drawThemes();drawLang();render();
+})();
+</script>
+</body>
+</html>

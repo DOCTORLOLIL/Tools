@@ -139,6 +139,7 @@ footer a { color: #888; }
 .big-btn.plan { background: linear-gradient(135deg, #7b5cff, #5638d6); }
 .big-btn.wa { background: linear-gradient(135deg, #1fa967, #12804c); }
 .big-btn.card { background: linear-gradient(135deg, #1e2a3a, #3a4b63); }
+.big-btn.sig { background: linear-gradient(135deg, #14a3a3, #0d7f7f); }
 .big-icon { font-size: 2.6rem; }
 .big-title { font-size: 1.5rem; font-weight: bold; }
 .big-desc { opacity: .9; }
