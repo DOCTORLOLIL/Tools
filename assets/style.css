@@ -226,3 +226,27 @@ main.wide { max-width: 860px; }
 .email-box section { background: #f7f9fc; border-radius: 8px; padding: 8px 12px; margin: 8px 0 6px; }
 .email-box section h3 { border: none; font-size: 10pt; color: #777; margin: 0 0 4px; padding: 0; }
 .copy-btn { padding: 6px 14px; font-size: .9rem; margin-bottom: 8px; }
+/* מחולל פוסטים */
+.big-btn.posts { background: linear-gradient(135deg, #f58529, #d62976 50%, #4f5bd5); }
+.btn.small { padding: 6px 12px; font-size: .9rem; }
+.post-card { border: 1px solid #dde; border-radius: 10px; padding: 12px 14px; margin: 12px 0; break-inside: avoid; scroll-margin-top: 20px; }
+.post-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 1px solid #eee; padding-bottom: 6px; margin-bottom: 8px; }
+.post-date { color: #2f80ed; }
+.post-meta { color: #777; font-size: 9pt; }
+.sheet .post-hook { font-weight: bold; font-size: 11.5pt; margin-bottom: 6px; }
+.sheet .post-cta { font-weight: bold; color: #1e2a3a; margin-top: 6px; }
+.sheet .post-tags { color: #2f80ed; margin-top: 6px; font-size: 9.5pt; word-break: break-word; }
+.sheet .post-img { margin-top: 8px; background: #f7f9fc; border-radius: 6px; padding: 6px 8px; font-size: 9.5pt; color: #555; }
+.view-switch { display: flex; gap: 8px; justify-content: center; margin: 14px 0; flex-wrap: wrap; }
+.cal { margin: 10px 0 18px; break-inside: avoid; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal-dow { text-align: center; font-weight: bold; color: #1e2a3a; font-size: 9pt; }
+.cal-cell { border: 1px solid #e6e8ec; border-radius: 6px; min-height: 64px; padding: 3px 4px; font-size: 8pt; background: #fff; overflow: hidden; }
+.cal-cell.sat { background: #f6f6f8; }
+.cal-cell.has { border-color: #9cc3ff; }
+.cal-num { color: #888; font-size: 8pt; }
+.cal-ev { color: #b5179e; font-weight: bold; font-size: 7.5pt; }
+.cal-post { display: block; background: #e8eef7; color: #1e2a3a; border-radius: 4px; padding: 2px 4px; margin-top: 2px; text-decoration: none; line-height: 1.25;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cal-post:hover { background: #d6e1f0; }
+@media (max-width: 600px) { .cal-cell { min-height: 48px; font-size: 7pt; } .cal-post { -webkit-line-clamp: 2; } }

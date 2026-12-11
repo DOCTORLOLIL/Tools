@@ -249,7 +249,8 @@ function showResults(configs, root) {
       el('a', { class: 'btn', href: '/cv/' }, 'קורות חיים'),
       el('a', { class: 'btn', href: '/cover-letter/' }, 'מכתב מקדים'),
       el('a', { class: 'btn', href: '/plan/' }, 'תכנית עסקית'),
-      el('a', { class: 'btn', href: '/business-name/' }, 'שמות לעסק'))));
+      el('a', { class: 'btn', href: '/business-name/' }, 'שמות לעסק'),
+      el('a', { class: 'btn', href: '/posts/' }, 'פוסטים לרשתות'))));
 
   if (!config) { empty('לא נמצאה תוצאה'); return; }
   const data = loadData(t);
