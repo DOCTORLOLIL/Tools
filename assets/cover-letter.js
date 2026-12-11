@@ -214,10 +214,7 @@ const coverLetterConfig = {
 
     const copyBtn = key => {
       const b = el('button', { type: 'button', class: 'btn secondary copy-btn', onclick: async () => {
-        const src = document.querySelector(`[data-copy="${key}"]`);
-        const c = src.cloneNode(true);
-        c.querySelectorAll('h3').forEach(h => h.remove());
-        const text = c.innerText.trim();
+        const text = sectionText(key);
         try { await navigator.clipboard.writeText(text); } catch (e) {}
         b.textContent = T.copied;
         setTimeout(() => { b.textContent = T.copy; }, 1500);
@@ -311,7 +308,8 @@ const coverLetterConfig = {
         copyBtn('body')),
       moreBox,
       el('div', { class: 'next-tools no-print' },
-        el('h3', {}, 'עוד לפני שליחה:'),
+        el('h3', {}, 'השלב הבא:'),
+        el('a', { class: 'btn', href: '/interview/?from=cover-letter' }, '🎯 הכנה לראיון'), ' ',
         el('a', { class: 'btn secondary', href: '/cv/' }, '📄 קורות חיים'), ' ',
         el('a', { class: 'btn secondary', href: '/signature/' }, '✉️ חתימת מייל')));
   }

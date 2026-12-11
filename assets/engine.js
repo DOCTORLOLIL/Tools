@@ -29,6 +29,43 @@ function saveData(id, data) {
   try { localStorage.setItem('bulu-' + id, JSON.stringify(data)); } catch (e) {}
 }
 
+/* ===== עזרים משותפים ===== */
+// מייבא פרטים אישיים ממחוללים אחרים שמולאו באותו דפדפן (קורות חיים, מכתב מקדים)
+function importPersonal(d, keys) {
+  keys = keys || ['fullName', 'phone', 'email', 'city', 'linkedin'];
+  let found = false;
+  ['cv', 'cover-letter', 'interview'].forEach(src => {
+    const o = loadData(src);
+    keys.forEach(k => { if (o[k] && !d[k]) { d[k] = o[k]; found = true; } });
+    if (o.fullName) found = true;
+  });
+  return found;
+}
+
+// כפתור העתקה: getText מחזיר את הטקסט ברגע הלחיצה
+function copyButton(getText, label, done) {
+  const b = el('button', { type: 'button', class: 'btn secondary copy-btn' }, label || 'העתק');
+  b.addEventListener('click', async () => {
+    const t = getText();
+    try { await navigator.clipboard.writeText(t); } catch (e) {}
+    b.textContent = done || 'הועתק ✓';
+    setTimeout(() => { b.textContent = label || 'העתק'; }, 1500);
+  });
+  return b;
+}
+
+// טקסט של מקטע עריכה (אחרי עריכות), בלי הכותרת
+function sectionText(key) {
+  const src = document.querySelector(`[data-copy="${key}"]`);
+  if (!src) return '';
+  const c = src.cloneNode(true);
+  c.querySelectorAll('h3, .empty-note').forEach(h => h.remove());
+  // שורה לכל פסקה / פריט (גם אחרי עריכה ידנית שיוצרת div)
+  const blocks = [...c.querySelectorAll('p, li, div')].filter(x => !x.querySelector('p, li, div'));
+  const lines = blocks.map(x => (x.tagName === 'LI' ? '- ' : '') + x.textContent.trim()).filter(Boolean);
+  return lines.length ? lines.join('\n') : c.textContent.trim();
+}
+
 /* ===== שאלון ===== */
 function createWizard(config, root) {
   let data = loadData(config.id);
@@ -248,6 +285,7 @@ function showResults(configs, root) {
     el('div', { class: 'nav' },
       el('a', { class: 'btn', href: '/cv/' }, 'קורות חיים'),
       el('a', { class: 'btn', href: '/cover-letter/' }, 'מכתב מקדים'),
+      el('a', { class: 'btn', href: '/interview/' }, 'הכנה לראיון'),
       el('a', { class: 'btn', href: '/plan/' }, 'תכנית עסקית'),
       el('a', { class: 'btn', href: '/business-name/' }, 'שמות לעסק'),
       el('a', { class: 'btn', href: '/posts/' }, 'פוסטים לרשתות'))));

@@ -250,3 +250,27 @@ main.wide { max-width: 860px; }
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .cal-post:hover { background: #d6e1f0; }
 @media (max-width: 600px) { .cal-cell { min-height: 48px; font-size: 7pt; } .cal-post { -webkit-line-clamp: 2; } }
+
+/* הכנה לראיון ומכתב תודה */
+.big-btn.interview { background: linear-gradient(135deg, #0f9d8a, #0a7566); }
+.big-btn.thanks { background: linear-gradient(135deg, #c27c0e, #9a5f05); }
+.practice-bar { margin: 6px 0 10px; }
+.interview .answer { background: #f7f9fc; border-radius: 8px; padding: 8px 12px; margin: 6px 0; }
+.q-title { margin-top: 22px !important; }
+.q-card { border: 1px solid #e3e7ef; border-radius: 10px; padding: 10px 14px; margin: 10px 0; break-inside: avoid; }
+.sheet .q-card h3 { border: none; margin: 0 0 4px; padding: 0; font-size: 11.5pt; }
+.q-cat { display: inline-block; background: #e8eef7; color: #1e2a3a; border-radius: 6px; padding: 1px 8px; font-size: 8.5pt; }
+.q-why { color: #777; font-size: 9.5pt; margin-top: 4px !important; }
+.q-tip { color: #6b5800; font-size: 9.5pt; margin-top: 4px !important; }
+.interview.practice .q-card { cursor: pointer; }
+.interview.practice .q-card:not(.show) .answer,
+.interview.practice .q-card:not(.show) .q-tip { display: none; }
+.interview.practice .q-card:not(.show)::after { content: 'לחץ כדי לראות את התשובה'; color: #2f80ed; font-size: 9pt; }
+.msg-block { margin-bottom: 14px; }
+.thanks .msg-block section { background: #f7f9fc; border-radius: 8px; padding: 8px 12px; margin-bottom: 6px; }
+.thanks .msg-block section h3 { border: none; margin: 0 0 6px; padding: 0; }
+@media print {
+  .copy-btn { display: none !important; }
+  .interview.practice .q-card .answer, .interview.practice .q-card .q-tip { display: block !important; }
+  .interview.practice .q-card::after { content: none !important; }
+}

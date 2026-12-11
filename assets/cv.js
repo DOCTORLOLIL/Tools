@@ -197,7 +197,8 @@ const cvConfig = {
       section(T.extra, inline(arr(cv.extra))),
       el('div', { class: 'next-tools no-print' },
         el('h3', {}, 'הצעד הבא:'),
-        el('a', { class: 'btn', href: '/cover-letter/?from=cv' }, '✍️ צור גם מכתב מקדים')));
+        el('a', { class: 'btn', href: '/cover-letter/?from=cv' }, '✍️ צור גם מכתב מקדים'), ' ',
+        el('a', { class: 'btn secondary', href: '/interview/?from=cv' }, '🎯 הכנה לראיון')));
   }
 };
 
