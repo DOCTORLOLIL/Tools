@@ -174,6 +174,26 @@ const coverLetterConfig = {
     return p;
   },
 
+  // פרומפט לגרסה נוספת – עומד בפני עצמו, עובד גם בשיחה חדשה
+  buildMorePrompt(d, L, dirText) {
+    const v = x => (typeof x === 'string' ? x.trim() : '');
+    const en = d.lang === 'en';
+    const wins = Array.isArray(L.achievements) ? L.achievements.map(v).filter(Boolean) : [];
+    const cur = [v(L.greeting), v(L.opening), v(L.fit), ...wins.map(w => '- ' + w), v(L.closing)].filter(Boolean).join('\n');
+    const schema = { subject: '', greeting: '', opening: '', fit: '', achievements: [''], closing: '', signoff: '', email_body: '' };
+    let p = '';
+    p += `כתוב גרסה נוספת למכתב המקדים שלמטה, ב${en ? 'אנגלית' : 'עברית'}, למשרה: ${v(d.jobTitle)}${v(d.company) ? ' בחברת ' + v(d.company) : ''}.\n`;
+    p += `הכיוון לגרסה החדשה: ${dirText}\n\n`;
+    p += 'כללים:\n';
+    p += '- אל תוסיף שום ניסיון, הישג, מספר או כישור שלא מופיעים במכתב הנוכחי.\n';
+    p += '- אל תחזור על אותם משפטים. בלי קלישאות.\n';
+    p += '- עדכן גם את שורת הנושא (subject) ואת גרסת המייל הקצרה (email_body, עד 80 מילים).\n\n';
+    p += 'החזר JSON בלבד, בתוך בלוק קוד אחד, בדיוק במבנה הזה (שמות השדות באנגלית):\n';
+    p += '```json\n' + JSON.stringify(schema, null, 2) + '\n```\n\n';
+    p += '=== המכתב הנוכחי ===\n' + cur + '\n';
+    return p;
+  },
+
   // תבנית מכתב – מקבלת את ה-JSON מה-AI
   renderResult(L, d) {
     const en = d.lang === 'en';
@@ -205,6 +225,51 @@ const coverLetterConfig = {
       return b;
     };
 
+    // אזור "גרסה נוספת" – לא מודפס
+    const ex = d._extra = d._extra || {};
+    const save = () => saveData('cover-letter', d);
+    const DIRS = [
+      ['ניסוח אחר לגמרי, באותו טון', 'ניסוח אחר'],
+      ['רשמי ומכובד יותר', 'רשמי יותר'],
+      ['חם ואישי יותר', 'חם יותר'],
+      ['קצר יותר, בערך בחצי מהאורך', 'קצר יותר'],
+      ['פתיחה חזקה ומקורית יותר שתופסת את העין', 'פתיחה חזקה יותר']
+    ];
+    const moreBox = el('div', { class: 'more-box no-print' }, el('h3', {}, '🔄 רוצה גרסה נוספת?'));
+    const pick = el('select', {});
+    DIRS.forEach(([v, l], i) => pick.append(el('option', { value: i }, l)));
+    const ta = el('textarea', { class: 'prompt', rows: 6, readonly: '' });
+    const fill = () => { ta.value = coverLetterConfig.buildMorePrompt(d, L, DIRS[pick.value][0]); };
+    pick.addEventListener('change', fill);
+    fill();
+    const status = el('span', { class: 'status' });
+    const ans = el('textarea', { rows: 5, placeholder: 'הדבק כאן את התשובה עם הגרסה החדשה' });
+    const err = el('p', { class: 'error' });
+    moreBox.append(
+      el('p', {}, '1. בחר כיוון, העתק את הפרומפט והדבק ב-ChatGPT או Claude:'),
+      pick, ta,
+      el('div', {}, el('button', { type: 'button', class: 'btn', onclick: async () => {
+        try { await navigator.clipboard.writeText(ta.value); } catch (e) { ta.select(); document.execCommand('copy'); }
+        status.textContent = 'הועתק ✓';
+      } }, 'העתק פרומפט'), status),
+      el('p', {}, '2. הדבק כאן את התשובה:'),
+      ans, err,
+      el('button', { type: 'button', class: 'btn', onclick: () => {
+        try { extractJSON(ans.value); } catch (e) {
+          err.textContent = 'לא הצלחתי לקרוא את התשובה. ודא שהעתקת את כל התשובה, כולל הסוגריים { }.'; return;
+        }
+        ex.prev = { answer: d._answer, edits: d._edits || {} }; // שומרים את הגרסה הקודמת
+        d._answer = ans.value;
+        d._edits = {};
+        save();
+        location.reload();
+      } }, 'הצג את הגרסה החדשה'),
+      ex.prev ? el('p', {}, el('button', { type: 'button', class: 'link', onclick: () => {
+        const cur = { answer: d._answer, edits: d._edits || {} };
+        d._answer = ex.prev.answer; d._edits = ex.prev.edits; ex.prev = cur;
+        save(); location.reload();
+      } }, '↩ חזור לגרסה הקודמת')) : null);
+
     return el('div', { dir: en ? 'ltr' : 'rtl', lang: en ? 'en' : 'he', class: 'letter' },
       el('section', { 'data-key': 'header' },
         el('h2', { class: 'cv-name' }, s(d.fullName)),
@@ -232,6 +297,7 @@ const coverLetterConfig = {
         el('section', { 'data-key': 'email-body', 'data-copy': 'body' },
           el('h3', {}, en ? 'Body' : 'גוף המייל'), ...paras(L.email_body)),
         copyBtn('body')),
+      moreBox,
       el('div', { class: 'next-tools no-print' },
         el('h3', {}, 'עוד לפני שליחה:'),
         el('a', { class: 'btn secondary', href: '/cv/' }, '📄 קורות חיים'), ' ',
