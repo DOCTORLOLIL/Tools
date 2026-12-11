@@ -262,15 +262,27 @@ const coverLetterConfig = {
         d._answer = ans.value;
         d._edits = {};
         save();
-        location.reload();
+        try { sessionStorage.setItem('bulu-cl-new', '1'); } catch (e) {}
+        // כתובת חדשה = טעינה נקייה מהשרת, ולא מהמטמון
+        location.href = '/results/?t=cover-letter&r=' + Date.now();
       } }, 'הצג את הגרסה החדשה'),
       ex.prev ? el('p', {}, el('button', { type: 'button', class: 'link', onclick: () => {
         const cur = { answer: d._answer, edits: d._edits || {} };
         d._answer = ex.prev.answer; d._edits = ex.prev.edits; ex.prev = cur;
-        save(); location.reload();
+        save();
+        try { sessionStorage.setItem('bulu-cl-new', 'back'); } catch (e) {}
+        location.href = '/results/?t=cover-letter&r=' + Date.now();
       } }, '↩ חזור לגרסה הקודמת')) : null);
 
+    // הודעה אחרי החלפת גרסה
+    let flash = null;
+    try { flash = sessionStorage.getItem('bulu-cl-new'); sessionStorage.removeItem('bulu-cl-new'); } catch (e) {}
+    const notice = flash ? el('p', { class: 'note no-print' },
+      flash === 'back' ? '↩ חזרת לגרסה הקודמת.' : '✓ הגרסה החדשה מוצגת. לא אהבת? בתחתית הדף יש "חזור לגרסה הקודמת".') : null;
+    if (flash) setTimeout(() => window.scrollTo(0, 0), 0);
+
     return el('div', { dir: en ? 'ltr' : 'rtl', lang: en ? 'en' : 'he', class: 'letter' },
+      notice,
       el('section', { 'data-key': 'header' },
         el('h2', { class: 'cv-name' }, s(d.fullName)),
         contactLine),
