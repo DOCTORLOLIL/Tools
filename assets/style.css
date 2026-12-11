@@ -305,3 +305,64 @@ main.wide { max-width: 860px; }
   #print-area { display: block; }
   #print-area img { width: 100vw; height: 100vh; object-fit: contain; display: block; }
 }
+
+/* פרופיל עסק משותף */
+.sign-row.two { grid-template-columns: 1fr 1fr; }
+@media (max-width: 480px) { .sign-row.two { grid-template-columns: 1fr; } }
+.biz-details { border: 1px solid #dde; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; background: #fafbfd; }
+.biz-details summary { cursor: pointer; font-weight: bold; }
+.biz-details[open] summary { margin-bottom: 10px; }
+.biz-logo-thumb { max-height: 40px; vertical-align: middle; margin-inline-start: 10px; }
+
+/* הצעת מחיר */
+.big-btn.quote { background: linear-gradient(135deg, #3d7bd9, #2b4c8c); }
+#app.doc-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { #app.doc-layout { grid-template-columns: 1fr; } }
+#app.doc-layout .sheet { margin: 0; position: sticky; top: 10px; padding: 12mm 11mm; }
+.doc-form h2 { font-size: 1.15rem; margin: 18px 0 8px; }
+.q-item { display: grid; grid-template-columns: 1fr 70px 120px 24px; gap: 8px; align-items: end; }
+.q-item .field { margin-bottom: 8px; }
+.q-item .link { padding-bottom: 18px; }
+@media (max-width: 480px) { .q-item { grid-template-columns: 1fr 1fr; } .q-item .field:first-child { grid-column: 1 / -1; } }
+.q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 2px solid #2f80ed; padding-bottom: 8px; }
+.q-biz { color: #555; font-size: 9.5pt; margin-top: 4px; }
+.q-logo { max-height: 70px; max-width: 160px; object-fit: contain; }
+.q-title-row { display: flex; justify-content: space-between; align-items: flex-end; margin: 12px 0 6px; }
+.sheet .q-title-row h3 { border: none; font-size: 16pt; margin: 0; padding: 0; }
+.q-dates { font-size: 9.5pt; color: #555; text-align: left; }
+.q-client { margin-bottom: 6px; }
+.sheet .q-subject { margin: 6px 0; }
+.sheet .q-items td:first-child, .sheet .q-items th:first-child { width: 28px; text-align: center; }
+.sheet .q-items td:not(.q-desc) { white-space: nowrap; }
+.sheet .q-totals { width: auto; min-width: 55%; margin-inline-start: auto; }
+.sheet .q-totals td:last-child { text-align: left; white-space: nowrap; }
+.sheet .q-totals .q-total td { font-weight: bold; font-size: 11.5pt; background: #eef3fb; }
+.sheet .q-note { color: #555; font-size: 9.5pt; margin-top: 4px; }
+.q-block { margin-top: 6px; }
+.q-sign { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 28px; font-size: 10pt; }
+@media print { #app.doc-layout { display: block; } #app.doc-layout .sheet { padding: 0; position: static; } }
+
+/* מעקב מועמדויות */
+.big-btn.jobs { background: linear-gradient(135deg, #5b6b82, #34404f); }
+.job-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 10px 0 14px; }
+.job-stats div { background: #fff; border-radius: 12px; padding: 12px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.07); color: #666; font-size: .9rem; }
+.job-stats b { display: block; font-size: 1.7rem; color: #1e2a3a; }
+.job-stats .warn b { color: #e0650c; }
+@media (max-width: 520px) { .job-stats { grid-template-columns: repeat(2, 1fr); } }
+.job-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.job-tools input, .job-tools select { flex: 1 1 160px; width: auto; }
+.job-form { margin-bottom: 14px; border: 2px solid #9cc3ff; }
+.job-card { background: #fff; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.07); border-inline-start: 4px solid transparent; }
+.job-card.due { border-inline-start-color: #e0650c; }
+.job-card.done { opacity: .7; }
+.job-main { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.job-role { font-size: 1.1rem; }
+.job-company { color: #555; }
+.job-status { width: auto; padding: 6px 8px; font-weight: bold; border-width: 2px; }
+.job-meta { display: flex; gap: 14px; flex-wrap: wrap; color: #666; font-size: .9rem; margin-top: 6px; }
+.job-due { color: #e0650c; font-weight: bold; }
+.job-notes { margin: 6px 0 0; color: #444; white-space: pre-wrap; }
+.job-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.job-actions a.link { text-decoration: none; }
+.job-export { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+main.xwide { max-width: 1180px; }

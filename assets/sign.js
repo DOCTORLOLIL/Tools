@@ -32,6 +32,7 @@ function createSign(root) {
     erev: '', message: '', greeting: '', note: '', hoursTitle: 'שעות פתיחה',
     hours: SIGN_DEFAULT_HOURS.slice(), logo: ''
   }, loadData('sign'));
+  if (!data.name && typeof bizLoad === 'function') { const b = bizLoad(); data.name = b.name || ''; data.phone = data.phone || b.phone || ''; if (!data.logo) data.logo = b.logo || ''; }
   const save = () => saveData('sign', data);
 
   // חגים קרובים (שנה קדימה)

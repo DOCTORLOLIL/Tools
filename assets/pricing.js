@@ -175,6 +175,7 @@
     out.append(el('h2', { class: 'pr-title' }, d.mode === 'hour' ? 'התמחור שלך – שירות לפי שעה' : 'התמחור שלך – מוצר'));
 
     if (!r.ok) { out.append(el('p', { class: 'pr-empty' }, r.msg)); return; }
+    try { localStorage.setItem('bulu-pricing-last', JSON.stringify({ rec: r.rec, mode: d.mode })); } catch (e) {} // לייבוא בהצעת מחיר
 
     out.append(
       row('מחיר מינימלי (נקודת איזון) ' + unit, ils(r.min), d.mode === 'hour'
