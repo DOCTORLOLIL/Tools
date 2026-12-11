@@ -1,0 +1,47 @@
+/* מחשבון תמחור – bulu.ltd */
+.pr-tabs { display: flex; gap: 8px; margin: 16px 0 14px; }
+.pr-tab {
+  flex: 1; border: 2px solid #ccd; background: #fff; border-radius: 10px; padding: 12px;
+  font-size: 1.05rem; font-family: inherit; cursor: pointer; color: #1e2a3a;
+}
+.pr-tab.on { border-color: #2f80ed; background: #e8eef7; font-weight: bold; }
+.pr-section { margin-bottom: 14px; }
+.pr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+.pr-grid .field { display: flex; flex-direction: column; }
+.pr-grid .field input { margin-top: auto; }
+.unit { font-weight: normal; color: #888; }
+
+.pr-sheet { max-width: none; margin: 20px 0 0; padding: 22px; border-radius: 12px; font-size: 1rem; border-top: 5px solid #2f80ed; }
+.pr-title { margin: 0 0 12px; color: #1e2a3a; font-size: 1.3rem; }
+.pr-empty { color: #888; }
+.pr-row { padding: 10px 0; border-bottom: 1px solid #eee; break-inside: avoid; }
+.pr-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.pr-label { font-weight: bold; }
+.pr-val { font-size: 1.3rem; color: #1e2a3a; white-space: nowrap; }
+.pr-row.main .pr-val { font-size: 1.8rem; color: #2f80ed; }
+.pr-row.main { background: #f3f8ff; margin: 0 -10px; padding: 12px 10px; border-radius: 8px; }
+.pr-row.good .pr-val { color: #1a8f3c; }
+.pr-row.warn .pr-val { color: #d33; }
+.sheet .pr-exp { margin: 2px 0 0; color: #666; font-size: .9rem; }
+
+.pr-barbox { margin-top: 18px; break-inside: avoid; }
+.sheet .pr-barbox h3 { font-size: 1rem; border: none; margin: 0 0 8px; }
+.pr-bar { display: flex; height: 26px; border-radius: 6px; overflow: hidden; background: #eee; }
+.pr-seg { display: block; height: 100%; }
+.c1 { background: #f08a24; }
+.c2 { background: #9aa5b5; }
+.c3 { background: #1fa967; }
+.pr-legend { list-style: none; padding: 0 !important; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; }
+.pr-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-inline-end: 6px; vertical-align: -1px; }
+
+.pr-summary { margin-top: 18px; }
+.pr-summary summary { cursor: pointer; font-weight: bold; color: #1e2a3a; }
+.pr-summary table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .9rem; }
+.pr-summary td { border-bottom: 1px solid #eee; padding: 5px 4px; }
+.pr-summary td:last-child { text-align: end; white-space: nowrap; }
+
+@media print {
+  .pr-sheet { border-top: none; padding: 0; font-size: 10.5pt; }
+  .pr-bar, .pr-seg, .pr-legend i, .pr-row.main { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pr-summary summary { list-style: none; }
+}
