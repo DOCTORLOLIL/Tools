@@ -290,6 +290,7 @@ function showResults(configs, root) {
     el('p', {}, 'כדי לקבל תוצאה, מלא את אחד המחוללים:'),
     el('div', { class: 'nav' },
       el('a', { class: 'btn', href: '/cv/' }, 'קורות חיים'),
+      el('a', { class: 'btn', href: '/linkedin/' }, 'פרופיל לינקדאין'),
       el('a', { class: 'btn', href: '/cover-letter/' }, 'מכתב מקדים'),
       el('a', { class: 'btn', href: '/interview/' }, 'הכנה לראיון'),
       el('a', { class: 'btn', href: '/plan/' }, 'תכנית עסקית'),

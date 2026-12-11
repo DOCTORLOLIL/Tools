@@ -274,3 +274,11 @@ main.wide { max-width: 860px; }
   .interview.practice .q-card .answer, .interview.practice .q-card .q-tip { display: block !important; }
   .interview.practice .q-card::after { content: none !important; }
 }
+
+/* מחולל פרופיל לינקדאין */
+.big-btn.li { background: linear-gradient(135deg, #0a66c2, #084c91); }
+.li-head { border: 1px solid #dde; border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; break-inside: avoid; }
+.li-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.char-count { color: #888; font-size: 9pt; }
+.char-count.over { color: #d33; font-weight: bold; }
+.li-about p + p { margin-top: 8px; }
