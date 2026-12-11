@@ -392,3 +392,22 @@ main.xwide { max-width: 1180px; }
 .lp-howto summary { cursor: pointer; font-weight: bold; }
 .lp-item { padding: 4px 0; border-bottom: 1px dashed #eee; }
 .lp-item:last-child { border-bottom: none; }
+
+/* מחשבון שכר */
+.big-btn.salary { background: linear-gradient(135deg, #1fa967, #0f7a49); }
+.sal-gross { font-size: 1.4rem !important; font-weight: bold; }
+.sal-net { text-align: center; margin-bottom: 12px; }
+.sal-net span { display: block; color: #666; }
+.sal-net b { display: block; font-size: 2.6rem; color: #1fa967; line-height: 1.2; }
+.sal-net small { color: #888; }
+.sal-bar { display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: #eee; }
+.sal-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .85rem; color: #555; margin: 8px 0 12px; }
+.sal-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 5px; }
+.sal-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.sal-table td { padding: 6px 4px; border-bottom: 1px solid #eef0f3; }
+.sal-table td:last-child { text-align: left; white-space: nowrap; direction: ltr; }
+.sal-table .minus td:last-child { color: #c0392b; }
+.sal-table .strong td { font-weight: bold; }
+.sal-table .total td { font-weight: bold; font-size: 1.1rem; border-top: 2px solid #1e2a3a; border-bottom: none; }
+.sal-more { margin-top: 10px; }
+.sal-more summary { cursor: pointer; color: #2f80ed; font-weight: bold; }
