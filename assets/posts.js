@@ -1,50 +1,6 @@
 /* מחולל פוסטים לרשתות חברתיות – הגדרות השאלון, הפרומפט והתבנית */
 
-// חגים ומועדים בישראל (תאריך ביום, ולפעמים טווח). כדאי לעדכן פעם בשנה.
-const IL_EVENTS = [
-  { d: '2026-12-05', e: '2026-12-12', n: 'חנוכה' },
-  { d: '2027-01-01', n: 'השנה האזרחית החדשה' },
-  { d: '2027-01-23', n: 'ט"ו בשבט' },
-  { d: '2027-02-07', n: 'יום המשפחה' },
-  { d: '2027-02-14', n: 'ולנטיין' },
-  { d: '2027-03-08', n: 'יום האישה הבינלאומי' },
-  { d: '2027-03-23', n: 'פורים' },
-  { d: '2027-04-21', n: 'ערב פסח (ליל הסדר)' },
-  { d: '2027-04-22', e: '2027-04-28', n: 'פסח' },
-  { d: '2027-04-29', n: 'מימונה' },
-  { d: '2027-05-04', n: 'יום השואה' },
-  { d: '2027-05-11', n: 'יום הזיכרון' },
-  { d: '2027-05-12', n: 'יום העצמאות' },
-  { d: '2027-05-25', n: 'ל"ג בעומר' },
-  { d: '2027-06-04', n: 'יום ירושלים' },
-  { d: '2027-06-11', n: 'שבועות' },
-  { d: '2027-07-01', n: 'תחילת החופש הגדול (בערך)' },
-  { d: '2027-08-12', n: 'תשעה באב' },
-  { d: '2027-08-18', n: 'ט"ו באב' },
-  { d: '2027-09-01', n: 'פתיחת שנת הלימודים' },
-  { d: '2027-10-01', n: 'ערב ראש השנה' },
-  { d: '2027-10-02', e: '2027-10-03', n: 'ראש השנה' },
-  { d: '2027-10-11', n: 'יום כיפור' },
-  { d: '2027-10-16', e: '2027-10-22', n: 'סוכות' },
-  { d: '2027-10-23', n: 'שמחת תורה' },
-  { d: '2027-11-26', n: 'בלאק פריידיי' },
-  { d: '2027-12-25', e: '2028-01-01', n: 'חנוכה' }
-];
-
-function postsISO(dt) {
-  return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
-}
-function postsParse(s) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((s || '').trim());
-  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
-}
-// מועדים שחלים בטווח של days ימים מ-from
-function postsUpcoming(from, days) {
-  const a = postsISO(from);
-  const to = new Date(from); to.setDate(to.getDate() + days);
-  const b = postsISO(to);
-  return IL_EVENTS.filter(x => (x.e || x.d) >= a && x.d <= b);
-}
+// רשימת החגים והפונקציות לתאריכים נמצאות ב-/assets/holidays.js
 
 const postsConfig = {
   id: 'posts',
@@ -234,7 +190,10 @@ const postsConfig = {
             dt ? el('span', { class: 'post-date' }, ` · ${dayName(dt)} ${dateLabel(dt)}`) : null,
             meta ? el('div', { class: 'post-meta' }, meta) : null),
           el('div', { class: 'no-print' },
-            el('button', { type: 'button', class: 'btn small', onclick: copy }, '📋 העתק'), status)),
+            el('button', { type: 'button', class: 'btn small', onclick: copy }, '📋 העתק'), status,
+            IL_EVENTS.some(e => e.sign && s(p.occasion).includes(e.n))
+              ? el('div', {}, el('a', { class: 'link', href: '/sign/?h=' + encodeURIComponent(s(p.occasion)) }, '🪧 שלט "סגור לחג"'))
+              : null)),
         sec,
         s(p.image_idea) ? el('section', { 'data-key': 'img-' + i, class: 'post-img' },
           el('p', {}, el('strong', {}, '📷 רעיון לתמונה: '), s(p.image_idea))) : null);

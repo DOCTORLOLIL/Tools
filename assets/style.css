@@ -282,3 +282,26 @@ main.wide { max-width: 860px; }
 .char-count { color: #888; font-size: 9pt; }
 .char-count.over { color: #d33; font-weight: bold; }
 .li-about p + p { margin-top: 8px; }
+
+/* מחולל שלטים */
+.big-btn.signs { background: linear-gradient(135deg, #f5b400, #d08a00); }
+.sign-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; margin-top: 16px; }
+@media (max-width: 760px) { .sign-layout { grid-template-columns: 1fr; } }
+.sign-preview { position: sticky; top: 10px; }
+.sign-canvas { width: 100%; max-height: 70vh; object-fit: contain; display: block; margin: 0 auto; border: 1px solid #e1e4e8; border-radius: 6px; }
+.sign-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.sign-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (max-width: 480px) { .sign-row { grid-template-columns: 1fr; } }
+.hours-grid { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; }
+.hours-grid label { font-weight: normal; margin: 0; }
+.theme-pick { display: flex; gap: 10px; flex-wrap: wrap; }
+.theme-dot { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #ccd; cursor: pointer; font-weight: bold; font-size: 1.1rem; font-family: inherit; }
+.theme-dot.on { outline: 3px solid #2f80ed; outline-offset: 2px; }
+.sign-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+.sign-print select { width: auto; padding: 8px; }
+#print-area { display: none; }
+@media print {
+  body.sign-page > *:not(#print-area) { display: none !important; }
+  #print-area { display: block; }
+  #print-area img { width: 100vw; height: 100vh; object-fit: contain; display: block; }
+}
