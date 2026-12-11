@@ -104,6 +104,16 @@ function createWizard(config, root) {
     const body = el('div', { class: 'card' },
       el('h2', {}, s.title),
       s.intro ? el('p', { class: 'intro' }, s.intro) : null);
+    // כפתור פעולה אופציונלי בשלב (למשל ייבוא מקורות החיים)
+    if (s.action && (!s.action.show || s.action.show(data))) {
+      const msg = el('span', { class: 'status' });
+      body.append(el('p', {},
+        el('button', { type: 'button', class: 'btn secondary', onclick: () => {
+          const r = s.action.run(data);
+          save();
+          if (r) { render(); root.querySelector('.card .status').textContent = r; }
+        } }, s.action.label), msg));
+    }
     if (s.repeat) repeatBlock(s.repeat, body);
     else s.fields.forEach(f => body.append(field(f, data)));
     save();
@@ -237,6 +247,7 @@ function showResults(configs, root) {
     el('p', {}, 'כדי לקבל תוצאה, מלא את אחד המחוללים:'),
     el('div', { class: 'nav' },
       el('a', { class: 'btn', href: '/cv/' }, 'קורות חיים'),
+      el('a', { class: 'btn', href: '/cover-letter/' }, 'מכתב מקדים'),
       el('a', { class: 'btn', href: '/plan/' }, 'תכנית עסקית'),
       el('a', { class: 'btn', href: '/business-name/' }, 'שמות לעסק'))));
 

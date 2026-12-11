@@ -194,7 +194,10 @@ const cvConfig = {
       section(T.edu, ...edu),
       section(T.skills, inline(arr(cv.skills))),
       section(T.langs, inline(arr(cv.languages))),
-      section(T.extra, inline(arr(cv.extra))));
+      section(T.extra, inline(arr(cv.extra))),
+      el('div', { class: 'next-tools no-print' },
+        el('h3', {}, 'הצעד הבא:'),
+        el('a', { class: 'btn', href: '/cover-letter/?from=cv' }, '✍️ צור גם מכתב מקדים')));
   }
 };
 
