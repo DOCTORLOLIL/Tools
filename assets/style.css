@@ -195,3 +195,20 @@ main.wide { max-width: 860px; }
 .agree input { width: auto; margin-top: 4px; flex: none; }
 .ai-msg { margin: 10px 0 0; color: #555; }
 .or { text-align: center; color: #888; margin: 18px 0 10px; }
+
+/* מחולל שמות לעסק */
+.big-btn.name { background: linear-gradient(135deg, #f08a24, #d0650c); }
+.name-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin-top: 12px; }
+.name-card { border: 1px solid #dde; border-radius: 10px; padding: 10px 12px; break-inside: avoid; }
+.name-card.fav { border-color: #f5b400; background: #fffbea; }
+.name-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sheet .name-card h3 { margin: 0; border: none; padding: 0; font-size: 13pt; }
+.name-card p { margin-top: 4px !important; }
+.slogan { color: #2f80ed; font-style: italic; }
+.domain-row { margin-top: 6px; font-size: 9.5pt; color: #555; }
+.domain { display: block; }
+.star { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #bbb; line-height: 1; padding: 0; }
+.star.on { color: #f5b400; }
+.more-box, .next-tools { margin-top: 20px; border-top: 1px solid #eee; padding-top: 6px; }
+.more-box textarea { margin-bottom: 8px; }
+@media print { .no-print { display: none !important; } }

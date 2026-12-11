@@ -153,6 +153,7 @@ function createWizard(config, root) {
           extractJSON(j.text); // בדיקה שהתשובה תקינה
           data._answer = j.text;
           data._edits = {};
+          data._extra = {};
           save();
           location.href = '/results/?t=' + config.id;
         } catch (e) {
@@ -198,7 +199,7 @@ function createWizard(config, root) {
         err.textContent = 'לא הצלחתי לקרוא את התשובה. ודא שהעתקת את כל התשובה, כולל החלק עם הסוגריים { }.';
         return;
       }
-      if (ans.value !== data._answer) data._edits = {}; // תשובה חדשה – מאפסים עריכות ידניות
+      if (ans.value !== data._answer) { data._edits = {}; data._extra = {}; } // תשובה חדשה – מאפסים עריכות ידניות
       data._answer = ans.value;
       save();
       location.href = '/results/?t=' + config.id;
@@ -236,7 +237,8 @@ function showResults(configs, root) {
     el('p', {}, 'כדי לקבל תוצאה, מלא את אחד המחוללים:'),
     el('div', { class: 'nav' },
       el('a', { class: 'btn', href: '/cv/' }, 'קורות חיים'),
-      el('a', { class: 'btn', href: '/plan/' }, 'תכנית עסקית'))));
+      el('a', { class: 'btn', href: '/plan/' }, 'תכנית עסקית'),
+      el('a', { class: 'btn', href: '/business-name/' }, 'שמות לעסק'))));
 
   if (!config) { empty('לא נמצאה תוצאה'); return; }
   const data = loadData(t);

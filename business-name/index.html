@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מחולל שמות לעסק | BULU</title>
+  <meta name="description" content="ממלאים שאלון קצר ומקבלים פרומפט מוכן ל-ChatGPT או Claude, שמציע 15–20 שמות לעסק עם הסבר, סלוגן ורעיון לדומיין. חינם.">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon-512.png">
+  <link rel="canonical" href="https://tools.bulu.ltd/business-name/">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header><a href="/">← מחוללים | BULU</a></header>
+  <main>
+    <h1>🏷️ מחולל שמות לעסק</h1>
+    <p class="lead">ממלאים, מעתיקים ל-ChatGPT או Claude, ומדביקים את התשובה בחזרה.</p>
+    <p class="note">לפני שבוחרים שם, כדאי לבדוק ברשם החברות וברשם סימני המסחר שהוא לא תפוס. מה שאתה ממלא נשמר רק בדפדפן שלך.</p>
+    <div id="app"></div>
+  </main>
+  <footer><a href="https://bulu.ltd">BULU</a> · <a href="/privacy/">פרטיות</a> · <a href="#" onclick="buluCookieSettings();return false">עוגיות</a></footer>
+  <script src="/assets/ai-config.js"></script>
+  <script src="/assets/engine.js"></script>
+  <script src="/assets/business-name.js"></script>
+  <script>createWizard(businessNameConfig, document.getElementById('app'));</script>
+  <script src="/assets/cookies.js"></script>
+</body>
+</html>
