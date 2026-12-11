@@ -60,7 +60,13 @@ function sectionText(key) {
   if (!src) return '';
   const c = src.cloneNode(true);
   c.querySelectorAll('h3, .empty-note').forEach(h => h.remove());
-  // שורה לכל פסקה / פריט (גם אחרי עריכה ידנית שיוצרת div)
+  return nodeText(c);
+}
+
+// טקסט מתוך HTML: שורה לכל פסקה / פריט (גם אחרי עריכה ידנית שיוצרת div)
+function nodeText(c) {
+  if (typeof c === 'string') { const d = document.createElement('div'); d.innerHTML = c; c = d; }
+  c.querySelectorAll('h3, .empty-note').forEach(h => h.remove());
   const blocks = [...c.querySelectorAll('p, li, div')].filter(x => !x.querySelector('p, li, div'));
   const lines = blocks.map(x => (x.tagName === 'LI' ? '- ' : '') + x.textContent.trim()).filter(Boolean);
   return lines.length ? lines.join('\n') : c.textContent.trim();

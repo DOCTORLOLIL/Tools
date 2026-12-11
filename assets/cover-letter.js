@@ -236,7 +236,15 @@ const coverLetterConfig = {
     const pick = el('select', {});
     DIRS.forEach(([v, l], i) => pick.append(el('option', { value: i }, l)));
     const ta = el('textarea', { class: 'prompt', rows: 6, readonly: '' });
-    const fill = () => { ta.value = coverLetterConfig.buildMorePrompt(d, L, DIRS[pick.value][0]); };
+    // המכתב כפי שהוא עכשיו – כולל עריכות ידניות
+    const current = () => {
+      const e = d._edits || {}, out = Object.assign({}, L);
+      ['greeting', 'opening', 'fit', 'closing'].forEach(k => { if (e[k] != null) out[k] = nodeText(e[k]); });
+      if (e.achievements != null) out.achievements = nodeText(e.achievements).split('\n').map(x => x.replace(/^- /, ''));
+      return out;
+    };
+    const fill = () => { ta.value = coverLetterConfig.buildMorePrompt(d, current(), DIRS[pick.value][0]); };
+    ta.addEventListener('focus', fill);
     pick.addEventListener('change', fill);
     fill();
     const status = el('span', { class: 'status' });
@@ -246,6 +254,7 @@ const coverLetterConfig = {
       el('p', {}, '1. בחר כיוון, העתק את הפרומפט והדבק ב-ChatGPT או Claude:'),
       pick, ta,
       el('div', {}, el('button', { type: 'button', class: 'btn', onclick: async () => {
+        fill();
         try { await navigator.clipboard.writeText(ta.value); } catch (e) { ta.select(); document.execCommand('copy'); }
         status.textContent = 'הועתק ✓';
       } }, 'העתק פרומפט'), status),
