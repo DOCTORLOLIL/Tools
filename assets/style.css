@@ -366,3 +366,29 @@ main.wide { max-width: 860px; }
 .job-actions a.link { text-decoration: none; }
 .job-export { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
 main.xwide { max-width: 1180px; }
+
+/* תקנון ומדיניות פרטיות */
+.big-btn.terms { background: linear-gradient(135deg, #6b7a8f, #445266); }
+.legal-warn { background: #fff4e5; border: 1px solid #f5c58a; border-radius: 8px; padding: 10px 12px; margin: 12px 0; font-size: 10pt; color: #6b3d00; }
+.terms-todo { background: #f3f7fd; border-radius: 8px; padding: 10px 12px; margin: 10px 0; font-size: 10pt; }
+.terms-todo ul { margin: 4px 0; }
+.terms-doc { margin-top: 26px; }
+.terms-doc + .terms-doc { break-before: page; }
+.terms-doc-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 2px solid #2f80ed; padding-bottom: 4px; }
+.sheet .terms-doc-head h2 { margin: 0; font-size: 16pt; color: #1e2a3a; }
+.sheet .terms-updated { color: #777; font-size: 9pt; margin: 4px 0 4px; }
+.terms-doc .copy-btn { margin: 0; }
+
+/* דף נחיתה */
+.big-btn.landing { background: linear-gradient(135deg, #00a3c4, #0b6e99); }
+.lp-tools { background: #f7f9fc; border: 1px solid #e1e6ef; border-radius: 10px; padding: 12px 14px; margin-bottom: 18px; }
+.sheet .lp-tools h3 { margin-top: 0; border: none; }
+.lp-themes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.lp-theme { border: 2px solid; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-family: inherit; font-size: .9rem; display: flex; align-items: center; gap: 6px; opacity: .75; }
+.lp-theme span { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.lp-theme.on { opacity: 1; box-shadow: 0 0 0 3px #2f80ed55; font-weight: bold; }
+.lp-frame { width: 100%; height: 560px; border: 1px solid #d6dce6; border-radius: 8px; background: #fff; }
+.lp-howto { margin-top: 10px; font-size: 10pt; }
+.lp-howto summary { cursor: pointer; font-weight: bold; }
+.lp-item { padding: 4px 0; border-bottom: 1px dashed #eee; }
+.lp-item:last-child { border-bottom: none; }
