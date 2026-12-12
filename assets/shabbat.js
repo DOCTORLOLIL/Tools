@@ -54,8 +54,11 @@
   }
 
   const test = /[?&]shabbat-test=1/.test(location.search);
+  // כרטיס ביקור קיים (/card/?שם-הכרטיס) נשאר פתוח בשבת; רק היצירה והעריכה נסגרות
+  const cardView = location.pathname.startsWith('/card') && /^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/.test(location.search.slice(1).split('&')[0]);
 
   function check() {
+    if (cardView) return;
     const now = new Date();
     const end = test ? new Date(now.getTime() + 3600000) : shabbatEnd(now);
     const on = document.documentElement.classList.contains('bulu-shabbat');

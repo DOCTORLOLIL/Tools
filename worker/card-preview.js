@@ -1,6 +1,7 @@
 // Cloudflare Worker: card-preview
 // מוסיף לכרטיסים תצוגה מקדימה (שם, תיאור, לוגו) לוואטסאפ, פייסבוק וטלגרם.
 // מחובר לכתובת: tools.bulu.ltd/card/*
+// Service binding: SHABBAT → ה-Worker shabbat (סגירת המחולל בשבת; צפייה בכרטיס קיים לא נחסמת)
 
 const SB_URL = 'https://tmkerfftptzxnbejvbvp.supabase.co';
 const SB_KEY = 'sb_publishable_WAnxKcbKUuGiVW8skDZi7A_nhPWeRND';
@@ -10,8 +11,10 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const fullUrl = u => !u ? '' : (/^https?:\/\//i.test(u) ? u : 'https://' + u);
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
+    const s0 = url.search.slice(1).split('&')[0];
+    if (!SLUG_RE.test(s0) && env.SHABBAT) return env.SHABBAT.fetch(request); // לא כרטיס: בשבת המחולל סגור
     const page = await fetch(request);                 // הדף המקורי מ-GitHub Pages
 
     const slug = url.search.slice(1).split('&')[0];

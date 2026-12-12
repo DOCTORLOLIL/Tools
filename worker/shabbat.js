@@ -1,5 +1,6 @@
 // Cloudflare Worker: shabbat – סגירת tools.bulu.ltd בשבת ובימים טובים
-// מחובר לכתובת: tools.bulu.ltd/*   (הכרטיסים, tools.bulu.ltd/card/*, נשארים ב-Worker של card-preview ולא נחסמים)
+// מחובר לכתובת: tools.bulu.ltd/*. הכתובות tools.bulu.ltd/card/* עוברות ב-Worker של card-preview, שמעביר לכאן (Service binding בשם SHABBAT)
+// כל בקשה שאינה צפייה בכרטיס קיים – כך שבשבת אפשר לצפות בכרטיסים, אבל לא ליצור או לערוך.
 // בשבת ובחג מחזיר דף "סגור" (סטטוס 503, כדי שגוגל יבין שזה זמני). בשאר הזמן מעביר הכול כרגיל ל-GitHub Pages.
 // החישוב זהה ל-assets/shabbat.js – בשינוי של שעות או חגים, לעדכן את שני הקבצים.
 
@@ -67,7 +68,7 @@ function page(end) {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith('/card')) return fetch(request);       // ליתר ביטחון: כרטיסים לא נחסמים
+    if (url.pathname.startsWith('/card') && /^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/.test(url.search.slice(1).split('&')[0])) return fetch(request); // כרטיס קיים: לא נחסם (רק יצירה ועריכה ב-/card נחסמות)
     const end = url.searchParams.get('shabbat-test') === '1' ? new Date(Date.now() + 3600000) : shabbatEnd(new Date());
     if (!end) return fetch(request);
     const accept = request.headers.get('Accept') || '';
