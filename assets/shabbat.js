@@ -1,4 +1,4 @@
-/* סגירת האתר בשבת – BULU
+/* סגירת האתר בשבת ובימים טובים – BULU
    מכניסת השבת (40 דקות לפני השקיעה ביום שישי, לפי ירושלים) ועד צאת השבת
    (50 דקות אחרי השקיעה במוצאי שבת) מוצגת הודעה במקום תוכן הדף.
    הכול מחושב לפי שעון ישראל, בלי קשר לאזור הזמן של הגולש. לבדיקה: ?shabbat-test=1 */
@@ -34,20 +34,23 @@
     return { y: +p.year, m: +p.month, d: +p.day, wd: p.weekday };
   }
 
-  // מחזיר את שעת צאת השבת אם עכשיו שבת, אחרת null
+  // ימים טובים בישראל (היום עצמו; הסגירה מתחילה בערב שלפניו). לעדכן כשנגמרת הרשימה.
+  const YOMTOV = ['2027-04-22', '2027-04-28', '2027-06-11', '2027-10-02', '2027-10-03', '2027-10-11', '2027-10-16', '2027-10-23',
+    '2028-04-11', '2028-04-17', '2028-05-31', '2028-09-21', '2028-09-22', '2028-09-30', '2028-10-05', '2028-10-12'];
+  const iso = (y, m, d) => { const t = new Date(Date.UTC(y, m - 1, d)); return t.toISOString().slice(0, 10); };
+  const holy = (y, m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 6 || YOMTOV.includes(iso(y, m, d));
+  const sunsetOf = (y, m, d) => { const t = new Date(Date.UTC(y, m - 1, d)); return sunset(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()); };
+
+  // מחזיר את שעת היציאה אם עכשיו שבת או יום טוב, אחרת null
   function shabbatEnd(now) {
-    const t = israelDay(now);
-    const min = 60000;
-    if (t.wd === 'Fri') {
-      if (now >= sunset(t.y, t.m, t.d) - BEFORE * min) {
-        const s = new Date(Date.UTC(t.y, t.m - 1, t.d + 1));
-        return new Date(sunset(s.getUTCFullYear(), s.getUTCMonth() + 1, s.getUTCDate()).getTime() + AFTER * min);
-      }
-    } else if (t.wd === 'Sat') {
-      const end = new Date(sunset(t.y, t.m, t.d).getTime() + AFTER * min);
-      if (now < end) return end;
-    }
-    return null;
+    const t = israelDay(now), min = 60000;
+    let start = null;
+    if (holy(t.y, t.m, t.d) && now < sunsetOf(t.y, t.m, t.d).getTime() + AFTER * min) start = 0;   // היום קדוש ועוד לא יצא
+    else if (holy(t.y, t.m, t.d + 1) && now >= sunsetOf(t.y, t.m, t.d).getTime() - BEFORE * min) start = 1; // ערב שבת / חג
+    if (start === null) return null;
+    let k = start;
+    while (holy(t.y, t.m, t.d + k + 1)) k++;   // שבת וחג רצופים
+    return new Date(sunsetOf(t.y, t.m, t.d + k).getTime() + AFTER * min);
   }
 
   const test = /[?&]shabbat-test=1/.test(location.search);
