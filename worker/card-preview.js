@@ -53,6 +53,10 @@ ${img ? `<meta name="twitter:image" content="${esc(img)}">` : ''}`;
     const out = new HTMLRewriter()
       .on('title', { element(e) { e.setInnerContent(title); } })
       .on('meta[name="description"]', { element(e) { e.setAttribute('content', desc); } })
+      // תגיות השיתוף הכלליות של הדף (מ-scripts/og.py) יוצאות, כדי שוואטסאפ יציג את שם בעל הכרטיס.
+      // אם לכרטיס אין תמונה, משאירים את התמונה הכללית.
+      .on('meta[property^="og:"]', { element(e) { if (img || !/image/.test(e.getAttribute('property') || '')) e.remove(); } })
+      .on('meta[name^="twitter:"]', { element(e) { if (img || !/image/.test(e.getAttribute('name') || '')) e.remove(); } })
       .on('head', { element(e) { e.append(tags, { html: true }); } })
       .transform(page);
 
