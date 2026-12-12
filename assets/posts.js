@@ -277,7 +277,7 @@ const postsConfig = {
       });
       exportBox = el('div', { class: 'export-box no-print' },
         el('h3', {}, '📤 קח את התוכנית איתך'),
-        el('p', { class: 'hint' }, 'לא צריך להשאיר את הדפדפן פתוח. בחר שעת פרסום, ואז הוסף ליומן או שלח למייל.'),
+        el('p', { class: 'hint' }, 'לא צריך להשאיר את הדפדפן פתוח. בחר שעת פרסום, ואז הוסף ליומן או שלח למייל. ל-PDF – הכפתור למעלה.'),
         el('label', {}, 'שעת פרסום: ', hour),
         el('div', { class: 'export-row' },
           el('div', { class: 'export-opt' },
@@ -290,11 +290,7 @@ const postsConfig = {
           el('div', { class: 'export-opt' },
             el('strong', {}, '✉️ שליחה למייל'),
             el('p', { class: 'hint' }, 'כל הפוסטים במייל אחד, מוכנים להעתקה, וקובץ היומן מצורף. את המייל אנחנו לא שומרים.'),
-            el('div', { class: 'mail-row' }, mail, sendBtn), mailSt),
-          el('div', { class: 'export-opt' },
-            el('strong', {}, '🖨️ PDF'),
-            el('p', { class: 'hint' }, 'לוח תוכן להדפסה או לשמירה, עם קישור לכל פוסט.'),
-            el('button', { type: 'button', class: 'btn secondary', onclick: () => window.print() }, 'הורד PDF'))));
+            el('div', { class: 'mail-row' }, mail, sendBtn), mailSt)));
     }
 
     const tips = arr(o.tips);
