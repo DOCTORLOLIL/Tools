@@ -196,7 +196,13 @@ const postsConfig = {
               : null)),
         sec,
         s(p.image_idea) ? el('section', { 'data-key': 'img-' + i, class: 'post-img' },
-          el('p', {}, el('strong', {}, '📷 רעיון לתמונה: '), s(p.image_idea))) : null);
+          el('p', {}, el('strong', {}, '📷 רעיון לתמונה: '), el('span', { class: 'img-text' }, s(p.image_idea)))) : null,
+        s(p.image_idea) ? el('div', { class: 'no-print img-copy' }, copyButton(() => {
+          const t = document.querySelector(`[data-key="img-${i}"] .img-text`);
+          return (t ? t.textContent : s(p.image_idea)).trim();
+        }, '📋 העתק רעיון לתמונה')) : null,
+        month ? el('p', { class: 'print-only post-link' }, '🔗 לפתיחה באתר עם כפתורי העתקה: ',
+          el('a', { class: 'day-link', 'data-i': i, href: '/posts/' }, 'פתח את הפוסט')) : null);
     };
 
     // תצוגת לוח שנה (רק בתוכנית חודשית עם תאריכים)
@@ -234,6 +240,63 @@ const postsConfig = {
       el('button', { type: 'button', class: 'btn small' + (view === 'cal' ? '' : ' secondary'), onclick: () => setView('cal') }, '📅 לוח שנה + רשימה'),
       el('button', { type: 'button', class: 'btn small' + (view === 'list' ? '' : ' secondary'), onclick: () => setView('list') }, '📃 רשימה בלבד')) : null;
 
+    // ייצוא התוכנית: יומן, מייל ו-PDF (רק בתוכנית חודשית)
+    let exportBox = null;
+    if (month && posts.length && typeof postsNorm === 'function') {
+      const norm = posts.map(postsNorm);
+      const planId = postsPlanId(norm);
+      // מילוי הקישורים לכל פוסט (לגרסת ה-PDF)
+      setTimeout(async () => {
+        for (const a of document.querySelectorAll('a.day-link')) {
+          const link = await postsDayLink(data, norm, +a.dataset.i, planId);
+          a.href = link; a.textContent = 'פוסט ' + (+a.dataset.i + 1) + ' באתר';
+        }
+      }, 0);
+      const hour = el('select', {}, ...['08:00', '09:00', '10:00', '12:00', '14:00', '17:00', '18:00', '19:00', '20:00', '21:00']
+        .map(h => el('option', { value: h }, h)));
+      hour.value = ex.hour || '19:00';
+      hour.addEventListener('change', () => { ex.hour = hour.value; save(); });
+      const st = el('span', { class: 'status' });
+      const mail = el('input', { type: 'email', dir: 'ltr', placeholder: 'name@example.com', autocomplete: 'email' });
+      const mailSt = el('p', { class: 'status' });
+      const sendBtn = el('button', { type: 'button', class: 'btn' }, '✉️ שלח');
+      sendBtn.addEventListener('click', async () => {
+        const to = mail.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) { mailSt.textContent = 'כתובת המייל לא תקינה.'; return; }
+        sendBtn.disabled = true; mailSt.textContent = 'שולח...';
+        try {
+          await postsSendMail(to, data, norm, hour.value);
+          mailSt.textContent = '✓ נשלח! בדוק את תיבת הדואר (וגם בספאם, ליתר ביטחון).';
+          mail.value = '';
+        } catch (e) {
+          mailSt.textContent = e.message === 'limit'
+            ? 'הגעת למספר השליחות המקסימלי להיום. אפשר להוריד את קובץ היומן וה-PDF.'
+            : 'השליחה לא הצליחה. נסה שוב בעוד רגע, או הורד את קובץ היומן וה-PDF.';
+        }
+        sendBtn.disabled = false;
+      });
+      exportBox = el('div', { class: 'export-box no-print' },
+        el('h3', {}, '📤 קח את התוכנית איתך'),
+        el('p', { class: 'hint' }, 'לא צריך להשאיר את הדפדפן פתוח. בחר שעת פרסום, ואז הוסף ליומן או שלח למייל.'),
+        el('label', {}, 'שעת פרסום: ', hour),
+        el('div', { class: 'export-row' },
+          el('div', { class: 'export-opt' },
+            el('strong', {}, '📅 תזכורת ביומן'),
+            el('p', { class: 'hint' }, 'אירוע לכל פוסט, עם תזכורת, הטקסט המלא וקישור להעתקה. מתאים ל-Google, לאייפון ול-Outlook.'),
+            el('button', { type: 'button', class: 'btn', onclick: async () => {
+              postsDownload('תוכנית-פוסטים.ics', await postsICS(data, norm, hour.value), 'text/calendar;charset=utf-8');
+              st.textContent = '✓ הקובץ ירד. פתח אותו כדי להוסיף ליומן.';
+            } }, 'הוסף ליומן'), st),
+          el('div', { class: 'export-opt' },
+            el('strong', {}, '✉️ שליחה למייל'),
+            el('p', { class: 'hint' }, 'כל הפוסטים במייל אחד, מוכנים להעתקה, וקובץ היומן מצורף. את המייל אנחנו לא שומרים.'),
+            el('div', { class: 'mail-row' }, mail, sendBtn), mailSt),
+          el('div', { class: 'export-opt' },
+            el('strong', {}, '🖨️ PDF'),
+            el('p', { class: 'hint' }, 'לוח תוכן להדפסה או לשמירה, עם קישור לכל פוסט.'),
+            el('button', { type: 'button', class: 'btn secondary', onclick: () => window.print() }, 'הורד PDF'))));
+    }
+
     const tips = arr(o.tips);
     const wa = /וואטסאפ/.test(data.cta || '') || data.network === 'סטטוס וואטסאפ';
 
@@ -242,6 +305,7 @@ const postsConfig = {
         el('h2', { class: 'cv-name' }, month ? 'תוכנית תוכן לחודש' : 'הפוסט שלי'),
         el('div', { class: 'cv-title' }, [s(data.name), data.network].filter(Boolean).join(' · ')),
         el('div', { class: 'cv-contact' }, month ? `${posts.length} פוסטים` + (dated.length ? ` · ${dateLabel(dated[0].dt)}–${dateLabel(dated[dated.length - 1].dt)}` : '') : 'מוכן להעתקה')),
+      exportBox,
       switcher,
       cal && view === 'cal' ? cal : null,
       ...posts.map(card),

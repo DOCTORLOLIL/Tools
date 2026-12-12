@@ -411,3 +411,28 @@ main.xwide { max-width: 1180px; }
 .sal-table .total td { font-weight: bold; font-size: 1.1rem; border-top: 2px solid #1e2a3a; border-bottom: none; }
 .sal-more { margin-top: 10px; }
 .sal-more summary { cursor: pointer; color: #2f80ed; font-weight: bold; }
+
+/* מחולל פוסטים – ייצוא ודף "הפוסט של היום" */
+.print-only { display: none; }
+.export-box { background: #f0f6ff; border: 1px solid #cfe0fb; border-radius: 12px; padding: 14px 16px; margin: 14px 0 18px; }
+.export-box h3 { margin: 0 0 4px; border: none; padding: 0; }
+.export-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+.export-opt { background: #fff; border-radius: 10px; padding: 10px 12px; }
+.export-opt .hint { margin: 4px 0 8px; font-size: .88rem; }
+.mail-row { display: flex; gap: 6px; }
+.mail-row input { flex: 1; min-width: 0; }
+.img-copy { margin: -4px 0 8px; }
+.day-box { background: #fff; border: 1px solid #e3e7ef; border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
+.day-box-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.day-box-head .copy-btn { margin: 0; }
+.day-text { line-height: 1.7; }
+.export-box select { width: auto; display: inline-block; }
+.day-done { margin: 18px 0; text-align: center; }
+.day-progress { color: #555; margin-top: 8px; }
+@media print {
+  .print-only { display: block !important; }
+  .post-card { break-inside: avoid; page-break-inside: avoid; }
+  .post-img { border: 1px dashed #bbb; border-radius: 8px; padding: 4px 10px; }
+  .post-link { font-size: 9pt; color: #555; }
+  .post-link a { color: #1d5fd1; }
+}
