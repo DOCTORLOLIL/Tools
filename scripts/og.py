@@ -220,8 +220,8 @@ def main():
             h1 = re.search(r'<h1[^>]*>([^<$]*)</h1>', s)
             em, h1t = split_emoji(html.unescape(h1.group(1))) if h1 else ('', page_title)
             title = card.get('title') or h1t or page_title
-            lead = re.search(r'class="lead">([^<]*)<', s)
-            sub = card.get('desc') or (html.unescape(lead.group(1)).strip() if lead else '')
+            lead = re.search(r'class="lead">(.*?)</p>', s, re.S)
+            sub = card.get('desc') or (html.unescape(re.sub(r'<[^>]+>', '', lead.group(1))).strip() if lead else '')
             if 'מעתיקים ל-ChatGPT' in sub:  # שורת ההסבר הכללית לא מתאימה לתמונה
                 sub = ''
             icon, cols, big = card.get('icon') or em, card.get('colors'), False
