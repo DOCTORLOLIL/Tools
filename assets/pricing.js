@@ -9,6 +9,7 @@
     rent: '', car: '', phone: '', software: '', insurance: '', accounting: '', bl: '', other: '',
     net: '', tax: 10, vat: 18, exempt: false,
     hours: 160, billPct: 70, vacDays: 24, current: '',
+    wCount: '', wWage: '', wJobHours: '', wTravel: '', wJobs: '',
     material: '', laborMin: '', pack: '', feePct: '', units: '', profitPct: 30
   };
 
@@ -45,15 +46,20 @@
     if (d.mode === 'hour') {
       const bill = n('hours') * Math.min(n('billPct'), 100) / 100 * Math.max(0, 1 - n('vacDays') / WORKDAYS_YEAR);
       r.bill = bill;
+      // עובדים: שכר לכל עבודה, כולל שעות הנסיעה שמשלמים עליהן
+      r.wJob = n('wCount') * n('wWage') * (n('wJobHours') + n('wTravel'));
+      r.wTravelJob = n('wCount') * n('wWage') * n('wTravel');
+      r.workers = r.wJob * n('wJobs');
+      const costs = fixed + r.workers;
       if (!bill) { r.ok = false; r.msg = 'כדי לחשב, מלא שעות עבודה בחודש ואחוז שעות מחויבות.'; return r; }
-      r.min = fixed / bill;
-      r.rec = (fixed + gross) / bill;
+      r.min = costs / bill;
+      r.rec = (costs + gross) / bill;
       r.recVat = r.rec * (1 + vat);
       if (n('current')) {
         r.cur = n('current');
-        r.curHours = (fixed + gross) / r.cur;
+        r.curHours = (costs + gross) / r.cur;
       }
-      r.bar = [['עלויות קבועות', fixed, 'c1'], ['מס הכנסה (משוער)', r.taxAmt, 'c2'], ['נטו לכיס', r.net, 'c3']];
+      r.bar = [['עלויות קבועות', fixed, 'c1'], ...(r.workers ? [['עובדים', r.workers, 'c4']] : []), ['מס הכנסה (משוער)', r.taxAmt, 'c2'], ['נטו לכיס', r.net, 'c3']];
     } else {
       const units = n('units'), fee = Math.min(n('feePct'), 90) / 100;
       const variable = n('material') + n('pack');
@@ -126,6 +132,15 @@
           input('units', 'כמה יחידות צפוי למכור בחודש', 'העלויות הקבועות יתחלקו ביניהן', { unit: 'יחידות' }),
           input('profitPct', 'אחוז רווח רצוי', 'רווח מעל העלות המלאה של היחידה', { unit: '%' }));
 
+    const workers = d.mode === 'hour'
+      ? section('3ב. עובדים בכל עבודה (לא חובה)', 'אם יש איתך עובדים בעבודות או באירועים. אל תשכח את זמן הנסיעה: משלמים עליו, והלקוח לא רואה אותו.',
+          input('wCount', 'כמה עובדים יוצאים לכל עבודה', null, { unit: 'עובדים' }),
+          input('wWage', 'עלות שעת עבודה לעובד', 'כולל עלויות מעביד, לא רק השכר לשעה', { unit: '₪' }),
+          input('wJobHours', 'שעות עבודה לעובד בכל עבודה', null, { unit: 'שעות' }),
+          input('wTravel', 'שעות נסיעה לעובד, הלוך וחזור', 'כולל זמן הקמה ופירוק אם לא ספרת אותו', { unit: 'שעות' }),
+          input('wJobs', 'כמה עבודות בחודש', null, { unit: 'עבודות' }))
+      : null;
+
     const vatBox = el('div', { class: 'card pr-section' },
       el('h2', {}, '4. מע"מ'),
       el('label', { class: 'agree' },
@@ -146,7 +161,7 @@
     const next = el('p', { class: 'next-tools no-print' },
       'השלב הבא: ', el('a', { href: '/plan/' }, 'בנה תכנית עסקית מלאה עם המספרים האלה ←'));
 
-    root.append(tabs, fixed, goal, mode, vatBox, out, actions, next);
+    root.append(tabs, fixed, goal, mode, ...(workers ? [workers] : []), vatBox, out, actions, next);
     update();
   }
 
@@ -189,6 +204,8 @@
     );
 
     if (d.mode === 'hour') {
+      if (r.workers) out.append(row('עלות עובדים בחודש', ils(r.workers),
+        ils(r.wJob) + ' לכל עבודה, מתוכם ' + ils(r.wTravelJob) + ' על זמן נסיעה. העלות הזו כבר כלולה במחירים למעלה.'));
       out.append(row('שעות לחייב בחודש', num(r.bill, 1) + ' שעות',
         'אחרי שמורידים שעות לא מחויבות וימי חופש. כדי להגיע ליעד במחיר המומלץ צריך למכור את כולן.'));
       if (r.cur) {
@@ -227,6 +244,8 @@
     if (n('net')) rows.push(['הכנסה נטו רצויה', ils(n('net'))], ['מס הכנסה משוער', num(n('tax')) + '%']);
     if (d.mode === 'hour') {
       rows.push(['שעות עבודה בחודש', num(n('hours'))], ['שעות מחויבות', num(n('billPct')) + '%'], ['ימי חופש וחגים בשנה', num(n('vacDays'))]);
+      if (r.workers) rows.push(['עובדים לכל עבודה', num(n('wCount'))], ['עלות שעת עובד', ils(n('wWage'))],
+        ['שעות עבודה + נסיעה לעובד', num(n('wJobHours'), 1) + ' + ' + num(n('wTravel'), 1)], ['עבודות בחודש', num(n('wJobs'))]);
     } else {
       rows.push(['חומרים ליחידה', ils(n('material'))], ['אריזה ומשלוח', ils(n('pack'))], ['זמן עבודה ליחידה', num(n('laborMin')) + ' דק\''],
         ['עמלות', num(n('feePct'), 2) + '%'], ['יחידות בחודש', num(n('units'))], ['רווח רצוי', num(n('profitPct')) + '%']);

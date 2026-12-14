@@ -31,6 +31,7 @@
 .c1 { background: #f08a24; }
 .c2 { background: #9aa5b5; }
 .c3 { background: #1fa967; }
+.c4 { background: #7b61d1; }
 .pr-legend { list-style: none; padding: 0 !important; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; }
 .pr-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-inline-end: 6px; vertical-align: -1px; }
 
