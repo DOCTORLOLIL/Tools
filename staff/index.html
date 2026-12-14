@@ -20,6 +20,15 @@
     .bulu-box { margin-top: 22px; text-align: center; background: #e8eef7; border-radius: 12px; padding: 16px; }
     .bulu-box a { font-weight: bold; }
     #err { color: #d33; min-height: 1.3em; }
+    #send { display: block; width: 100%; font-size: 1.25rem; font-weight: bold; padding: 16px; border-radius: 12px; box-shadow: 0 4px 14px rgba(47,128,237,.35); }
+    #send:disabled { opacity: .6; }
+    #addSrv { margin-top: 8px; font-size: 1rem; font-weight: bold; padding: 10px 16px; }
+    .opts label { flex: 1 1 110px; justify-content: center; border: 2px solid #c9d6ea; border-radius: 10px; padding: 12px; cursor: pointer; font-weight: bold; background: #fff; }
+    .opts label:has(input:checked) { border-color: #2f80ed; background: #e8f1fd; color: #1c6dd8; }
+    .check { border: 2px solid #c9d6ea; border-radius: 10px; padding: 12px; cursor: pointer; }
+    .check:has(input:checked) { border-color: #1a8f3c; background: #eaf7ee; }
+    .opts input, .check input { width: 20px; height: 20px; }
+    .bulu-box a { display: inline-block; margin-top: 8px; font-size: 1.1rem; background: #1e2a3a; color: #fff; padding: 10px 22px; border-radius: 10px; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -50,7 +59,7 @@
       <div class="field"><label>באילו שרתים היית בצוות?</label>
         <span class="hint">שם השרת, הדרגה שלך שם וכמה זמן היית.</span>
         <div class="srv" id="srv"></div>
-        <button type="button" class="link" id="addSrv">+ הוסף שרת</button></div>
+        <button type="button" class="btn secondary" id="addSrv">+ הוסף שרת</button></div>
 
       <div class="field"><label for="hours">כמה שעות בשבוע אתה זמין, ובאילו שעות ביום?</label>
         <input id="hours" maxlength="200" placeholder="לדוגמה: 10 שעות, בעיקר בערבים"></div>

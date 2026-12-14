@@ -20,6 +20,10 @@
     dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
     .acts { display: flex; gap: 14px; margin-top: 12px; }
     #msg { color: #d33; min-height: 1.3em; }
+    #login .btn { width: 100%; font-size: 1.15rem; font-weight: bold; padding: 14px; }
+    .top .btn, .acts .btn { font-size: 1rem; font-weight: bold; padding: 10px 18px; }
+    .acts .danger { background: #fdecec; color: #c62828; }
+    .acts .danger:hover { background: #f9d6d6; }
   </style>
 </head>
 <body>
@@ -36,7 +40,7 @@
 
     <div id="panel" hidden>
       <div class="top"><p class="lead" id="count" style="margin:0"></p>
-        <span><button class="link" id="reload">רענון</button> · <button class="link" id="out">יציאה</button></span></div>
+        <span style="display:flex;gap:8px"><button class="btn" id="reload">רענון</button><button class="btn secondary" id="out">יציאה</button></span></div>
       <div id="list"></div>
     </div>
   </main>
@@ -67,7 +71,7 @@
           (srv ? '<dt>שרתים שהיה בהם בצוות</dt><dd>' + srv + '</dd>' : '') +
           FIELDS.filter(([k]) => d[k]).map(([k, l]) => '<dt>' + l + '</dt><dd>' + esc(d[k]) + '</dd>').join('') +
           '<dt>אישר חוקי שרת</dt><dd>' + (d.rules ? 'כן' : 'לא') + '</dd></dl>' +
-          '<div class="acts"><button class="link" data-copy="' + r.id + '">העתקה</button><button class="link danger" data-del="' + r.id + '">מחיקה</button></div></details>';
+          '<div class="acts"><button class="btn secondary" data-copy="' + r.id + '">העתקה</button><button class="btn danger" data-del="' + r.id + '">מחיקה</button></div></details>';
       }).join('');
       $('list').onclick = async e => {
         const c = e.target.dataset.copy, del = e.target.dataset.del;
