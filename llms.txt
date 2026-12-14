@@ -1,0 +1,32 @@
+# BULU Tools (מחוללים | BULU)
+
+> Free Hebrew web tools for job seekers and small-business owners in Israel, by Avishay Bar Yishay (bulu.ltd). No sign-up for most tools; most tools keep what you type only in your own browser. Built for Israeli formats and right-to-left Hebrew. Closed on Shabbat and Jewish holidays.
+
+AI-based tools build a ready prompt from a short Hebrew questionnaire; the user pastes it into ChatGPT or Claude and pastes the answer back to get a designed, editable result (often as PDF). Each tool has a guide written by the creator explaining why it was built.
+
+## For job seekers
+- [מחולל קורות חיים](https://tools.bulu.ltd/cv/): בעברית או באנגלית, בפורמט ישראלי. Guide: https://tools.bulu.ltd/cv-guide/
+- [מחולל מכתב מקדים](https://tools.bulu.ltd/cover-letter/): מותאם למודעה, עם גרסה למייל. Guide: https://tools.bulu.ltd/whatsapp-job-message/
+- [הכנה לראיון עבודה](https://tools.bulu.ltd/interview/): שאלות צפויות, תשובות ומצב תרגול. Guide: https://tools.bulu.ltd/interview-guide/
+- [מכתב תודה אחרי ראיון](https://tools.bulu.ltd/thank-you/): מייל או וואטסאפ, עם הודעת מעקב. Guide: https://tools.bulu.ltd/thank-you-guide/
+- [פרופיל לינקדאין](https://tools.bulu.ltd/linkedin/): כותרת ו-About לפי קורות החיים שלך
+- [מעקב מועמדויות](https://tools.bulu.ltd/jobs/): כל המשרות במקום אחד, עם תזכורות לפולואפ. Guide: https://tools.bulu.ltd/jobs-guide/
+- [מחשבון ברוטו לנטו](https://tools.bulu.ltd/salary/): מס, ביטוח לאומי ופנסיה, לפי נתוני 2026. Guide: https://tools.bulu.ltd/salary-guide/
+
+## For small-business owners
+- [מחולל תכנית עסקית](https://tools.bulu.ltd/plan/): קהל, מתחרים, עלויות ותחזית ל-3 שנים. Guide: https://tools.bulu.ltd/business-plan-guide/
+- [מחשבון תמחור](https://tools.bulu.ltd/pricing/): כמה לגבות לשעה או למוצר בלי להפסיד. Guide: https://tools.bulu.ltd/pricing-guide/
+- [הצעת מחיר](https://tools.bulu.ltd/quote/): PDF מעוצב, עם מע"מ, הנחה ותנאי תשלום. Guide: https://tools.bulu.ltd/quote-guide/
+- [דף נחיתה](https://tools.bulu.ltd/landing/): ה-AI כותב, אתה בוחר עיצוב ומעלה לאינטרנט. Guide: https://tools.bulu.ltd/landing-guide/
+- [תקנון ומדיניות פרטיות](https://tools.bulu.ltd/terms/): טיוטה לאתר של העסק, לפי סעיפים. Guide: https://tools.bulu.ltd/terms-guide/
+- [מחולל שמות לעסק](https://tools.bulu.ltd/business-name/): 15–20 שמות עם סלוגן ורעיון לדומיין. Guide: https://tools.bulu.ltd/business-name-guide/
+- [מחולל פוסטים](https://tools.bulu.ltd/posts/): פוסט בודד או תוכנית תוכן לחודש לכל הרשתות. Guide: https://tools.bulu.ltd/posts-guide/
+- [שלט "סגור לחג"](https://tools.bulu.ltd/sign/): וגם שעות פתיחה. להדפסה או לסטטוס. Guide: https://tools.bulu.ltd/sign-guide/
+- [QR לוואטסאפ](https://tools.bulu.ltd/whatsapp-qr/): סורקים ומגיעים לצ'אט עם הודעה מוכנה. Guide: https://tools.bulu.ltd/whatsapp-qr-guide/
+- [כרטיס ביקור דיגיטלי](https://tools.bulu.ltd/card/): QR, חיוג, וואטסאפ ושמירת איש קשר. Guide: https://tools.bulu.ltd/card-guide/
+- [חתימת מייל](https://tools.bulu.ltd/signature/): מעוצבת, עם לוגו, ל-Gmail ול-Outlook. Guide: https://tools.bulu.ltd/signature-guide/
+
+## About
+- [About Avishay Bar Yishay and BULU](https://tools.bulu.ltd/about/)
+- [Privacy policy](https://tools.bulu.ltd/privacy/)
+- [All projects: bulu.ltd](https://bulu.ltd)
