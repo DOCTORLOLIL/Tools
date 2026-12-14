@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>הגשת מועמדות לצוות השרת | BULU</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css?v=20261214c">  <script src="/assets/shabbat.js?v=20261214c"></script>
+  <style>
+    .srv { display: grid; gap: 8px; }
+    .srv-row { display: grid; grid-template-columns: 2fr 1.3fr 1fr; gap: 6px; }
+    @media (max-width: 600px) { .srv-row { grid-template-columns: 1fr 1fr; } .srv-row input:first-child { grid-column: 1 / -1; } }
+    .opts { display: flex; gap: 16px; flex-wrap: wrap; }
+    .opts label { font-weight: normal; display: flex; align-items: center; gap: 6px; }
+    .opts input, .check input { width: auto; }
+    .check { display: flex; gap: 8px; align-items: flex-start; font-weight: normal; }
+    .done { text-align: center; padding: 30px 10px; }
+    .done h2 { margin: 0 0 8px; }
+    .bulu-box { margin-top: 22px; text-align: center; background: #e8eef7; border-radius: 12px; padding: 16px; }
+    .bulu-box a { font-weight: bold; }
+    #err { color: #d33; min-height: 1.3em; }
+  </style>
+</head>
+<body>
+  <header><a href="https://bulu.ltd">BULU</a></header>
+  <main>
+    <h1>הגשת מועמדות לצוות השרת</h1>
+    <p class="lead">רוצה להצטרף לצוות או לצוות הבכיר? ממלאים כמה שאלות ושולחים. נחזור אליך בדיסקורד.</p>
+
+    <form id="f" class="card" novalidate>
+      <div class="field"><label for="handle">שם המשתמש שלך בדיסקורד <span class="req">*</span></label>
+        <input id="handle" maxlength="60" dir="auto" autocomplete="off" placeholder="לדוגמה: avi_123"></div>
+
+      <div class="field"><label for="name">שם אמיתי <span class="req">*</span></label>
+        <input id="name" maxlength="60" autocomplete="name"></div>
+
+      <div class="field"><label for="age">גיל <span class="req">*</span></label>
+        <input id="age" type="number" inputmode="numeric" min="8" max="99"></div>
+
+      <div class="field"><label>לאיזה תפקיד אתה מגיש? <span class="req">*</span></label>
+        <div class="opts">
+          <label><input type="radio" name="role" value="צוות"> צוות</label>
+          <label><input type="radio" name="role" value="צוות בכיר"> צוות בכיר</label>
+        </div></div>
+
+      <div class="field"><label for="exp">ניסיון רלוונטי</label>
+        <textarea id="exp" rows="3" maxlength="1500" placeholder="מה עשית עד היום שקשור לניהול קהילה, שרתים, מודרציה..."></textarea></div>
+
+      <div class="field"><label>באילו שרתים היית בצוות?</label>
+        <span class="hint">שם השרת, הדרגה שלך שם וכמה זמן היית.</span>
+        <div class="srv" id="srv"></div>
+        <button type="button" class="link" id="addSrv">+ הוסף שרת</button></div>
+
+      <div class="field"><label for="hours">כמה שעות בשבוע אתה זמין, ובאילו שעות ביום?</label>
+        <input id="hours" maxlength="200" placeholder="לדוגמה: 10 שעות, בעיקר בערבים"></div>
+
+      <div class="field"><label>יש לך מיקרופון ואתה מוכן לדבר בערוצי קול?</label>
+        <div class="opts">
+          <label><input type="radio" name="mic" value="כן"> כן</label>
+          <label><input type="radio" name="mic" value="לא"> לא</label>
+          <label><input type="radio" name="mic" value="לפעמים"> לפעמים</label>
+        </div></div>
+
+      <div class="field"><label for="why">למה אתה רוצה להיות בצוות?</label>
+        <textarea id="why" rows="3" maxlength="1500"></textarea></div>
+
+      <div class="field"><label for="case">שני משתמשים מתקוטטים בצ'אט ומקללים. מה אתה עושה?</label>
+        <textarea id="case" rows="3" maxlength="1500"></textarea></div>
+
+      <div class="field"><label for="ref">מישהו שיכול להמליץ עליך (שם בדיסקורד)</label>
+        <input id="ref" maxlength="100" dir="auto"></div>
+
+      <div class="field"><label for="more">משהו נוסף שתרצה להוסיף?</label>
+        <textarea id="more" rows="2" maxlength="1500"></textarea></div>
+
+      <div class="field"><label class="check"><input type="checkbox" id="rules"> קראתי את חוקי השרת ואני מסכים להם <span class="req">*</span></label></div>
+
+      <p id="err"></p>
+      <button class="btn" type="submit" id="send">שליחה</button>
+    </form>
+
+    <div id="done" class="card done" hidden>
+      <h2>✅ המועמדות נשלחה!</h2>
+      <p>תודה. נעבור על התשובות ונחזור אליך בדיסקורד.</p>
+    </div>
+
+    <div class="bulu-box">יש לך עוד דקה? שווה להציץ בפרויקטים של BULU:<br><a href="https://bulu.ltd">bulu.ltd ←</a></div>
+  </main>
+  <footer><a href="https://bulu.ltd">BULU</a> · <a href="/privacy/">פרטיות</a></footer>
+
+  <script>
+  (function () {
+    const URL = 'https://tmkerfftptzxnbejvbvp.supabase.co/rest/v1/rpc/staff_submit';
+    const KEY = 'sb_publishable_WAnxKcbKUuGiVW8skDZi7A_nhPWeRND';
+    const $ = id => document.getElementById(id);
+    const srv = $('srv');
+
+    function addRow() {
+      if (srv.children.length >= 8) return;
+      const r = document.createElement('div');
+      r.className = 'srv-row';
+      r.innerHTML = '<input maxlength="80" dir="auto" placeholder="שם השרת"><input maxlength="40" placeholder="דרגה"><input maxlength="40" placeholder="כמה זמן">';
+      srv.appendChild(r);
+    }
+    addRow();
+    $('addSrv').addEventListener('click', addRow);
+
+    const val = id => $(id).value.trim();
+    const radio = n => (document.querySelector('input[name=' + n + ']:checked') || {}).value || '';
+
+    $('f').addEventListener('submit', async e => {
+      e.preventDefault();
+      const err = $('err'); err.textContent = '';
+      const d = {
+        handle: val('handle'), name: val('name'), age: val('age'), role: radio('role'),
+        experience: val('exp'),
+        servers: [...srv.children].map(r => { const i = r.querySelectorAll('input'); return { server: i[0].value.trim(), rank: i[1].value.trim(), time: i[2].value.trim() }; }).filter(s => s.server || s.rank || s.time),
+        hours: val('hours'), mic: radio('mic'), why: val('why'), case: val('case'), ref: val('ref'), more: val('more'),
+        rules: $('rules').checked
+      };
+      if (!d.handle || !d.name || !d.age || !d.role) { err.textContent = 'נא למלא שם בדיסקורד, שם, גיל ותפקיד.'; return; }
+      if (!d.rules) { err.textContent = 'צריך לאשר את חוקי השרת.'; return; }
+      const b = $('send'); b.disabled = true; b.textContent = 'שולח...';
+      try {
+        const res = await fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY }, body: JSON.stringify({ p: d }) });
+        if (!res.ok) throw new Error(res.status);
+        $('f').hidden = true; $('done').hidden = false; scrollTo(0, 0);
+      } catch (x) {
+        err.textContent = 'השליחה נכשלה. נסו שוב בעוד רגע.';
+        b.disabled = false; b.textContent = 'שליחה';
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

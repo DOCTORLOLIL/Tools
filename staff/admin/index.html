@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ניהול מועמדויות לצוות | BULU</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css?v=20261214c">  <script src="/assets/shabbat.js?v=20261214c"></script>
+  <style>
+    .top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+    .app { margin-bottom: 12px; }
+    .app summary { cursor: pointer; list-style: none; display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+    .app summary b { font-size: 1.1rem; }
+    .tag { background: #e8eef7; border-radius: 20px; padding: 2px 10px; font-size: .85rem; }
+    .tag.hi { background: #1e2a3a; color: #fff; }
+    .when { color: #777; font-size: .85rem; margin-inline-start: auto; }
+    dl { margin: 12px 0 0; display: grid; gap: 8px; }
+    dt { font-weight: bold; font-size: .9rem; color: #555; }
+    dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .acts { display: flex; gap: 14px; margin-top: 12px; }
+    #msg { color: #d33; min-height: 1.3em; }
+  </style>
+</head>
+<body>
+  <header><a href="/staff/">← לטופס</a></header>
+  <main>
+    <h1>מועמדויות לצוות</h1>
+
+    <form id="login" class="card">
+      <div class="field"><label for="pass">סיסמה</label><input id="pass" type="password" autocomplete="current-password"></div>
+      <label style="font-weight:normal;display:flex;gap:6px;align-items:center"><input type="checkbox" id="remember" style="width:auto" checked> לזכור במכשיר הזה</label>
+      <p id="msg"></p>
+      <button class="btn">כניסה</button>
+    </form>
+
+    <div id="panel" hidden>
+      <div class="top"><p class="lead" id="count" style="margin:0"></p>
+        <span><button class="link" id="reload">רענון</button> · <button class="link" id="out">יציאה</button></span></div>
+      <div id="list"></div>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    const BASE = 'https://tmkerfftptzxnbejvbvp.supabase.co/rest/v1/rpc/';
+    const KEY = 'sb_publishable_WAnxKcbKUuGiVW8skDZi7A_nhPWeRND';
+    const SK = 'bulu-staff-admin';
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    let pass = '';
+    try { pass = localStorage.getItem(SK) || ''; } catch (e) {}
+
+    const call = (fn, body) => fetch(BASE + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY }, body: JSON.stringify(body) })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.status === 204 ? null : r.json(); });
+
+    const FIELDS = [['experience', 'ניסיון רלוונטי'], ['hours', 'זמינות'], ['mic', 'מיקרופון / ערוצי קול'], ['why', 'למה רוצה להיות בצוות'], ['case', 'מה עושה כששניים מתקוטטים'], ['ref', 'ממליץ'], ['more', 'עוד']];
+
+    function render(rows) {
+      $('count').textContent = rows.length ? rows.length + ' מועמדויות' : 'עדיין אין מועמדויות.';
+      $('list').innerHTML = rows.map(r => {
+        const d = r.data || {};
+        const srv = (d.servers || []).map(s => esc(s.server) + (s.rank ? ' — ' + esc(s.rank) : '') + (s.time ? ' (' + esc(s.time) + ')' : '')).join('\n');
+        const when = new Date(r.created_at).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
+        return '<details class="card app"><summary><b dir="auto">' + esc(d.handle) + '</b><span>' + esc(d.name) + ', ' + esc(d.age) + '</span>' +
+          '<span class="tag' + (d.role === 'צוות בכיר' ? ' hi' : '') + '">' + esc(d.role) + '</span><span class="when">' + esc(when) + '</span></summary><dl>' +
+          (srv ? '<dt>שרתים שהיה בהם בצוות</dt><dd>' + srv + '</dd>' : '') +
+          FIELDS.filter(([k]) => d[k]).map(([k, l]) => '<dt>' + l + '</dt><dd>' + esc(d[k]) + '</dd>').join('') +
+          '<dt>אישר חוקי שרת</dt><dd>' + (d.rules ? 'כן' : 'לא') + '</dd></dl>' +
+          '<div class="acts"><button class="link" data-copy="' + r.id + '">העתקה</button><button class="link danger" data-del="' + r.id + '">מחיקה</button></div></details>';
+      }).join('');
+      $('list').onclick = async e => {
+        const c = e.target.dataset.copy, del = e.target.dataset.del;
+        if (c) {
+          const box = e.target.closest('details');
+          try { await navigator.clipboard.writeText(box.innerText.replace(/העתקה\s*מחיקה\s*$/, '').trim()); e.target.textContent = 'הועתק ✓'; } catch (x) {}
+        }
+        if (del) {
+          if (e.target.dataset.sure !== '1') { e.target.dataset.sure = '1'; e.target.textContent = 'בטוח? ללחוץ שוב'; return; }
+          await call('staff_delete', { pass, app_id: +del }).catch(() => {});
+          load();
+        }
+      };
+    }
+
+    async function load() {
+      try {
+        const rows = await call('staff_list', { pass });
+        $('login').hidden = true; $('panel').hidden = false; render(rows || []);
+      } catch (e) {
+        $('panel').hidden = true; $('login').hidden = false;
+        $('msg').textContent = pass ? 'סיסמה שגויה.' : '';
+        try { localStorage.removeItem(SK); } catch (x) {}
+      }
+    }
+
+    $('login').addEventListener('submit', e => {
+      e.preventDefault();
+      pass = $('pass').value.trim();
+      try { if ($('remember').checked) localStorage.setItem(SK, pass); } catch (x) {}
+      load();
+    });
+    $('reload').onclick = load;
+    $('out').onclick = () => { try { localStorage.removeItem(SK); } catch (x) {} pass = ''; $('panel').hidden = true; $('login').hidden = false; $('msg').textContent = ''; };
+    if (pass) load();
+  })();
+  </script>
+</body>
+</html>
