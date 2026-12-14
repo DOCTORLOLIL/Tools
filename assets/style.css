@@ -436,3 +436,15 @@ main.xwide { max-width: 1180px; }
   .post-link { font-size: 9pt; color: #555; }
   .post-link a { color: #1d5fd1; }
 }
+
+/* מדריכים בדף הבית */
+.guides { margin-top: 32px; }
+.guides h2 { text-align: center; }
+.guides h2 + .hint { margin-top: -10px; }
+.guides-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+.guides h3 { font-size: 1.05rem; margin: 10px 0 6px; }
+.guides ul { list-style: none; padding: 0; margin: 0; }
+.guides li { padding: 7px 0; border-bottom: 1px solid #eee; }
+.guides li a { text-decoration: none; color: #1e2a3a; }
+.guides li a:hover { color: #2f80ed; text-decoration: underline; }
+@media (max-width: 640px) { .guides-cols { grid-template-columns: 1fr; } }
