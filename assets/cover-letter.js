@@ -129,7 +129,9 @@ const coverLetterConfig = {
       achievements: [''],
       closing: '',
       signoff: '',
-      email_body: ''
+      email_body: '',
+      whatsapp_formal: '',
+      whatsapp_friendly: ''
     };
 
     let p = '';
@@ -156,6 +158,8 @@ const coverLetterConfig = {
     p += '- signoff: מילת סיום (למשל "בברכה,") – בלי השם, הוא יתווסף לבד.\n';
     p += '- email_body: גרסה קצרה של עד 80 מילים לגוף המייל שאליו מצרפים את קורות החיים, כולל פנייה וסיום.\n';
     p += '- subject: שורת נושא מומלצת למייל, עם שם התפקיד והשם שלי.\n';
+    p += '- whatsapp_formal: הודעת וואטסאפ קצרה (עד 50 מילים) לפנייה ראשונה למי שפרסם את המשרה ברשתות, בנוסח מנומס ורשמי: פנייה, מי אני, על איזו משרה ראיתי, למה אני מתאים במשפט אחד, ובקשה לשלוח קורות חיים או לדבר. בלי אימוג\'י.\n';
+    p += '- whatsapp_friendly: אותה הודעת וואטסאפ בנוסח חברי וקליל יותר, עדיין מכבד, עד 50 מילים, לכל היותר אימוג\'י אחד.\n';
 
     p += '\nפורמט התשובה:\n';
     p += `החזר JSON בלבד, בתוך בלוק קוד אחד, בדיוק במבנה הזה (שמות השדות באנגלית, התוכן ב${langName}). שדה ריק – מחרוזת ריקה.\n`;
@@ -180,14 +184,14 @@ const coverLetterConfig = {
     const en = d.lang === 'en';
     const wins = Array.isArray(L.achievements) ? L.achievements.map(v).filter(Boolean) : [];
     const cur = [v(L.greeting), v(L.opening), v(L.fit), ...wins.map(w => '- ' + w), v(L.closing)].filter(Boolean).join('\n');
-    const schema = { subject: '', greeting: '', opening: '', fit: '', achievements: [''], closing: '', signoff: '', email_body: '' };
+    const schema = { subject: '', greeting: '', opening: '', fit: '', achievements: [''], closing: '', signoff: '', email_body: '', whatsapp_formal: '', whatsapp_friendly: '' };
     let p = '';
     p += `כתוב גרסה נוספת למכתב המקדים שלמטה, ב${en ? 'אנגלית' : 'עברית'}, למשרה: ${v(d.jobTitle)}${v(d.company) ? ' בחברת ' + v(d.company) : ''}.\n`;
     p += `הכיוון לגרסה החדשה: ${dirText}\n\n`;
     p += 'כללים:\n';
     p += '- אל תוסיף שום ניסיון, הישג, מספר או כישור שלא מופיעים במכתב הנוכחי.\n';
     p += '- אל תחזור על אותם משפטים. בלי קלישאות.\n';
-    p += '- עדכן גם את שורת הנושא (subject) ואת גרסת המייל הקצרה (email_body, עד 80 מילים).\n\n';
+    p += '- עדכן גם את שורת הנושא (subject), את גרסת המייל הקצרה (email_body, עד 80 מילים) ואת שתי הודעות הוואטסאפ (whatsapp_formal רשמית ו-whatsapp_friendly חברית, עד 50 מילים כל אחת).\n\n';
     p += 'החזר JSON בלבד, בתוך בלוק קוד אחד, בדיוק במבנה הזה (שמות השדות באנגלית):\n';
     p += '```json\n' + JSON.stringify(schema, null, 2) + '\n```\n\n';
     p += '=== המכתב הנוכחי ===\n' + cur + '\n';
@@ -315,6 +319,16 @@ const coverLetterConfig = {
         el('section', { 'data-key': 'email-body', 'data-copy': 'body' },
           el('h3', {}, en ? 'Body' : 'גוף המייל'), ...paras(L.email_body)),
         copyBtn('body')),
+      (s(L.whatsapp_formal) || s(L.whatsapp_friendly)) ? el('div', { class: 'email-box no-print' },
+        el('h3', {}, '💬 ' + (en ? 'WhatsApp message' : 'הודעת וואטסאפ')),
+        el('p', { class: 'hint' }, en ? 'For a first message to whoever posted the job on social media' : 'לפנייה ראשונה למי שפרסם את המשרה ברשתות, עוד לפני ששולחים קורות חיים'),
+        ...[['wa-formal', L.whatsapp_formal, en ? 'Formal' : 'רשמית'], ['wa-friendly', L.whatsapp_friendly, en ? 'Friendly' : 'חברית']]
+          .filter(([, t]) => s(t))
+          .flatMap(([k, t, label]) => [
+            el('section', { 'data-key': k, 'data-copy': k }, el('h3', {}, label), ...paras(t)),
+            copyBtn(k), ' ',
+            el('a', { class: 'btn secondary copy-btn', target: '_blank', rel: 'noopener', onclick: function () { this.href = 'https://wa.me/?text=' + encodeURIComponent(sectionText(k)); } , href: '#' }, en ? 'Open in WhatsApp' : 'פתח בוואטסאפ')
+          ])) : null,
       moreBox,
       el('div', { class: 'next-tools no-print' },
         el('h3', {}, 'השלב הבא:'),
