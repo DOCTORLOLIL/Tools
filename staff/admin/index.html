@@ -93,7 +93,9 @@
         $('login').hidden = true; $('panel').hidden = false; render(rows || []);
       } catch (e) {
         $('panel').hidden = true; $('login').hidden = false;
-        $('msg').textContent = pass ? 'סיסמה שגויה.' : '';
+        const locked = e.message === '429';
+        $('msg').textContent = locked ? 'יותר מדי ניסיונות. נסו שוב בעוד 15 דקות.' : pass ? 'סיסמה שגויה.' : '';
+        if (locked) return;
         try { localStorage.removeItem(SK); } catch (x) {}
       }
     }

@@ -459,11 +459,11 @@ function notFound(){
 }
 async function loadSlug(slug,ownerFlag){
   if(!sb){notFound();return;}
-  const {data,error}=await sb.from('cards').select('data,owner').eq('slug',slug).maybeSingle();
+  const {data,error}=await sb.rpc('card_get',{p_slug:slug});
   if(error||!data){notFound();return;}
   SHARE=base()+'?'+slug;CUR_SLUG=slug;
   let owner=ownerFlag;
-  if(!owner){const {data:{session}}=await sb.auth.getSession();owner=!!session&&session.user.id===data.owner;}
+  if(!owner){owner=!!data.mine;}
   showCard(data.data,owner);
   track('view');
 }
@@ -568,7 +568,7 @@ async function checkSlug(){
   if(editing||!slug){msg('slugmsg',editing?'עורכים את הכרטיס הקיים. הקישור לא ישתנה.':'');return;}
   if(!user){msg('slugmsg','כדי לקבל כתובת קצרה צריך להתחבר (למעלה)',1);return;}
   if(!SLUG_RE.test(slug)){msg('slugmsg','3 עד 30 תווים: אותיות קטנות באנגלית, מספרים ומקף (לא בהתחלה או בסוף)',1);return;}
-  const {data}=await sb.from('cards').select('slug').eq('slug',slug).maybeSingle();
+  const {data}=await sb.rpc('card_get',{p_slug:slug});
   msg('slugmsg',data?'הכתובת הזו תפוסה, נסו אחרת':'✅ הכתובת פנויה',!!data);
 }
 

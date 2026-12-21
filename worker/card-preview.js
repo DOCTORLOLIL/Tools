@@ -23,12 +23,12 @@ export default {
 
     let d = null;
     try {
-      const r = await fetch(`${SB_URL}/rest/v1/cards?slug=eq.${slug}&select=data`, {
+      const r = await fetch(`${SB_URL}/rest/v1/rpc/card_get?p_slug=${slug}`, {
         headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` },
         cf: { cacheTtl: 60, cacheEverything: true }
       });
-      const rows = await r.json();
-      d = rows && rows[0] && rows[0].data;
+      const row = r.ok ? await r.json() : null;
+      d = row && row.data;
     } catch (e) { /* אם Supabase לא זמין, מחזירים את הדף הרגיל */ }
     if (!d) return page;
 

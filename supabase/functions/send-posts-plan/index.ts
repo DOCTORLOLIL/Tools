@@ -1,15 +1,26 @@
 // שולח למשתמש את תוכנית הפוסטים החודשית במייל (Brevo), עם קובץ יומן מצורף.
-// לא שומר שום מידע: לא את המייל ולא את הפוסטים. רק בונה מייל ושולח.
-// הגנות: רק מהאתר, בדיקת מבנה ואורכים, קישורים רק לדף שלנו, והגבלת שליחות לכל כתובת IP.
+// לא שומר את הפוסטים ולא את כתובת המייל עצמה. רק בונה מייל ושולח.
+// הגנות: רק מהאתר, בדיקת מבנה ואורכים, קישורים רק לדף שלנו, ומכסות שליחה במסד הנתונים
+// (mail_allow: לכל כתובת IP, לכל נמען ובסך הכול ליום). נשמר רק גיבוב, לא הכתובת עצמה.
 // הקוד נמצא גם במאגר tools: supabase/functions/send-posts-plan/index.ts
 
 const BREVO_KEY = Deno.env.get("BREVO_API_KEY") ?? "";
 const SENDER = { name: "BULU מחוללים", email: "noreply@bulu.ltd" };
 const ORIGINS = ["https://tools.bulu.ltd", "http://localhost:8765"];
 const NETWORKS = ["אינסטגרם", "פייסבוק", "טיקטוק", "לינקדאין", "סטטוס וואטסאפ", ""];
-const LIMIT_PER_IP = 5; // שליחות לשעה, לכל כתובת IP (בזיכרון בלבד)
+const SB_URL = Deno.env.get("SUPABASE_URL")!;
+const SB_SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
-const hits = new Map<string, number[]>();
+// בודק את המכסה ורושם את השליחה. אם הבדיקה נכשלת, לא שולחים.
+async function allowed(ip: string, to: string) {
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/mail_allow`, {
+    method: "POST",
+    headers: { apikey: SB_SERVICE, Authorization: `Bearer ${SB_SERVICE}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_ip: ip, p_to: to }),
+  });
+  if (!r.ok) throw new Error("quota " + r.status);
+  return (await r.json()) === true;
+}
 
 const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
@@ -41,11 +52,7 @@ Deno.serve(async (req) => {
   if (!ORIGINS.includes(origin)) return reply({ error: "origin" }, 403);
   if (!BREVO_KEY) return reply({ error: "config" }, 500);
 
-  // הגבלת קצב פשוטה לכל IP
-  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "?";
-  const now = Date.now();
-  const list = (hits.get(ip) ?? []).filter((t) => now - t < 3600_000);
-  if (list.length >= LIMIT_PER_IP) return reply({ error: "limit" }, 429);
+  const ip = req.headers.get("cf-connecting-ip") || (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "?";
 
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return reply({ error: "bad" }, 400); }
@@ -76,6 +83,12 @@ Deno.serve(async (req) => {
   const ics = typeof b.ics === "string" ? b.ics : "";
   if (ics.length > 400_000 || !ics.startsWith("BEGIN:VCALENDAR") || !ics.includes("PRODID:-//BULU//")) {
     return reply({ error: "bad" }, 400);
+  }
+
+  try {
+    if (!(await allowed(ip, to))) return reply({ error: "limit" }, 429);
+  } catch {
+    return reply({ error: "quota" }, 503);
   }
 
   // ===== בניית המייל =====
@@ -111,7 +124,7 @@ Deno.serve(async (req) => {
     ${blocks}
     <p style="font-size:13px;color:#8a93a6;margin-top:28px;border-top:1px solid #e3e7ef;padding-top:12px">
       המייל נשלח לבקשתך ממחולל הפוסטים של <a href="https://tools.bulu.ltd/posts/" style="color:#8a93a6">tools.bulu.ltd</a>.
-      את כתובת המייל ואת הפוסטים לא שמרנו. התוכן נוצר בעזרת בינה מלאכותית – בדקו לפני פרסום.</p>
+      את הפוסטים ואת כתובת המייל עצמה לא שמרנו (רק קוד מוצפן שלה, לזמן קצר, למניעת ספאם). התוכן נוצר בעזרת בינה מלאכותית – בדקו לפני פרסום.</p>
   </div>`;
 
   const r = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -124,7 +137,5 @@ Deno.serve(async (req) => {
   });
   if (!r.ok) return reply({ error: "send", status: r.status, detail: (await r.text()).slice(0, 300) }, 502);
 
-  list.push(now);
-  hits.set(ip, list);
   return reply({ ok: true });
 });
