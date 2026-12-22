@@ -192,7 +192,7 @@ body.viewing .cd{min-height:100vh}
           </label>
           <div class="row">
             <button class="gbtn" id="copy">📋 העתק קישור</button>
-            <a class="gbtn alt" id="open" target="_blank" style="text-decoration:none">פתח את הכרטיס</a>
+            <a class="gbtn alt" id="open" target="_blank" rel="noopener" style="text-decoration:none">פתח את הכרטיס</a>
           </div>
           <div id="outqr" class="outqr"></div>
           <p class="small">
@@ -301,7 +301,7 @@ function qrSvg(text){
   return 'הכרטיס ארוך מדי ל-QR. קצרו את טקסט האודות';
 }
 function vars(th){return `--bg:${th.bg};--sf:${th.sf};--pr:${th.pr};--tx:${th.tx};--mu:${th.mu};--hd:${th.hd};--ht:${th.ht};--bt:${th.bt}`;}
-function linkify(t){return t.replace(/(?<![@\w.\/])((?:https?:\/\/)?(?:[\w-]+\.)+[a-z]{2,}(?:\/[^\s<]*)?)/gi,m=>`<a href="${/^https?:/i.test(m)?m:'https://'+m}" target="_blank" style="color:var(--pr)">${m}</a>`);}
+function linkify(t){return t.replace(/(?<![@\w.\/])((?:https?:\/\/)?(?:[\w-]+\.)+[a-z]{2,}(?:\/[^\s<]*)?)/gi,m=>`<a href="${/^https?:/i.test(m)?m:'https://'+m}" target="_blank" rel="noopener" style="color:var(--pr)">${m}</a>`);}
 
 /* --- בניית הכרטיס --- */
 const ICO={
@@ -327,7 +327,7 @@ function renderCard(d,link,live,owner){
   const logo=d.l?`<div class="logo" style="background-image:url('${esc(url(d.l))}');background-color:var(--sf)"></div>`:`<div class="logo">${esc(initial)}</div>`;
   const cover=d.cv?` style="background-image:url('${esc(url(d.cv))}')"`:'';
   const wa=intl(d.w||d.p);
-  const I=(k,href,label,blank)=>`<a class="ic" data-k="${KIND[k]}" href="${esc(href)}"${blank?' target="_blank"':''}><i>${svg(k)}</i>${label}</a>`;
+  const I=(k,href,label,blank)=>`<a class="ic" data-k="${KIND[k]}" href="${esc(href)}"${blank?' target="_blank" rel="noopener"':''}><i>${svg(k)}</i>${label}</a>`;
   const icons=[
     d.p&&I('phone','tel:'+d.p.replace(/[^\d+]/g,''),'חיוג'),
     d.e&&I('mail','mailto:'+d.e,'אימייל'),
@@ -341,7 +341,7 @@ function renderCard(d,link,live,owner){
     d.li&&I('li',url(d.li),'לינקדאין',1)
   ].filter(Boolean).join('');
   const lines=t=>String(t||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
-  const gal=lines(d.gl).map(u=>`<a href="${esc(url(u))}" target="_blank"><img src="${esc(url(u))}" alt="" loading="lazy"></a>`).join('');
+  const gal=lines(d.gl).map(u=>`<a href="${esc(url(u))}" target="_blank" rel="noopener"><img src="${esc(url(u))}" alt="" loading="lazy"></a>`).join('');
   const revs=lines(d.rv);
   const vids=lines(d.vd).map(u=>{const m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen title="סרטון"></iframe></div>`:'';}).join('');
   return `<div class="cd" style="${vars(th)}">
@@ -358,18 +358,18 @@ function renderCard(d,link,live,owner){
     ${d.ab?`<div class="sec">אודותינו</div><div class="ab">${linkify(esc(d.ab))}</div>`:''}
     ${gal?`<div class="sec">גלריה</div><div class="gal">${gal}</div>`:''}
     ${vids?`<div class="sec">סרטונים</div>${vids}`:''}
-    ${revs.length?`<div class="sec">לקוחות ממליצים</div><div class="car">${revs.map(u=>`<a href="${esc(url(u))}" target="_blank"><img src="${esc(url(u))}" alt="" loading="lazy"></a>`).join('')}</div>${revs.length>1?`<div class="dots">${revs.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:''}`:''}
+    ${revs.length?`<div class="sec">לקוחות ממליצים</div><div class="car">${revs.map(u=>`<a href="${esc(url(u))}" target="_blank" rel="noopener"><img src="${esc(url(u))}" alt="" loading="lazy"></a>`).join('')}</div>${revs.length>1?`<div class="dots">${revs.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:''}`:''}
     ${d.lt?`<form class="lead" data-a="lead"><h3>${esc(d.lt)}</h3>
       <input name="n" placeholder="שם מלא" required maxlength="80">
       <input name="p" type="tel" placeholder="טלפון לחזרה" required dir="rtl" minlength="9" maxlength="20">
       <button type="submit">שליחה</button><div class="lmsg"></div>
-      <div class="pv">הפרטים יגיעו רק לבעל הכרטיס, כדי לחזור אליך. <a href="/privacy/#card" target="_blank">מדיניות פרטיות</a></div></form>`:''}
+      <div class="pv">הפרטים יגיעו רק לבעל הכרטיס, כדי לחזור אליך. <a href="/privacy/#card" target="_blank" rel="noopener">מדיניות פרטיות</a></div></form>`:''}
     <div style="height:10px"></div>
     <button class="btn" data-a="share">📤 שתף את הכרטיס</button>
     ${link?`<button class="btn" data-a="qr">📱 הצג QR לסריקה</button>`:''}
     ${live&&!isStandalone()?`<button class="btn" data-a="install">📲 הוסף למסך הבית</button>
     <div class="ins" id="ins"><b>באייפון (Safari):</b> לחצו על כפתור השיתוף ⬆️ ואז "הוסף למסך הבית".<br><b>באנדרואיד (Chrome):</b> לחצו על ⋮ למעלה ואז "הוספה למסך הבית".</div>`:''}
-    <div class="cf">נוצר בחינם ב-<a href="${esc(base())}" target="_blank">מחולל הכרטיסים של BULU</a></div>
+    <div class="cf">נוצר בחינם ב-<a href="${esc(base())}" target="_blank" rel="noopener">מחולל הכרטיסים של BULU</a></div>
     ${link?`<div class="qrv${owner?' show':''}" id="qrv">
       <h1>${esc(title)}</h1><div class="st">כרטיס ביקור דיגיטלי</div>
       <div class="big">${qrSvg(link)}</div>
@@ -516,7 +516,7 @@ async function renderAuth(){
   $('logout').onclick=async()=>{await sb.auth.signOut();editing=null;renderAuth();update();};
   $('newc').onclick=()=>{editing=null;fillForm({});$('f_slug').value='';$('f_slug').disabled=false;$('out').classList.remove('show');msg('slugmsg','');update();};
   const {data}=await sb.from('cards').select('slug,data,views').eq('owner',user.id).order('created_at');
-  $('mine').innerHTML=(data||[]).length?'<li><b>הכרטיסים שלי</b></li>'+data.map(c=>`<li><span><b>${esc(c.data.c||c.slug)}</b> · <a href="${esc(base()+'?'+c.slug)}" target="_blank" dir="ltr">?${esc(c.slug)}</a> · 👁 ${c.views}</span><span class="row" style="margin:0"><button class="gbtn alt" data-stats="${esc(c.slug)}">סטטיסטיקה</button><button class="gbtn alt" data-leads="${esc(c.slug)}">פניות</button><button class="gbtn alt" data-edit="${esc(c.slug)}">עריכה</button><button class="gbtn alt" data-del="${esc(c.slug)}" style="color:#c62828">מחיקה</button></span></li><li class="leads" id="ld_${esc(c.slug)}" style="display:none"></li>`).join(''):'';
+  $('mine').innerHTML=(data||[]).length?'<li><b>הכרטיסים שלי</b></li>'+data.map(c=>`<li><span><b>${esc(c.data.c||c.slug)}</b> · <a href="${esc(base()+'?'+c.slug)}" target="_blank" rel="noopener" dir="ltr">?${esc(c.slug)}</a> · 👁 ${c.views}</span><span class="row" style="margin:0"><button class="gbtn alt" data-stats="${esc(c.slug)}">סטטיסטיקה</button><button class="gbtn alt" data-leads="${esc(c.slug)}">פניות</button><button class="gbtn alt" data-edit="${esc(c.slug)}">עריכה</button><button class="gbtn alt" data-del="${esc(c.slug)}" style="color:#c62828">מחיקה</button></span></li><li class="leads" id="ld_${esc(c.slug)}" style="display:none"></li>`).join(''):'';
   $('mine').onclick=async e=>{
     const dlb=e.target.closest('[data-dl]');
     if(dlb){if(!confirm('למחוק את הפנייה הזו?'))return;
